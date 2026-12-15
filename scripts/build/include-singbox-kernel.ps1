@@ -41,7 +41,7 @@ if (-not (Test-Path -LiteralPath $Destination)) {
 
 $latestReleaseUrl = "https://api.github.com/repos/SagerNet/sing-box/releases/latest"
 $headers = @{
-    "User-Agent" = "sing-box-build-script"
+    "User-Agent" = "singbox-build-script"
     "Accept" = "application/vnd.github+json"
 }
 
@@ -97,7 +97,7 @@ if (-not $downloadUrl) {
     $downloadUrl = "https://github.com/SagerNet/sing-box/releases/download/$tag/$selectedCandidate"
 }
 
-$tempRoot = Join-Path $env:TEMP ("sing-box-singbox-" + [Guid]::NewGuid().ToString("N"))
+$tempRoot = Join-Path $env:TEMP ("singbox-singbox-" + [Guid]::NewGuid().ToString("N"))
 $archivePath = Join-Path $tempRoot $selectedCandidate
 $extractDir = Join-Path $tempRoot "extract"
 

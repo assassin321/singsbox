@@ -11,9 +11,9 @@ SKIP_KERNEL=0
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
-APP_NAME="sing-box"
-GUI_PROJECT="${REPO_ROOT}/src/sing-box.GUI/sing-box.GUI.csproj"
-HELPER_PROJECT="${REPO_ROOT}/src/sing-box.Helper"
+APP_NAME="singbox"
+GUI_PROJECT="${REPO_ROOT}/src/singbox.GUI/singbox.GUI.csproj"
+HELPER_PROJECT="${REPO_ROOT}/src/singbox.Helper"
 PUBLISH_DIR="${REPO_ROOT}/artifacts/publish/${RID}-portable"
 HELPER_DIR="${REPO_ROOT}/artifacts/publish/${RID}-helper"
 PACK_DIR="${REPO_ROOT}/artifacts/pack/${RID}-portable"
@@ -23,7 +23,7 @@ usage() {
   cat <<EOF
 Usage: $(basename "$0") [rid] [configuration] [--skip-kernel]
 
-Build an update-capable Linux portable package for Sing-box.
+Build an update-capable Linux portable package for SingBox.
 
 Arguments:
   rid             Runtime identifier: linux-x64 or linux-arm64. Defaults to linux-x64.
@@ -192,10 +192,10 @@ publish_helper() {
   target="$(cargo_target_for_rid)"
   prepare_cargo_target "$target"
 
-  echo "Building sing-box-helper (${RID}, ${CONFIG})..."
+  echo "Building singbox-helper (${RID}, ${CONFIG})..."
   cargo build --manifest-path "${HELPER_PROJECT}/Cargo.toml" --release --target "$target"
 
-  local helper_bin="${HELPER_PROJECT}/target/${target}/release/sing-box-helper"
+  local helper_bin="${HELPER_PROJECT}/target/${target}/release/singbox-helper"
   if [[ ! -f "$helper_bin" ]]; then
     echo "Built helper not found: $helper_bin" >&2
     exit 1
@@ -228,7 +228,7 @@ main() {
   local version
   version="$(resolve_version)"
 
-  echo "==== Sing-box Linux Portable Build ===="
+  echo "==== SingBox Linux Portable Build ===="
   echo "Version:       $version"
   echo "RID:           $RID"
   echo "Configuration: $CONFIG"
@@ -253,27 +253,27 @@ main() {
   fi
 
   publish_helper "$HELPER_DIR"
-  if [[ ! -f "${HELPER_DIR}/sing-box-helper" ]]; then
-    echo "Published helper not found: ${HELPER_DIR}/sing-box-helper" >&2
+  if [[ ! -f "${HELPER_DIR}/singbox-helper" ]]; then
+    echo "Published helper not found: ${HELPER_DIR}/singbox-helper" >&2
     exit 1
   fi
 
-  cp -f "${HELPER_DIR}/sing-box-helper" "$PUBLISH_DIR/"
-  chmod +x "${PUBLISH_DIR}/sing-box-helper"
+  cp -f "${HELPER_DIR}/singbox-helper" "$PUBLISH_DIR/"
+  chmod +x "${PUBLISH_DIR}/singbox-helper"
   [[ -f "${PUBLISH_DIR}/${APP_NAME}" ]] && chmod +x "${PUBLISH_DIR}/${APP_NAME}"
   [[ -f "${PUBLISH_DIR}/sing-box" ]] && chmod +x "${PUBLISH_DIR}/sing-box"
 
   find "$PUBLISH_DIR" "$HELPER_DIR" -type f -name '*.pdb' -delete
 
   local stage_dir
-  stage_dir="$(mktemp -d "${TMPDIR:-/tmp}/sing-box-portable-stage.XXXXXX")"
+  stage_dir="$(mktemp -d "${TMPDIR:-/tmp}/singbox-portable-stage.XXXXXX")"
   cleanup() {
     rm -rf "$stage_dir"
   }
   trap cleanup EXIT
 
   cp -a "${PUBLISH_DIR}/." "$stage_dir/"
-  touch "${stage_dir}/.sing-box_portable_data"
+  touch "${stage_dir}/.singbox_portable_data"
 
   if [[ -z "$(find "$stage_dir" -mindepth 1 -maxdepth 1 -print -quit)" ]]; then
     echo "Portable staging directory is empty: $stage_dir" >&2

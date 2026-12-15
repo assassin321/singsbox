@@ -5,10 +5,10 @@
   memory by region type, so we can separate managed heap from native/image/stack memory.
 
 .EXAMPLE
-  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/memory/mem-regions.ps1 -ProcessName sing-box
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/memory/mem-regions.ps1 -ProcessName singbox
 #>
 param(
-    [string]$ProcessName = 'sing-box',
+    [string]$ProcessName = 'singbox',
     [int]$ProcessId = 0
 )
 

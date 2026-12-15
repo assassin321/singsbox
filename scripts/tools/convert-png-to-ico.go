@@ -30,9 +30,9 @@ func main() {
 	}
 
 	if *inputPath == "" {
-		*inputPath = filepath.Join(repoRoot, "src", "sing-box.GUI", "Assets", "sing-box_icon_full.png")
+		*inputPath = filepath.Join(repoRoot, "src", "singbox.GUI", "Assets", "singbox_icon_full.png")
 		if _, err := os.Stat(*inputPath); errors.Is(err, os.ErrNotExist) {
-			*inputPath = filepath.Join(repoRoot, "src", "sing-box.GUI", "Assets", "sing-box_icon.png")
+			*inputPath = filepath.Join(repoRoot, "src", "singbox.GUI", "Assets", "singbox_icon.png")
 		}
 	} else if !filepath.IsAbs(*inputPath) {
 		*inputPath, err = filepath.Abs(*inputPath)
@@ -42,7 +42,7 @@ func main() {
 	}
 
 	if *outputPath == "" {
-		*outputPath = filepath.Join(repoRoot, "src", "sing-box.GUI", "Assets", "sing-box_icon.ico")
+		*outputPath = filepath.Join(repoRoot, "src", "singbox.GUI", "Assets", "singbox_icon.ico")
 	} else if !filepath.IsAbs(*outputPath) {
 		*outputPath, err = filepath.Abs(*outputPath)
 		if err != nil {
@@ -79,7 +79,7 @@ func findRepoRoot() (string, error) {
 	}
 
 	for {
-		if fileExists(filepath.Join(dir, ".git")) || fileExists(filepath.Join(dir, "sing-box.slnx")) {
+		if fileExists(filepath.Join(dir, ".git")) || fileExists(filepath.Join(dir, "singbox.slnx")) {
 			return dir, nil
 		}
 

@@ -1,0 +1,391 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:singbox.ViewModels"
+        xmlns:views="using:singbox.Views.Pages"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:models="using:singbox.GUI.Models"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="620"
+        x:Class="singbox.Views.MainWindow"
+        x:Name="MainWindowRoot"
+        x:DataType="vm:MainViewModel"
+        Title="{DynamicResource App.Name}"
+        Width="910" Height="658"
+        MinWidth="700" MinHeight="400"
+        WindowStartupLocation="CenterScreen"
+        TransparencyLevelHint="None">
+
+  <Window.Styles>
+    <Style Selector="Button.connectionToggle">
+      <Setter Property="MinWidth" Value="56"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="CornerRadius" Value="14"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+    </Style>
+    <Style Selector="ListBox#NavListBox > ListBoxItem">
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Margin" Value="6,3"/>
+      <Setter Property="Padding" Value="12,0"/>
+      <Setter Property="CornerRadius" Value="6"/>
+    </Style>
+
+  </Window.Styles>
+
+  <Design.DataContext>
+    <vm:MainViewModel/>
+  </Design.DataContext>
+
+  <Grid RowDefinitions="Auto,*">
+    <Border x:Name="ShellHeader" Grid.Row="0" Background="{DynamicResource SingBoxControlBackgroundChromeMediumBrush}">
+      <Grid Margin="12,6">
+        <Grid.ColumnDefinitions>
+          <!-- Equal star columns on both sides keep the centred page title dead-centre no
+               matter how long the profile name on the left happens to be. With Auto,*,Auto
+               the middle column's centre drifted right as the name grew. -->
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0"
+                   Text="{Binding DashboardViewModel.CurrentProfile}"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center"
+                   FontSize="13"
+                   TextTrimming="CharacterEllipsis"
+                   MaxLines="1"
+                   MaxWidth="220"
+                   ToolTip.Tip="{Binding DashboardViewModel.CurrentProfile}"
+                   Foreground="{DynamicResource SingBoxControlForegroundBaseMediumBrush}"/>
+        <TextBlock Grid.Column="1"
+                   Text="{Binding CurrentPage.Title}"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   FontSize="14"
+                   FontWeight="Medium"/>
+        <TextBlock Grid.Column="2"
+                   Text="{Binding KernelStatus}"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Center"
+                   FontSize="12"
+                   IsVisible="{Binding IsKernelInstalled}"
+                   Foreground="{DynamicResource SingBoxControlForegroundBaseMediumBrush}"/>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="200,*">
+      <Border x:Name="ShellSidebar" Grid.Column="0" Background="{DynamicResource SingBoxControlBackgroundChromeMediumBrush}">
+        <Grid RowDefinitions="Auto,*">
+          <StackPanel Grid.Row="0"
+                      Margin="0,28,0,24"
+                      HorizontalAlignment="Center"
+                      Spacing="12"
+                      Width="168">
+            <Image Width="52"
+                   Height="52"
+                   Source="/Assets/singbox_icon.png"/>
+            <StackPanel Orientation="Horizontal"
+                        Spacing="8"
+                        HorizontalAlignment="Center"
+                        Margin="-10,0,0,0">
+              <Ellipse Width="10"
+                       Height="10"
+                       Fill="{Binding IsConnected, Converter={StaticResource ConnectionStatusConverter}}"
+                       VerticalAlignment="Center"/>
+              <TextBlock Text="{Binding ConnectionStatus}"
+                         FontSize="12"
+                         VerticalAlignment="Center"
+                         Foreground="{DynamicResource SingBoxControlForegroundBaseMediumBrush}"/>
+            </StackPanel>
+
+            <Button Command="{Binding DashboardViewModel.ToggleConnectionCommand}"
+                    Classes="accent connectionToggle"
+                    HorizontalAlignment="Center"
+                    IsEnabled="{Binding DashboardViewModel.CanToggleConnection}"
+                    ToolTip.Tip="{Binding DashboardViewModel.ConnectionToggleToolTip}">
+              <Button.Transitions>
+                <Transitions>
+                  <DoubleTransition Property="MinWidth" Duration="0:0:0.2"/>
+                </Transitions>
+              </Button.Transitions>
+              <Grid>
+                <Grid Width="56"
+                      Height="40"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      IsVisible="{Binding !DashboardViewModel.IsConnected}">
+                  <Path Width="10"
+                        Height="12"
+                        Data="M0,0 L10,6 L0,12 Z"
+                        Fill="#F8FFFFFF"
+                        Stretch="Fill"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Margin="2,0,0,0"/>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="0"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            IsVisible="{Binding DashboardViewModel.IsConnected}">
+                  <Grid Width="40"
+                        Height="40">
+                    <Grid Width="12"
+                          Height="12"
+                          ColumnDefinitions="*,*"
+                          ColumnSpacing="4"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          IsVisible="{Binding DashboardViewModel.IsConnected}">
+                      <Border Grid.Column="0"
+                              Background="#F8FFFFFF"
+                              CornerRadius="1"/>
+                      <Border Grid.Column="1"
+                              Background="#F8FFFFFF"
+                              CornerRadius="1"/>
+                    </Grid>
+                  </Grid>
+                  <Border Width="1"
+                          Height="16"
+                          Margin="0,12,0,12"
+                          Background="#33FFFFFF"
+                          IsVisible="{Binding DashboardViewModel.IsConnected}"/>
+                  <Grid Margin="10,0,12,0"
+                        VerticalAlignment="Center"
+                        IsVisible="{Binding DashboardViewModel.IsConnected}">
+                    <TextBlock Text="{Binding SessionStartTimeMeasureText}"
+                               Opacity="0"
+                               TextAlignment="Center"
+                               FontSize="13"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource SingBoxAccentForegroundBrush}"
+                               IsHitTestVisible="False"/>
+                    <TextBlock Text="{Binding SessionStartTimeText}"
+                               TextAlignment="Center"
+                               FontSize="13"
+                               FontWeight="Bold"
+                               FontFeatures="tnum"
+                               Foreground="{DynamicResource SingBoxAccentForegroundBrush}"
+                               IsHitTestVisible="False"/>
+                  </Grid>
+                </StackPanel>
+              </Grid>
+            </Button>
+          </StackPanel>
+
+          <ListBox Grid.Row="1"
+                   x:Name="NavListBox"
+                   ItemsSource="{Binding NavigationItems}"
+                   SelectionMode="Single"
+                   Background="Transparent"
+                   BorderThickness="0"
+                   Padding="0"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto"
+                   Loaded="OnNavListBoxLoaded"
+                   SelectionChanged="OnNavListBoxSelectionChanged">
+            <ListBox.ItemTemplate>
+              <DataTemplate DataType="models:NavigationItem"
+                            x:DataType="models:NavigationItem">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="12"
+                            Height="40"
+                            VerticalAlignment="Center">
+                  <PathIcon Data="{Binding IconGeometry}"
+                            Width="20"
+                            Height="20"/>
+                  <TextBlock Text="{Binding Title}"
+                             VerticalAlignment="Center"
+                             FontSize="14"/>
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </Border>
+
+      <Grid Grid.Column="1">
+        <views:DashboardView DataContext="{Binding DashboardViewModel}"
+                             IsVisible="{Binding #MainWindowRoot.DataContext.IsDashboardPage}"/>
+        <!-- Groups shares this ContentControl with profiles/connections/logs/settings:
+             leaving the page destroys GroupsView. GroupsViewModel stays for the tray. -->
+        <ContentControl Content="{Binding ActiveTransientPage}"
+                        IsVisible="{Binding #MainWindowRoot.DataContext.IsTransientPage}"/>
+        <Grid IsHitTestVisible="False">
+          <ItemsControl ItemsSource="{Binding #MainWindowRoot.DataContext.Toasts}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,0,24">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="10"/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="vm:ToastNotificationViewModel">
+                <Border Classes="toast"
+                        MaxWidth="440"
+                        Opacity="{Binding Opacity}"
+                        Margin="{Binding OffsetMargin}">
+                  <Border.Transitions>
+                    <Transitions>
+                      <DoubleTransition Property="Opacity" Duration="0:0:0.18"/>
+                      <ThicknessTransition Property="Margin" Duration="0:0:0.22"/>
+                    </Transitions>
+                  </Border.Transitions>
+                  <TextBlock Text="{Binding Message}"
+                             TextWrapping="Wrap"/>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Grid>
+      </Grid>
+    </Grid>
+
+    <ContentControl Grid.Row="0"
+                    Grid.RowSpan="2"
+                    Content="{Binding KernelDialogHost}">
+      <ContentControl.ContentTemplate>
+        <DataTemplate DataType="vm:MainViewModel">
+          <Grid Background="#80000000">
+            <Border Background="{DynamicResource SingBoxControlBackgroundChromeMediumBrush}"
+                    CornerRadius="8"
+                    Padding="24"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    MinWidth="400"
+                    MaxWidth="560">
+              <StackPanel Spacing="16">
+                  <TextBlock Text="{DynamicResource MainWindow.KernelDialog.Title}" FontSize="18" FontWeight="SemiBold"/>
+                  <TextBlock TextWrapping="Wrap">
+                    <Run Text="{DynamicResource MainWindow.KernelDialog.DescriptionLine1}"/>
+                    <LineBreak/>
+                    <Run Text="{DynamicResource MainWindow.KernelDialog.LatestVersionPrefix}"/>
+                    <Run Text="{Binding LatestVersion}" FontWeight="Medium"/>
+                  </TextBlock>
+
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <TextBlock Grid.Column="0"
+                               Text="{DynamicResource Settings.Kernel.Mirror}"
+                               VerticalAlignment="Center"/>
+                    <ComboBox Grid.Column="1"
+                               ItemsSource="{Binding KernelDownloadMirrors}"
+                               SelectedItem="{Binding SelectedKernelDownloadMirror}"
+                               MinWidth="150"
+                               IsEnabled="{Binding !IsDownloadingKernel}">
+                      <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                          <TextBlock Text="{Binding Converter={StaticResource KernelDownloadMirrorDisplayConverter}}"/>
+                        </DataTemplate>
+                      </ComboBox.ItemTemplate>
+                    </ComboBox>
+                  </Grid>
+
+                  <ProgressBar IsIndeterminate="False"
+                               Value="{Binding DownloadProgress}"
+                               Maximum="100"
+                               IsVisible="{Binding IsDownloadingKernel}"
+                               Height="4"/>
+
+                  <TextBlock Text="{Binding DownloadStatus}"
+                             TextWrapping="Wrap"
+                             FontSize="12"
+                             Foreground="{DynamicResource SingBoxControlForegroundBaseMediumBrush}"/>
+
+                  <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                    <Button Content="{Binding KernelPrimaryActionText}"
+                            Command="{Binding DownloadKernelCommand}"
+                            Classes="accent"
+                            IsEnabled="{Binding !IsDownloadingKernel}"/>
+                    <Button Content="{DynamicResource MainWindow.KernelDialog.Button.Later}"
+                            Command="{Binding CloseKernelDialogCommand}"
+                            IsEnabled="{Binding !IsDownloadingKernel}"/>
+                  </StackPanel>
+              </StackPanel>
+            </Border>
+          </Grid>
+        </DataTemplate>
+      </ContentControl.ContentTemplate>
+    </ContentControl>
+
+    <ContentControl Grid.Row="0"
+                    Grid.RowSpan="2"
+                    Content="{Binding AppUpdateDialogHost}">
+      <ContentControl.ContentTemplate>
+        <DataTemplate DataType="vm:AppUpdateCoordinator">
+          <Grid Background="#80000000">
+            <Border Background="{DynamicResource SingBoxControlBackgroundChromeMediumBrush}"
+                    CornerRadius="8"
+                    Padding="24"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    MinWidth="400"
+                    MaxWidth="560">
+              <StackPanel Spacing="16">
+                <TextBlock Text="{DynamicResource MainWindow.AppUpdateDialog.Title}" FontSize="18" FontWeight="SemiBold"/>
+                <TextBlock TextWrapping="Wrap">
+                  <Run Text="{DynamicResource MainWindow.AppUpdateDialog.DescriptionLine1}"/>
+                  <LineBreak/>
+                  <Run Text="{DynamicResource MainWindow.AppUpdateDialog.LatestVersionPrefix}"/>
+                  <Run Text="{Binding LatestAvailableVersion}" FontWeight="Medium"/>
+                </TextBlock>
+
+                <ProgressBar IsIndeterminate="False"
+                             Value="{Binding AppUpdateProgress}"
+                             Maximum="100"
+                             IsVisible="{Binding IsDownloadingAppUpdate}"
+                             Height="4"/>
+
+                <TextBlock Text="{Binding AppUpdateStatus}"
+                           TextWrapping="Wrap"
+                           FontSize="12"
+                           Foreground="{DynamicResource SingBoxControlForegroundBaseMediumBrush}"/>
+
+                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                  <Button Content="{DynamicResource MainWindow.AppUpdateDialog.Button.Download}"
+                          Command="{Binding DownloadAppUpdateCommand}"
+                          Classes="accent"
+                          IsEnabled="{Binding !IsDownloadingAppUpdate}"
+                          IsVisible="{Binding !IsDownloadingAppUpdate}"/>
+                  <Button Content="{DynamicResource MainWindow.AppUpdateDialog.Button.SilentDownload}"
+                          Command="{Binding SilentDownloadAppUpdateCommand}"
+                          IsVisible="{Binding IsDownloadingAppUpdate}"/>
+                  <Button Content="{DynamicResource MainWindow.AppUpdateDialog.Button.Later}"
+                          Command="{Binding CloseStartupUpdateDialogCommand}"
+                          IsEnabled="{Binding !IsDownloadingAppUpdate}"
+                          IsVisible="{Binding !IsDownloadingAppUpdate}"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </Grid>
+        </DataTemplate>
+      </ContentControl.ContentTemplate>
+    </ContentControl>
+
+    <Grid Grid.Row="0"
+          Grid.RowSpan="2"
+          IsVisible="{Binding IsInteractionBlocked}"
+          Background="#66000000">
+      <Border Background="{DynamicResource SingBoxControlBackgroundChromeMediumBrush}"
+              CornerRadius="8"
+              Padding="20"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              MinWidth="300"
+              MaxWidth="420">
+        <StackPanel Spacing="12">
+          <ProgressBar IsIndeterminate="True"
+                       Height="4"/>
+          <TextBlock Text="{Binding InteractionBlockedMessage}"
+                     TextWrapping="Wrap"
+                     TextAlignment="Center"
+                     HorizontalAlignment="Center"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+
+</Window>

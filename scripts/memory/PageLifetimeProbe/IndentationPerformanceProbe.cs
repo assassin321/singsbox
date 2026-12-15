@@ -7,7 +7,7 @@ internal static class IndentationPerformanceProbe
 {
     internal static int Run()
     {
-        var method = typeof(JsonConfigEditor).Assembly.GetType("sing-box.GUI.Controls.JsonIndentation")!
+        var method = typeof(JsonConfigEditor).Assembly.GetType("singbox.GUI.Controls.JsonIndentation")!
             .GetMethod("Create", BindingFlags.Static | BindingFlags.NonPublic)!;
         foreach (var count in new[] { 1000, 100000, 1000000 })
         {

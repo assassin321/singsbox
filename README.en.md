@@ -1,12 +1,12 @@
 <div align="center">
-  <p><img src="src/sing-box.GUI/Assets/sing-box_icon.png" alt="sing-box logo" width="100" /></p>
-  <h1>sing-box</h1>
+  <p><img src="src/singbox.GUI/Assets/singbox_icon.png" alt="singbox logo" width="100" /></p>
+  <h1>singbox</h1>
   <p><strong>A lightweight, native, high-performance cross-platform desktop client for sing-box</strong></p>
   <p>Built with Avalonia &amp; .NET 10 · Native Rendering · No Electron / WebView · Ultra-low Memory</p>
 
   <p>
-    <a href="https://github.com/assassin321/sing-box/releases/latest"><img src="https://img.shields.io/github/v/release/assassin321/sing-box?style=for-the-badge&color=blue" alt="Latest Release" /></a>
-    <a href="https://github.com/assassin321/sing-box/releases"><img src="https://img.shields.io/github/downloads/assassin321/sing-box/total?style=for-the-badge&color=2ea44f" alt="Downloads" /></a>
+    <a href="https://github.com/assassin321/singbox/releases/latest"><img src="https://img.shields.io/github/v/release/assassin321/singbox?style=for-the-badge&color=blue" alt="Latest Release" /></a>
+    <a href="https://github.com/assassin321/singbox/releases"><img src="https://img.shields.io/github/downloads/assassin321/singbox/total?style=for-the-badge&color=2ea44f" alt="Downloads" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=for-the-badge" alt="License: GPL-3.0-or-later" /></a>
   </p>
 
@@ -18,11 +18,11 @@
     <a href="#highlights">Highlights</a> ·
     <a href="#technology-stack">Tech Stack</a> ·
     <a href="#building-and-development">Development</a> ·
-    <a href="https://github.com/assassin321/sing-box/releases/latest">Latest Release</a>
+    <a href="https://github.com/assassin321/singbox/releases/latest">Latest Release</a>
   </p>
 </div>
 
-`sing-box` is a desktop client powered by `sing-box`. It aims to stay close to the official SFW experience in interaction flow and information layout, while putting more weight on performance, responsiveness, and a few practical enhancements.
+`singbox` is a desktop client powered by `sing-box`. It aims to stay close to the official SFW experience in interaction flow and information layout, while putting more weight on performance, responsiveness, and a few practical enhancements.
 
 Currently supports `Windows` and `Linux`. There are no plans to publish a `macOS` version, because SFM already exists on macOS.
 
@@ -38,27 +38,25 @@ Design goals:
 ### Windows
 
 - **Download via GitHub Releases**:
-  Visit the [GitHub Releases Page](https://github.com/assassin321/sing-box/releases/latest) to download the latest setup installer (`Setup.exe`) or portable package.
+  Visit the [GitHub Releases Page](https://github.com/assassin321/singbox/releases/latest) to download the latest setup installer (`Setup.exe`) or portable package.
 
 ### Linux
 
 - **No online package repository is currently available.**
-- Download a `.deb`, `.rpm`, AppImage, or portable archive for your distribution and CPU architecture directly from the official [GitHub Releases page](https://github.com/assassin321/sing-box/releases/latest). You can also build from source using the instructions below.
+- Download a `.deb`, `.rpm`, AppImage, or portable archive for your distribution and CPU architecture directly from the official [GitHub Releases page](https://github.com/assassin321/singbox/releases/latest). You can also build from source using the instructions below.
 - On Arch, CachyOS, and EndeavourOS, use the official AppImage or portable archive from GitHub Releases.
-- Install downloaded `.deb` / `.rpm` packages with `sudo apt install ./sing-box-<version>-linux-x64.deb` or `sudo dnf install ./sing-box-<version>-linux-x64.rpm`. These are local package files, not online sing-box repositories. App self-updates are disabled for these installations; download and install the newer official package when an update is available.
+- Install downloaded `.deb` / `.rpm` packages with `sudo apt install ./singbox-<version>-linux-x64.deb` or `sudo dnf install ./singbox-<version>-linux-x64.rpm`. These are local package files, not online singbox repositories. App self-updates are disabled for these installations; download and install the newer official package when an update is available.
 
 ## Config Override Behavior
 
-`sing-box` does not directly overwrite your entire `sing-box` config at startup. It builds a runtime config on top of your original file and only changes a small set of fields that are directly tied to desktop-side toggles.
-This is intentional because many users strongly dislike third-party GUIs overwriting carefully prepared configs and rules. `sing-box` tries to touch as little of your hand-written or subscription-generated content as possible.
+`singbox` does not directly overwrite your entire `sing-box` config at startup. It builds a runtime config on top of your original file and only changes a small set of fields that are directly tied to desktop-side toggles.
+This is intentional because many users strongly dislike third-party GUIs overwriting carefully prepared configs and rules. `singbox` tries to touch as little of your hand-written or subscription-generated content as possible.
 
-- `log`: only updates `log.level`; if the original config has no `log` object, `sing-box` adds a minimal one
+- `log`: only updates `log.level`; if the original config has no `log` object, `singbox` adds a minimal one
 - `inbounds`: only touches `mixed` and `tun` inbounds
 - For an existing `mixed` inbound, it only updates `listen`, `listen_port`, and `set_system_proxy`; other fields stay as-is
 - For an existing `tun` inbound, the configured `address` is preserved and a default address is added only when it is missing; `auto_route` and `strict_route` are updated to `true`
-- If the config does not already contain the corresponding `mixed` or `tun` inbound, `sing-box` adds it at runtime; if `tun` is turned off, the corresponding `tun` inbound is removed
-
-> `sing-box` is not an official SFW client and is not affiliated with the sing-box team.
+- If the config does not already contain the corresponding `mixed` or `tun` inbound, `singbox` adds it at runtime; if `tun` is turned off, the corresponding `tun` inbound is removed
 
 ## Highlights
 
@@ -122,22 +120,22 @@ This is intentional because many users strongly dislike third-party GUIs overwri
 ### Local build
 
 ```powershell
-dotnet build sing-box.slnx
+dotnet build singbox.slnx
 ```
 
 ### Development run
 
 ```powershell
-dotnet run --project src\sing-box.GUI\sing-box.GUI.csproj
+dotnet run --project src\singbox.GUI\singbox.GUI.csproj
 ```
 
-Windows Debug builds automatically build and copy `sing-box-helper.exe` to the GUI output directory when `cargo` is available. Without Rust installed, the app can still start, but Windows TUN elevated startup is unavailable in local debugging.
+Windows Debug builds automatically build and copy `singbox-helper.exe` to the GUI output directory when `cargo` is available. Without Rust installed, the app can still start, but Windows TUN elevated startup is unavailable in local debugging.
 
 ### Unit tests
 
 ```powershell
-dotnet test src\sing-box.GUI.Tests\sing-box.GUI.Tests.csproj
-cargo test --manifest-path src\sing-box.Helper\Cargo.toml
+dotnet test src\singbox.GUI.Tests\singbox.GUI.Tests.csproj
+cargo test --manifest-path src\singbox.Helper\Cargo.toml
 ```
 
 Pushes and pull requests to `main` run the build and tests above via `.github/workflows/ci.yml`.
@@ -175,7 +173,7 @@ This project is licensed under the terms of the GNU General Public License v3.0 
 
 ### Acknowledgement
 
-sing-box was based on or inspired by these projects and so on:
+singbox was based on or inspired by these projects and so on:
 
 - [821869798/carton](https://github.com/821869798/carton): A Windows and Linux GUI client for sing-box. 
 - [SagerNet/sing-box](https://github.com/SagerNet/sing-box): The universal proxy platform.
@@ -187,7 +185,7 @@ retained alongside the sources:
 
 | Component | Location | Upstream | Licence |
 |---|---|---|---|
-| Downloader 5.9.5 | [`src/sing-box.Core/Downloader/`](./src/sing-box.Core/Downloader/) | [bezzad/Downloader](https://github.com/bezzad/Downloader) | MIT, see [LICENSE](./src/sing-box.Core/Downloader/LICENSE) |
+| Downloader 5.9.5 | [`src/singbox.Core/Downloader/`](./src/singbox.Core/Downloader/) | [bezzad/Downloader](https://github.com/bezzad/Downloader) | MIT, see [LICENSE](./src/singbox.Core/Downloader/LICENSE) |
 
 For why it is vendored, the local modifications, and how to re-sync with upstream, see
-[`src/sing-box.Core/Downloader/README.md`](./src/sing-box.Core/Downloader/README.md).
+[`src/singbox.Core/Downloader/README.md`](./src/singbox.Core/Downloader/README.md).

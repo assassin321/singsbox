@@ -6,7 +6,7 @@
 
 **Download based on your OS:**
 
-如果不确定下载哪个版本，Windows 用户优先选择 <a href="__BASE_URL__/__APP_NAME__-__VERSION__-win-x64-Setup.exe"><code>win-x64</code> 安装版</a>；Linux 用户中 Ubuntu / Debian 优先 <a href="__BASE_URL__/__APP_NAME__-__VERSION__-linux-x64.deb"><code>linux-x64</code> deb 版</a>，Arch 用户可用 AUR 的 <code>sing-box-bin</code>，其他发行版用 AppImage。
+如果不确定下载哪个版本，Windows 用户优先选择 <a href="__BASE_URL__/__APP_NAME__-__VERSION__-win-x64-Setup.exe"><code>win-x64</code> 安装版</a>；Linux 用户中 Ubuntu / Debian 优先 <a href="__BASE_URL__/__APP_NAME__-__VERSION__-linux-x64.deb"><code>linux-x64</code> deb 版</a>，Arch 用户可用 AUR 的 <code>singbox-bin</code>，其他发行版用 AppImage。
 
 <table>
   <thead align="left">
@@ -47,8 +47,3 @@
 - Built-in sing-box kernel version: `__SINGBOX_VERSION__`
 - You can update and replace the bundled kernel inside the app (`Settings -> Kernel`).
 - `.nupkg` and `releases*.json` are for auto-update and usually do not need to be downloaded manually.
-
-**Kernel Compatibility**
-
-- 中文：从 `0.6.0` 开始，sing-box 最低仅支持 `1.14+` 版本的内核；如需使用低版本内核，请使用之前的 sing-box 版本。
-- English: Starting with `0.6.0`, sing-box requires a sing-box kernel version `1.14` or newer. To use older kernel versions, please stay on a previous sing-box release.

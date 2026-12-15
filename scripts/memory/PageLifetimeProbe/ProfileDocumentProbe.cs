@@ -21,7 +21,7 @@ internal static class ProfileDocumentProbe
         LocalizationService.Instance.Initialize(AppLanguage.English);
         using var stop = new CancellationTokenSource();
         Exception? failure = null;
-        var directory = Path.Combine(Path.GetTempPath(), "sing-box-document-" + Guid.NewGuid());
+        var directory = Path.Combine(Path.GetTempPath(), "singbox-document-" + Guid.NewGuid());
         Dispatcher.UIThread.Post(async () =>
         {
             ProfilesViewModel? vm = null;

@@ -1,10 +1,10 @@
 # Shared UI conventions
 
-Sing-box keeps its existing Avalonia/Fluent2 theme and lightweight controls. Common appearance belongs in shared resources rather than page-specific copies.
+SingBox keeps its existing Avalonia/Fluent2 theme and lightweight controls. Common appearance belongs in shared resources rather than page-specific copies.
 
 ## Action icons
 
-`src/sing-box.GUI/Resources/Icons.axaml` contains common action geometry. It is merged into application resources by `App.axaml`. Use `PathIcon Data="{StaticResource SearchIconGeometry}"` (or another named geometry); keep command, tooltip, accessible name, size and foreground on the consuming control.
+`src/singbox.GUI/Resources/Icons.axaml` contains common action geometry. It is merged into application resources by `App.axaml`. Use `PathIcon Data="{StaticResource SearchIconGeometry}"` (or another named geometry); keep command, tooltip, accessible name, size and foreground on the consuming control.
 
 Shared actions: delete, search, close, refresh, back, check, save, format, add, previous/next match, copy/copy-all, edit. Search icons in input fields and editor toolbars use the same geometry. Refreshing connectivity uses the refresh action glyph; the decorative connectivity lightning glyph remains a category symbol.
 
@@ -20,7 +20,7 @@ Profile editor save-button emphasis remains local and uses accent resources. Sea
 
 ## Cards and layout
 
-Cards already use `Sing-boxSettingsItemBackgroundBrush` and an 8px radius. Keep those resources for new cards; do not invent a darker home-page card color. Settings rows, profile rows and large content cards can retain different padding suited to their contents. Existing shadow/border distinctions were not redesigned in this pass.
+Cards already use `SingBoxSettingsItemBackgroundBrush` and an 8px radius. Keep those resources for new cards; do not invent a darker home-page card color. Settings rows, profile rows and large content cards can retain different padding suited to their contents. Existing shadow/border distinctions were not redesigned in this pass.
 
 No commands, navigation, data bindings or tooltip strings were changed by this consolidation. No icon package or SVG runtime dependency was added.
 

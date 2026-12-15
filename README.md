@@ -1,12 +1,12 @@
 <div align="center">
-  <p><img src="src/sing-box.GUI/Assets/sing-box_icon.png" alt="sing-box logo" width="100" /></p>
-  <h1>sing-box</h1>
+  <p><img src="src/singbox.GUI/Assets/singbox_icon.png" alt="singbox logo" width="100" /></p>
+  <h1>singbox</h1>
   <p><strong>基于 sing-box 的轻量、原生高性能跨平台桌面客户端</strong></p>
   <p>基于 Avalonia 与 .NET 10 构建 · 原生渲染 · 无 Electron / WebView · 极低内存开销</p>
 
   <p>
-    <a href="https://github.com/assassin321/sing-box/releases/latest"><img src="https://img.shields.io/github/v/release/assassin321/sing-box?style=for-the-badge&color=blue" alt="Latest Release" /></a>
-    <a href="https://github.com/assassin321/sing-box/releases"><img src="https://img.shields.io/github/downloads/assassin321/sing-box/total?style=for-the-badge&color=2ea44f" alt="Downloads" /></a>
+    <a href="https://github.com/assassin321/singbox/releases/latest"><img src="https://img.shields.io/github/v/release/assassin321/singbox?style=for-the-badge&color=blue" alt="Latest Release" /></a>
+    <a href="https://github.com/assassin321/singbox/releases"><img src="https://img.shields.io/github/downloads/assassin321/singbox/total?style=for-the-badge&color=2ea44f" alt="Downloads" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=for-the-badge" alt="License: GPL-3.0-or-later" /></a>
   </p>
 
@@ -18,11 +18,11 @@
     <a href="#主要特性">主要特性</a> ·
     <a href="#技术栈">技术栈</a> ·
     <a href="#开发与构建">开发与构建</a> ·
-    <a href="https://github.com/assassin321/sing-box/releases/latest">最新版本</a>
+    <a href="https://github.com/assassin321/singbox/releases/latest">最新版本</a>
   </p>
 </div>
 
-`sing-box` 是一个基于 `sing-box` 的桌面客户端，交互和信息组织尽量贴近官方 SFW，同时更看重性能、响应速度，以及一些更实用的增强功能。
+`singbox` 是一个基于 `sing-box` 的桌面客户端，交互和信息组织尽量贴近官方 SFW，同时更看重性能、响应速度，以及一些更实用的增强功能。
 
 目前支持 `Windows` 和 `Linux`。暂不提供 `macOS` 版本，因为 macOS 上已经有 SFM。
 
@@ -38,23 +38,23 @@
 ### Windows
 
 - **通过 GitHub Releases 安装包或便携版**：
-  前往 [GitHub Releases 最新发布页](https://github.com/assassin321/sing-box/releases/latest) 下载最新的安装包（`Setup.exe`）或便携版压缩包。
+  前往 [GitHub Releases 最新发布页](https://github.com/assassin321/singbox/releases/latest) 下载最新的安装包（`Setup.exe`）或便携版压缩包。
 
 ### Linux
 
 - 目前**尚未提供 Linux 在线包管理器安装源**。
-- 请前往官方 [GitHub Releases 最新发布页](https://github.com/assassin321/sing-box/releases/latest) 下载适合发行版和处理器架构的 `.deb`、`.rpm`、AppImage 或便携压缩包；也可以参考下方说明自行编译构建。
+- 请前往官方 [GitHub Releases 最新发布页](https://github.com/assassin321/singbox/releases/latest) 下载适合发行版和处理器架构的 `.deb`、`.rpm`、AppImage 或便携压缩包；也可以参考下方说明自行编译构建。
 
 ## 安装
 
-普通用户直接到 [Releases](https://github.com/assassin321/sing-box/releases) 下载对应平台的包：
+普通用户直接到 [Releases](https://github.com/assassin321/singbox/releases) 下载对应平台的包：
 
 | 平台 | 推荐文件 | 说明 |
 | --- | --- | --- |
 | Windows | `-win-x64-Setup.exe` | 安装版，支持应用内自动更新 |
 | Windows | `-win-x64-portable.zip` | 免安装，数据保存在程序目录 |
-| Ubuntu / Debian | `-linux-x64.deb` | `sudo apt install ./sing-box-<版本>-linux-x64.deb` |
-| Fedora / openSUSE | `-linux-x64.rpm` | `sudo dnf install ./sing-box-<版本>-linux-x64.rpm` |
+| Ubuntu / Debian | `-linux-x64.deb` | `sudo apt install ./singbox-<版本>-linux-x64.deb` |
+| Fedora / openSUSE | `-linux-x64.rpm` | `sudo dnf install ./singbox-<版本>-linux-x64.rpm` |
 | Arch / CachyOS / EndeavourOS | `-linux-x64.AppImage` 或 `-linux-x64-portable.tar.gz` | 从官方 Releases 下载，直接运行 AppImage 或解包使用 |
 | 其他发行版 | `-linux-x64.AppImage` | 免安装；Ubuntu 24.04+ 需要额外装 `libfuse2` |
 | 其他发行版 | `-linux-x64-portable.tar.gz` | 解包即用，支持应用内自动更新 |
@@ -63,16 +63,14 @@
 
 ## 配置复写说明
 
-`sing-box` 启动时不会直接整份覆盖你的 `sing-box` 配置，而是在原配置基础上生成运行时配置，只修改少量和桌面开关直接相关的内容。
-这样设计是因为很多用户都很反感第三方 GUI 大面积覆盖自己已经配好的配置和规则，`sing-box` 会尽量少碰你原本手写或订阅生成的内容。
+`singbox` 启动时不会直接整份覆盖你的 `sing-box` 配置，而是在原配置基础上生成运行时配置，只修改少量和桌面开关直接相关的内容。
+这样设计是因为很多用户都很反感第三方 GUI 大面积覆盖自己已经配好的配置和规则，`singbox` 会尽量少碰你原本手写或订阅生成的内容。
 
 - `log`：只会更新 `log.level`；如果原配置没有 `log`，才会补一个最小可用的 `log` 对象
 - `inbounds`：只会处理 `mixed` 和 `tun` 两类入口
 - 对已有 `mixed` inbound，只更新 `listen`、`listen_port`、`set_system_proxy`，其他字段保持原样
 - 对已有 `tun` inbound，优先保留原配置中的 `address`，缺失时才补上默认地址；`auto_route` 和 `strict_route` 会更新为 `true`
 - 如果配置里原本没有对应的 `mixed` / `tun` inbound，运行时才会补上；如果关闭 `tun`，则会移除对应的 `tun` inbound
-
-> `sing-box` 不是官方 SFW 客户端，也不隶属于 sing-box 官方团队。
 
 ## 主要特性
 
@@ -136,22 +134,22 @@
 ### 本地构建
 
 ```powershell
-dotnet build sing-box.slnx
+dotnet build singbox.slnx
 ```
 
 ### 开发运行
 
 ```powershell
-dotnet run --project src\sing-box.GUI\sing-box.GUI.csproj
+dotnet run --project src\singbox.GUI\singbox.GUI.csproj
 ```
 
-Windows Debug 构建会在检测到 `cargo` 时自动构建并复制 `sing-box-helper.exe` 到 GUI 输出目录；如果未安装 Rust，应用仍可启动，但本地调试时的 Windows TUN 提权启动不可用。
+Windows Debug 构建会在检测到 `cargo` 时自动构建并复制 `singbox-helper.exe` 到 GUI 输出目录；如果未安装 Rust，应用仍可启动，但本地调试时的 Windows TUN 提权启动不可用。
 
 ### 单元测试
 
 ```powershell
-dotnet test src\sing-box.GUI.Tests\sing-box.GUI.Tests.csproj
-cargo test --manifest-path src\sing-box.Helper\Cargo.toml
+dotnet test src\singbox.GUI.Tests\singbox.GUI.Tests.csproj
+cargo test --manifest-path src\singbox.Helper\Cargo.toml
 ```
 
 向 `main` 的 push / PR 会通过 `.github/workflows/ci.yml` 自动跑上述构建与测试。
@@ -192,17 +190,17 @@ scripts\build\build-release-win-x64.bat
 
 `linux-arm64` 同理，把 rid 换掉即可。
 
-CI 除 deb/rpm 外还会产出 `-package.tar.gz`（INSTALLER_BUILD 那一份，去掉 `sing-box-helper`
-与便携标记），AUR 的 `sing-box-bin` 就是用它重打包的：portable 变体虽然也能删文件绕过，
+CI 除 deb/rpm 外还会产出 `-package.tar.gz`（INSTALLER_BUILD 那一份，去掉 `singbox-helper`
+与便携标记），AUR 的 `singbox-bin` 就是用它重打包的：portable 变体虽然也能删文件绕过，
 但编译期常量 `IsPortableDistributionBuild` 修不了，设置页会多出一个在本安装方式下
 不可能生效的"数据存到程序目录"选项。
 
-### 安装包盖章（`.sing-box_package`）
+### 安装包盖章（`.singbox_package`）
 
 deb / rpm / AppImage 的打包步骤，以及 AUR 的 `PKGBUILD`，都会在可执行文件旁写一个单行
-`.sing-box_package`（内容 `deb` / `rpm` / `aur` / `appimage`），运行期由
-`sing-box.Core.Utilities.InstallStamp` 读取。它只用于两件事：启动日志里的一行
-（`[INFO] install: deb, data: /home/u/.config/Sing-box (non-portable)`）和更准的更新提示。
+`.singbox_package`（内容 `deb` / `rpm` / `aur` / `appimage`），运行期由
+`singbox.Core.Utilities.InstallStamp` 读取。它只用于两件事：启动日志里的一行
+（`[INFO] install: deb, data: /home/u/.config/SingBox (non-portable)`）和更准的更新提示。
 
 盖章**只是辅助信息**：没有它时代码会回退到"程序目录在 /usr/ 下 + 读 /etc/os-release"
 的老推断（也就是盖章之前的行为），所以旧包、以及第三方重打包的包都不会退化。新增发行
@@ -216,7 +214,7 @@ deb / rpm / AppImage 的打包步骤，以及 AUR 的 `PKGBUILD`，都会在可�
 
 ### 致谢
 
-sing-box was based on or inspired by these projects and so on:
+singbox was based on or inspired by these projects and so on:
 
 - [821869798/carton](https://github.com/821869798/carton): A Windows and Linux GUI client for sing-box. 
 - [SagerNet/sing-box](https://github.com/SagerNet/sing-box): The universal proxy platform.
@@ -227,6 +225,6 @@ sing-box was based on or inspired by these projects and so on:
 
 | 组件 | 位置 | 上游 | 许可证 |
 |---|---|---|---|
-| Downloader 5.9.5 | [`src/sing-box.Core/Downloader/`](./src/sing-box.Core/Downloader/) | [bezzad/Downloader](https://github.com/bezzad/Downloader) | MIT，见 [LICENSE](./src/sing-box.Core/Downloader/LICENSE) |
+| Downloader 5.9.5 | [`src/singbox.Core/Downloader/`](./src/singbox.Core/Downloader/) | [bezzad/Downloader](https://github.com/bezzad/Downloader) | MIT，见 [LICENSE](./src/singbox.Core/Downloader/LICENSE) |
 
-内置原因、本地改动与同步上游的步骤见 [`src/sing-box.Core/Downloader/README.md`](./src/sing-box.Core/Downloader/README.md)。
+内置原因、本地改动与同步上游的步骤见 [`src/singbox.Core/Downloader/README.md`](./src/singbox.Core/Downloader/README.md)。

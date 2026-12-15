@@ -40,7 +40,7 @@ $ErrorActionPreference = "Stop"
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $repoRoot = (Resolve-Path "$scriptDir\..\..").Path
-$installerScript = Join-Path $repoRoot "scripts\installer\windows\sing-box-installer.nsi"
+$installerScript = Join-Path $repoRoot "scripts\installer\windows\singbox-installer.nsi"
 
 if (-not (Test-Path $installerScript)) {
     throw "NSIS installer script not found: $installerScript"
@@ -51,8 +51,8 @@ if (-not (Test-Path (Join-Path $publishDirResolved $MainExe))) {
     throw "Main executable not found in publish directory: $publishDirResolved\$MainExe"
 }
 
-if (-not (Test-Path (Join-Path $publishDirResolved "sing-box-helper.exe"))) {
-    throw "sing-box-helper.exe not found in publish directory: $publishDirResolved\sing-box-helper.exe"
+if (-not (Test-Path (Join-Path $publishDirResolved "singbox-helper.exe"))) {
+    throw "singbox-helper.exe not found in publish directory: $publishDirResolved\singbox-helper.exe"
 }
 
 $outputDirResolved = (Resolve-Path $OutputDir -ErrorAction SilentlyContinue)

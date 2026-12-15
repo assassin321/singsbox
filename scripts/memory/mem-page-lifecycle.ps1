@@ -15,7 +15,7 @@ if (!$Root.StartsWith($artifacts, [StringComparison]::OrdinalIgnoreCase)) {
 }
 if (!$ResultsDirectory) { $ResultsDirectory = Join-Path $Root 'measurements' }
 New-Item -ItemType Directory -Force $ResultsDirectory | Out-Null
-if (Get-Process sing-box -ErrorAction SilentlyContinue) { throw 'Close the existing sing-box yourself; this probe never stops a user process.' }
+if (Get-Process singbox -ErrorAction SilentlyContinue) { throw 'Close the existing singbox yourself; this probe never stops a user process.' }
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 Add-Type @'
 using System;
@@ -35,9 +35,9 @@ foreach ($round in 1..$Runs) {
     $order = if ($round % 2 -eq 1) { $Variants } else { @($Variants[($Variants.Count - 1)..0]) }
     foreach ($variant in $order) {
         $directory = Join-Path $Root $variant
-        $exe = Join-Path $directory 'sing-box.exe'
+        $exe = Join-Path $directory 'singbox.exe'
         if (!(Test-Path $exe)) { throw "Missing isolated AOT build: $exe" }
-        New-Item -ItemType File -Force "$directory/.sing-box_portable_data" | Out-Null
+        New-Item -ItemType File -Force "$directory/.singbox_portable_data" | Out-Null
         New-Item -ItemType Directory -Force "$directory/data" | Out-Null
         @{ autoStartOnLaunch = $false; autoCheckAppUpdates = $false; language = 0; theme = 1;
            windowMaterial = 0; useSystemThemeAccent = $false; themeAccent = '#FF0078D4' } |
@@ -59,7 +59,7 @@ foreach ($round in 1..$Runs) {
         $rows = [Collections.Generic.List[object]]::new()
         $resultPath = Join-Path $ResultsDirectory "$variant-$round.json"
         $clock = [Diagnostics.Stopwatch]::StartNew()
-        if (Get-Process sing-box -ErrorAction SilentlyContinue) { throw 'Another sing-box instance appeared; refusing to attach to or stop it.' }
+        if (Get-Process singbox -ErrorAction SilentlyContinue) { throw 'Another singbox instance appeared; refusing to attach to or stop it.' }
         $process = Start-Process $exe -PassThru
         try {
             $handle = [IntPtr]::Zero

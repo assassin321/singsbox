@@ -2,8 +2,8 @@
 setlocal enabledelayedexpansion
 
 set SCRIPT_DIR=%~dp0
-set INPUT=..\..\src\sing-box.GUI\Assets\sing-box_icon_full.png
-set OUTPUT=..\..\src\sing-box.GUI\Assets\sing-box_icon.ico
+set INPUT=..\..\src\singbox.GUI\Assets\singbox_icon_full.png
+set OUTPUT=..\..\src\singbox.GUI\Assets\singbox_icon.ico
 
 pushd "%SCRIPT_DIR%"
 go run convert-png-to-ico.go -in "%INPUT%" -out "%OUTPUT%"

@@ -17,11 +17,11 @@ internal static class ProfileListProbe
     internal static int Run(bool verify)
     {
         var directory = AppContext.BaseDirectory;
-        File.WriteAllText(Path.Combine(directory, ".sing-box_portable_data"), "");
+        File.WriteAllText(Path.Combine(directory, ".singbox_portable_data"), "");
         Directory.CreateDirectory(Path.Combine(directory, "data"));
         File.WriteAllText(Path.Combine(directory, "data/preferences.json"),
             "{\"autoStartOnLaunch\":false,\"autoCheckAppUpdates\":false,\"language\":0,\"theme\":1,\"windowMaterial\":0}");
-        AppBuilder.Configure<sing-box.App>()
+        AppBuilder.Configure<singbox.App>()
             .UseHeadless(new AvaloniaHeadlessPlatformOptions())
             .SetupWithoutStarting();
         Measure(8); // Warm framework styles and compiled bindings before comparing list sizes.

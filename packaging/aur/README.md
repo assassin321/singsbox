@@ -1,16 +1,16 @@
-# AUR (`sing-box-bin`)
+# AUR (`singbox-bin`)
 
 Arch/CachyOS/EndeavourOS 用户的"在线安装"入口。包本身不编译任何东西，只是把 Release 里的
 `-package.tar.gz`（INSTALLER_BUILD 那一份，app + sing-box 内核 + .NET 运行时都在里面）重新打包。
 
-**不要用 `-portable.tar.gz`**：那是自更新+便携数据目录的变体，`sing-box-helper` 存在本身就
+**不要用 `-portable.tar.gz`**：那是自更新+便携数据目录的变体，`singbox-helper` 存在本身就
 会打开应用内自更新（会去覆盖 `/usr` 下 root 所有的文件、把 pacman 数据库搞脏），编译期常量
 `IsPortableDistributionBuild` 还会让设置页多出一个在本安装方式下不可能生效的"数据存到程序目录"选项。
 
 ## 命名现状与接管（2026-09 实测）
 
-`sing-box-bin` 已被第三方占用（Submitter `Yukari0201`、当前 Maintainer `jacobmathiesen`、
-Last Packager `Antiz`，0 votes，停在 0.5.0），包的 Upstream URL 指向本项目；`sing-box-appimage`
+`singbox-bin` 已被第三方占用（Submitter `Yukari0201`、当前 Maintainer `jacobmathiesen`、
+Last Packager `Antiz`，0 votes，停在 0.5.0），包的 Upstream URL 指向本项目；`singbox-appimage`
 也被 `Yukari0201` 占用。**换个名字重发不合规**：AUR 提交规则要求"预编译产物必须用 `-bin`
 后缀"且"不要创建重复包"，判重看的是同一个上游软件，不是包名。
 
@@ -43,7 +43,7 @@ unresponsive, the package can be adopted and updated as required"）走接管：
 ## 用户侧（包发布之后）
 
 ```bash
-yay -S sing-box-bin     # 或 paru -S sing-box-bin
+yay -S singbox-bin     # 或 paru -S singbox-bin
 ```
 
 之后随 `pacman -Syu` 升级，**应用内不会自更新**（见下面 package() 里的两个删除）。
@@ -56,20 +56,20 @@ yay -S sing-box-bin     # 或 paru -S sing-box-bin
 4. 推送到 AUR：
 
 ```bash
-git clone ssh://aur@aur.archlinux.org/sing-box-bin.git
-cp packaging/aur/sing-box-bin/PKGBUILD sing-box-bin/
-cd sing-box-bin && updpkgsums && makepkg --printsrcinfo > .SRCINFO
-git add PKGBUILD .SRCINFO && git commit -m "upgpkg: sing-box-bin <ver>-1" && git push
+git clone ssh://aur@aur.archlinux.org/singbox-bin.git
+cp packaging/aur/singbox-bin/PKGBUILD singbox-bin/
+cd singbox-bin && updpkgsums && makepkg --printsrcinfo > .SRCINFO
+git add PKGBUILD .SRCINFO && git commit -m "upgpkg: singbox-bin <ver>-1" && git push
 ```
 
 首次提交前需要一个 AUR 账号并把 SSH 公钥加到账号里。
 
 ## 注意
 
-- `source` 里的 `sing-box.desktop` / `sing-box.png` 用 `raw.githubusercontent.com/<tag>/...` 取，
-  所以**发版的 tag 必须包含 `packaging/linux/sing-box.desktop`**（本次改动一起进仓库即可）。
+- `source` 里的 `singbox.desktop` / `singbox.png` 用 `raw.githubusercontent.com/<tag>/...` 取，
+  所以**发版的 tag 必须包含 `packaging/linux/singbox.desktop`**（本次改动一起进仓库即可）。
 - 本地验证：`makepkg -si`，然后确认
-  `pacman -Ql sing-box-bin | grep -E 'sing-box-helper|sing-box_portable_data'` **没有输出**
-  ——有输出说明自更新文件又混进去了；再确认 `cat /usr/lib/sing-box/.sing-box_package` 输出为
+  `pacman -Ql singbox-bin | grep -E 'singbox-helper|singbox_portable_data'` **没有输出**
+  ——有输出说明自更新文件又混进去了；再确认 `cat /usr/lib/singbox/.singbox_package` 输出为
   `aur`（应用靠这个盖章才知道自己是 AUR 装的），并打开设置页确认**没有**"数据保存到
   程序目录"这个选项。

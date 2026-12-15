@@ -1,15 +1,15 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-  Seeds the real sing-box data directory with N profiles whose config files are `SizeKB` each,
-  launches sing-box, and reports the Task Manager "Memory" column (Working Set - Private).
+  Seeds the real singbox data directory with N profiles whose config files are `SizeKB` each,
+  launches singbox, and reports the Task Manager "Memory" column (Working Set - Private).
 
 .PURPOSE
-  Answers the question: does opening sing-box read the config JSON into memory?
+  Answers the question: does opening singbox read the config JSON into memory?
   If it does, 8 x 2 MB of config must show up as ~16 MB of extra private working set.
 
   Seeded configs are deliberately padded with a large, valid JSON string value so the file
-  is big but still parses. The padding lives in a field sing-box never displays.
+  is big but still parses. The padding lives in a field singbox never displays.
 
 .WARNING
   This overwrites the real data directory. Back it up first.
@@ -17,20 +17,20 @@
 param(
     [int]$ProfileCount = 8,
     [int]$SizeKB = 2048,
-    [string]$DataDir = "$env:APPDATA\Sing-box\data",
-    [string]$ExePath = "$PSScriptRoot\..\..\src\sing-box.GUI\bin\Release\net10.0\sing-box.exe",
+    [string]$DataDir = "$env:APPDATA\SingBox\data",
+    [string]$ExePath = "$PSScriptRoot\..\..\src\singbox.GUI\bin\Release\net10.0\singbox.exe",
     [int]$SettleSeconds = 25,
     [string]$Label = ''
 )
 
 $ErrorActionPreference = 'Stop'
 
-function Stop-Sing-box {
-    Get-Process sing-box -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+function Stop-SingBox {
+    Get-Process singbox -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Seconds 2
 }
 
-Stop-Sing-box
+Stop-SingBox
 
 $localDir = Join-Path $DataDir 'configs\local'
 $remoteDir = Join-Path $DataDir 'configs\remote'
@@ -91,10 +91,10 @@ $proc = Start-Process -FilePath $ExePath -PassThru
 Start-Sleep -Seconds $SettleSeconds
 
 $p = Get-Process -Id $proc.Id -ErrorAction SilentlyContinue
-if (-not $p) { Write-Warning 'sing-box exited early'; exit 1 }
+if (-not $p) { Write-Warning 'singbox exited early'; exit 1 }
 $p.Refresh()
 
-$privWs = (Get-Counter "\Process(sing-box)\Working Set - Private").CounterSamples[0].CookedValue
+$privWs = (Get-Counter "\Process(singbox)\Working Set - Private").CounterSamples[0].CookedValue
 
 Write-Host ''
 Write-Host "=== $Label ($ProfileCount profiles, $([Math]::Round($totalKB)) KB config on disk) ==="
@@ -103,4 +103,4 @@ Write-Host ("Working Set:      {0} MB" -f [math]::Round($p.WorkingSet64 / 1MB, 2
 Write-Host ("Commit (Private Bytes): {0} MB" -f [math]::Round($p.PrivateMemorySize64 / 1MB, 2))
 Write-Host ("Threads: {0}  Handles: {1}" -f $p.Threads.Count, $p.HandleCount)
 
-Stop-Sing-box
+Stop-SingBox

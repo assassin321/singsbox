@@ -1,0 +1,52 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <SolidColorBrush x:Key="SingBoxAccentBrush" Color="#0078D7" />
+      <SolidColorBrush x:Key="SingBoxAccentForegroundBrush" Color="White" />
+      <!-- 选中/展开态边框用的弱化强调色(70% alpha)。运行时由 ThemeService 跟随当前强调色更新,此处为首帧初值(默认强调色 #0078D7 的 70%) -->
+      <SolidColorBrush x:Key="SingBoxAccentBorderBrush" Color="#B30078D7" />
+      <SolidColorBrush x:Key="SingBoxAccentLight1Brush" Color="#429CE3" />
+      <SolidColorBrush x:Key="SingBoxAccentLight2Brush" Color="#76B9ED" />
+      <SolidColorBrush x:Key="SingBoxAccentLight3Brush" Color="#A6D8FF" />
+      <SolidColorBrush x:Key="SingBoxAccentDark1Brush" Color="#005A9E" />
+      <SolidColorBrush x:Key="SingBoxAccentDark2Brush" Color="#004275" />
+      <SolidColorBrush x:Key="SingBoxAccentDark3Brush" Color="#002642" />
+
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="SingBoxControlBackgroundChromeMediumBrush" Color="#FFF1F1F1" />
+          <SolidColorBrush x:Key="SingBoxControlBackgroundChromeMediumLowBrush" Color="#FFF7F7F7" />
+          <SolidColorBrush x:Key="SingBoxControlBackgroundChromeHighBrush" Color="#FFFFFFFF" />
+          <SolidColorBrush x:Key="SingBoxSettingsItemBackgroundBrush" Color="#FFFFFFFF" />
+          <SolidColorBrush x:Key="SingBoxSettingsItemPointerOverBackgroundBrush" Color="#FFF9F9F9" />
+          <SolidColorBrush x:Key="SingBoxSettingsItemBorderBrush" Color="#16000000" />
+          <SolidColorBrush x:Key="SingBoxControlBackgroundBaseLowBrush" Color="#14000000" />
+          <SolidColorBrush x:Key="SingBoxControlBackgroundAltHighBrush" Color="#FFFFFFFF" />
+          <SolidColorBrush x:Key="SingBoxControlBackgroundAltMediumHighBrush" Color="#FFF5F5F5" />
+          <SolidColorBrush x:Key="SingBoxControlForegroundBaseHighBrush" Color="#FF1F1F1F" />
+          <SolidColorBrush x:Key="SingBoxControlForegroundBaseMediumHighBrush" Color="#CC000000" />
+          <SolidColorBrush x:Key="SingBoxControlForegroundBaseMediumBrush" Color="#99000000" />
+          <SolidColorBrush x:Key="SingBoxControlForegroundBaseMediumLowBrush" Color="#66000000" />
+          <SolidColorBrush x:Key="SingBoxControlForegroundBaseLowBrush" Color="#33000000" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="SingBoxControlBackgroundChromeMediumBrush" Color="#FF2B2B2B" />
+          <SolidColorBrush x:Key="SingBoxControlBackgroundChromeMediumLowBrush" Color="#FF242424" />
+          <SolidColorBrush x:Key="SingBoxControlBackgroundChromeHighBrush" Color="#FF1F1F1F" />
+          <SolidColorBrush x:Key="SingBoxSettingsItemBackgroundBrush" Color="#FF2B2B2B" />
+          <SolidColorBrush x:Key="SingBoxSettingsItemPointerOverBackgroundBrush" Color="#FF323232" />
+          <SolidColorBrush x:Key="SingBoxSettingsItemBorderBrush" Color="#18FFFFFF" />
+          <SolidColorBrush x:Key="SingBoxControlBackgroundBaseLowBrush" Color="#26FFFFFF" />
+          <SolidColorBrush x:Key="SingBoxControlBackgroundAltHighBrush" Color="#FF1E1E1E" />
+          <SolidColorBrush x:Key="SingBoxControlBackgroundAltMediumHighBrush" Color="#FF2A2A2A" />
+          <SolidColorBrush x:Key="SingBoxControlForegroundBaseHighBrush" Color="#FFFFFFFF" />
+          <SolidColorBrush x:Key="SingBoxControlForegroundBaseMediumHighBrush" Color="#CCFFFFFF" />
+          <SolidColorBrush x:Key="SingBoxControlForegroundBaseMediumBrush" Color="#99FFFFFF" />
+          <SolidColorBrush x:Key="SingBoxControlForegroundBaseMediumLowBrush" Color="#66FFFFFF" />
+          <SolidColorBrush x:Key="SingBoxControlForegroundBaseLowBrush" Color="#33FFFFFF" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+</Styles>

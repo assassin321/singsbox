@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=SingBox
+Comment=Cross-platform proxy client powered by sing-box
+Exec=singbox
+Icon=singbox
+Terminal=false
+Categories=Network;
+StartupNotify=false
+StartupWMClass=singbox

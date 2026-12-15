@@ -1,4 +1,4 @@
-# nfpm config for Sing-box's .deb and .rpm packages.
+# nfpm config for SingBox's .deb and .rpm packages.
 #
 # This file is a TEMPLATE. nfpm itself does not expand ${...}, so
 # scripts/build/build-linux-packages.sh substitutes the placeholders and renders one copy per
@@ -10,10 +10,10 @@
 #   ${SINGBOX_VERSION}     deb: 1.2.3 or 1.2.3~beta.1   | rpm: 1.2.3
 #   ${SINGBOX_RELEASE}     deb: empty                   | rpm: 1 or 0.1.beta.1
 #   ${SINGBOX_ARCH}        deb: amd64/arm64             | rpm: x86_64/aarch64
-#   ${SINGBOX_STAGE}       staging root (usr/lib/sing-box, usr/share/...)
+#   ${SINGBOX_STAGE}       staging root (usr/lib/singbox, usr/share/...)
 #   ${SINGBOX_MAINTAINER} / ${SINGBOX_HOMEPAGE} / ${SINGBOX_LICENSE}
 
-name: sing-box
+name: singbox
 arch: ${SINGBOX_ARCH}
 platform: linux
 # Debian-style versions (1.2.3~beta.1) are not semver, so validation is off: the script
@@ -24,26 +24,26 @@ version_schema: none
 section: net
 priority: optional
 maintainer: ${SINGBOX_MAINTAINER}
-vendor: Sing-box
+vendor: SingBox
 homepage: ${SINGBOX_HOMEPAGE}
 license: ${SINGBOX_LICENSE}
 description: |
-  Sing-box - cross-platform proxy client powered by sing-box.
+  SingBox - cross-platform proxy client powered by sing-box.
   Ships its own sing-box kernel and supports TUN and system proxy modes.
 
 contents:
   # The whole application, flat, next to the bundled sing-box kernel. The staging step in
-  # the build script already dropped sing-box-helper and .sing-box_portable_data.
-  - src: ${SINGBOX_STAGE}/usr/lib/sing-box
-    dst: /usr/lib/sing-box
-  - src: ${SINGBOX_STAGE}/usr/share/applications/sing-box.desktop
-    dst: /usr/share/applications/sing-box.desktop
-  - src: ${SINGBOX_STAGE}/usr/share/icons/hicolor/256x256/apps/sing-box.png
-    dst: /usr/share/icons/hicolor/256x256/apps/sing-box.png
-  # Only the launcher is on PATH. /usr/lib/sing-box/sing-box resolves to the real path at
+  # the build script already dropped singbox-helper and .singbox_portable_data.
+  - src: ${SINGBOX_STAGE}/usr/lib/singbox
+    dst: /usr/lib/singbox
+  - src: ${SINGBOX_STAGE}/usr/share/applications/singbox.desktop
+    dst: /usr/share/applications/singbox.desktop
+  - src: ${SINGBOX_STAGE}/usr/share/icons/hicolor/256x256/apps/singbox.png
+    dst: /usr/share/icons/hicolor/256x256/apps/singbox.png
+  # Only the launcher is on PATH. /usr/lib/singbox/singbox resolves to the real path at
   # runtime, so the app's own "files next to the executable" lookups keep working.
-  - src: /usr/lib/sing-box/sing-box
-    dst: /usr/bin/sing-box
+  - src: /usr/lib/singbox/singbox
+    dst: /usr/bin/singbox
     type: symlink
 
 overrides:

@@ -1,4 +1,4 @@
-name: Build & Publish sing-box (Direct Release Upload)
+name: Build & Publish singbox (Direct Release Upload)
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   NUGET_XMLDOC_MODE: skip
-  APP_NAME: sing-box
+  APP_NAME: singbox
 
 jobs:
   metadata:
@@ -54,7 +54,7 @@ jobs:
           fi
           shopt -u nocasematch
 
-          app_name="${APP_NAME:-sing-box}"
+          app_name="${APP_NAME:-singbox}"
           release_name="${app_name} ${version}"
 
           {
@@ -108,12 +108,12 @@ jobs:
         include:
           - os: ubuntu-22.04
             rid: linux-x64
-            mainExe: sing-box
-            icon: src/sing-box.GUI/Assets/sing-box_icon.png
+            mainExe: singbox
+            icon: src/singbox.GUI/Assets/singbox_icon.png
           - os: ubuntu-22.04
             rid: linux-arm64
-            mainExe: sing-box
-            icon: src/sing-box.GUI/Assets/sing-box_icon.png
+            mainExe: singbox
+            icon: src/singbox.GUI/Assets/singbox_icon.png
     env:
       VERSION: ${{ needs.metadata.outputs.version }}
       CHANNEL: ${{ needs.metadata.outputs.channel }}
@@ -166,13 +166,13 @@ jobs:
           package_name="${APP_NAME}-${VERSION}-${{ matrix.rid }}-package.tar.gz"
           # INSTALLER_BUILD payload for the .deb/.rpm and for the AUR package. It must not
           # contain the portable data marker (the app would then keep config/kernel/logs
-          # next to the binary, i.e. under read-only /usr) nor sing-box-helper (its presence
+          # next to the binary, i.e. under read-only /usr) nor singbox-helper (its presence
           # alone enables in-app self-updates, which would rewrite root-owned files and
           # desync the package manager database). Built without those two, the app reports
           # itself as package-manager managed and points at apt/dnf/yay instead.
           tar -C "$PUBLISH_DIR_APPIMAGE" \
-            --exclude='sing-box-helper' \
-            --exclude='.sing-box_portable_data' \
+            --exclude='singbox-helper' \
+            --exclude='.singbox_portable_data' \
             --exclude='*.pdb' \
             -czf "$pack_dir/$package_name" .
           echo "PACK_DIR=$pack_dir" >> "$GITHUB_ENV"
