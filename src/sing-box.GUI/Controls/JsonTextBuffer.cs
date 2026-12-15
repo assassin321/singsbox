@@ -1,6 +1,6 @@
 using System;
 
-namespace sing-box.GUI.Controls;
+namespace singbox.GUI.Controls;
 
 /// <summary>
 /// Mutable UTF-16 storage with a gap at the most recent edit. Local typing allocates

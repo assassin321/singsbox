@@ -1,9 +1,9 @@
-using sing-box.Core.Models;
-using sing-box.Core.Services;
+using singbox.Core.Models;
+using singbox.Core.Services;
 using System.Text.Json.Nodes;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 public sealed class ProfileManagerTests
 {

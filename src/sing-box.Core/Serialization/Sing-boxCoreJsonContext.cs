@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using sing-box.Core.Models;
+using singbox.Core.Models;
 
-namespace sing-box.Core.Serialization;
+namespace singbox.Core.Serialization;
 
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,

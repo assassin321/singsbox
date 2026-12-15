@@ -2,7 +2,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 
-namespace sing-box.Core.Serialization;
+namespace singbox.Core.Serialization;
 
 internal static class JsonSerialization
 {

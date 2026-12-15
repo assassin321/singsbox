@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace sing-box.GUI.Controls;
+namespace singbox.GUI.Controls;
 
 /// <summary>Mutable editor document. Only explicit consumers request a full string snapshot.</summary>
 public sealed class JsonTextDocument

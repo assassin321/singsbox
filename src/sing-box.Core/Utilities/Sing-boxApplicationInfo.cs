@@ -2,7 +2,7 @@ using System;
 using System.Reflection;
 using System.Text.RegularExpressions;
 
-namespace sing-box.Core.Utilities;
+namespace singbox.Core.Utilities;
 
 public static class Sing-boxApplicationInfo
 {

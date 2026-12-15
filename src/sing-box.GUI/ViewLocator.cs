@@ -1,9 +1,9 @@
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
-using sing-box.ViewModels;
-using sing-box.Views.Pages;
+using singbox.ViewModels;
+using singbox.Views.Pages;
 
-namespace sing-box;
+namespace singbox;
 
 public class ViewLocator : IDataTemplate
 {

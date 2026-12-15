@@ -1,7 +1,7 @@
 using System;
-using sing-box.Core.Models;
+using singbox.Core.Models;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 /// <summary>Appearance state shared by the settings page and the main window.</summary>
 public sealed class WindowMaterialService

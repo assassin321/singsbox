@@ -1,4 +1,4 @@
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 public readonly record struct ApiPortPlan(int NativeApiPort);
 

@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 /// <summary>
 /// In-process mock of the sing-box daemon StartedService gRPC API. It reproduces the

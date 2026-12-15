@@ -1,7 +1,7 @@
-using sing-box.Core.Utilities;
+using singbox.Core.Utilities;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 public sealed class Sing-boxApplicationInfoTests
 {

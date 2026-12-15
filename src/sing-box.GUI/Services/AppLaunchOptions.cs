@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public sealed class AppLaunchOptions
 {

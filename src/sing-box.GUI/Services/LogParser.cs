@@ -1,7 +1,7 @@
 using System;
 using System.Buffers;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 internal static class LogParser
 {

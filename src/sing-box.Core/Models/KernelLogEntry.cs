@@ -1,3 +1,3 @@
-namespace sing-box.Core.Models;
+namespace singbox.Core.Models;
 
 public readonly record struct KernelLogEntry(string Level, string Message);

@@ -1,6 +1,6 @@
 using System.Buffers;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 /// <summary>
 /// Strips ANSI escape sequences (color codes and sing-box line counters) from raw

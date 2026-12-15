@@ -1,10 +1,10 @@
 using System.IO.Compression;
 using System.Reflection;
-using sing-box.Core.Models;
-using sing-box.Core.Services;
+using singbox.Core.Models;
+using singbox.Core.Services;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 public sealed class KernelManagerTests : IDisposable
 {

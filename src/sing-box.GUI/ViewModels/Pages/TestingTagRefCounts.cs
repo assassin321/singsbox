@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace sing-box.ViewModels;
+namespace singbox.ViewModels;
 
 /// <summary>
 /// Ref-counted "this outbound tag is being tested" set, kept pure (no Avalonia types) so

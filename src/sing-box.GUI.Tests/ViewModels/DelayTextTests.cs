@@ -1,7 +1,7 @@
-using sing-box.ViewModels;
+using singbox.ViewModels;
 using Xunit;
 
-namespace sing-box.GUI.Tests.ViewModels;
+namespace singbox.GUI.Tests.ViewModels;
 
 /// <summary>
 /// Regression guards for the delay cell. It has to answer two questions from ONE

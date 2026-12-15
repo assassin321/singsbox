@@ -1,10 +1,10 @@
 using System.Text.Json;
-using sing-box.Core.Models;
-using sing-box.Core.Services;
-using sing-box.GUI.Services;
+using singbox.Core.Models;
+using singbox.Core.Services;
+using singbox.GUI.Services;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 public class WindowMaterialTests
 {

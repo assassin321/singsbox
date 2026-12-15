@@ -7,14 +7,14 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Layout;
 using Avalonia.Media;
-using sing-box.Core.Services;
-using sing-box.Core.Utilities;
-using sing-box.GUI.Services;
+using singbox.Core.Services;
+using singbox.Core.Utilities;
+using singbox.GUI.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using NuGet.Versioning;
 
-namespace sing-box.ViewModels;
+namespace singbox.ViewModels;
 
 public partial class AppUpdateCoordinator : ObservableObject
 {

@@ -1,4 +1,4 @@
-namespace sing-box.Core.Services.SingBoxApi;
+namespace singbox.Core.Services.SingBoxApi;
 
 internal static class SingBoxApiClientFactory
 {

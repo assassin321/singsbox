@@ -6,11 +6,11 @@ using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using sing-box.Core.Models;
-using sing-box.Core.Services;
-using sing-box.GUI.Controls;
-using sing-box.GUI.Services;
-using sing-box.ViewModels;
+using singbox.Core.Models;
+using singbox.Core.Services;
+using singbox.GUI.Controls;
+using singbox.GUI.Services;
+using singbox.ViewModels;
 
 internal static class ProfileDocumentProbe
 {

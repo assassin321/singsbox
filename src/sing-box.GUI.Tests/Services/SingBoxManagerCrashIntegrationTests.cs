@@ -1,15 +1,15 @@
 using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 using System.Text;
-using sing-box.Core.Models;
-using sing-box.Core.Services;
-using sing-box.Core.Services.SingBoxApi;
-using sing-box.GUI.Models;
-using sing-box.GUI.Services;
+using singbox.Core.Models;
+using singbox.Core.Services;
+using singbox.Core.Services.SingBoxApi;
+using singbox.GUI.Models;
+using singbox.GUI.Services;
 using DaemonLogLevel = Daemon.LogLevel;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 [Collection(SingBoxApiGlobalStateCollection.Name)]
 public sealed class SingBoxManagerCrashIntegrationTests

@@ -1,7 +1,7 @@
-using sing-box.GUI.Services;
+using singbox.GUI.Services;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 public sealed class AppLaunchOptionsTests
 {

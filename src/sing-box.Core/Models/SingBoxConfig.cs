@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace sing-box.Core.Models;
+namespace singbox.Core.Models;
 
 public class SingBoxConfig
 {

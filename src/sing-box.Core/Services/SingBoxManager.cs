@@ -2,11 +2,11 @@ using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
-using sing-box.Core.Models;
-using sing-box.Core.Services.SingBoxApi;
-using sing-box.Core.Utilities;
+using singbox.Core.Models;
+using singbox.Core.Services.SingBoxApi;
+using singbox.Core.Utilities;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 public interface ISingBoxManager
 {

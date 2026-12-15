@@ -1,8 +1,8 @@
-using sing-box.Core.Utilities;
-using sing-box.GUI.Services;
+using singbox.Core.Utilities;
+using singbox.GUI.Services;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 /// <summary>
 /// Guards the wording for package-managed installs. Those packages deliberately ship without

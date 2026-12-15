@@ -1,5 +1,5 @@
-using sing-box.GUI.Serialization;
-using sing-box.Core.Services;
+using singbox.GUI.Serialization;
+using singbox.Core.Services;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -11,7 +11,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 internal sealed class SingBoxDashboardBootstrapService : IDisposable
 {

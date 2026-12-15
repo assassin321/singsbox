@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Text.RegularExpressions;
-using sing-box.Core.Utilities;
-using sing-box.GUI.Services;
+using singbox.Core.Utilities;
+using singbox.GUI.Services;
 
 var samples = new (string Name, string Message)[]
 {

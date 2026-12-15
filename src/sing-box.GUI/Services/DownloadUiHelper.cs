@@ -4,9 +4,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
-using sing-box.Core.Utilities;
+using singbox.Core.Utilities;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public static class DownloadUiHelper
 {

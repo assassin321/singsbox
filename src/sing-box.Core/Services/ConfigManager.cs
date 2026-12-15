@@ -1,7 +1,7 @@
-using sing-box.Core.Models;
-using sing-box.Core.Serialization;
+using singbox.Core.Models;
+using singbox.Core.Serialization;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 public interface IConfigManager
 {

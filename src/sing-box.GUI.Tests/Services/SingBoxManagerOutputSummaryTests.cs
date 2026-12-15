@@ -1,7 +1,7 @@
-using sing-box.Core.Services;
+using singbox.Core.Services;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 /// <summary>
 /// The start-failure status line only gets a short diagnostic tail of the kernel

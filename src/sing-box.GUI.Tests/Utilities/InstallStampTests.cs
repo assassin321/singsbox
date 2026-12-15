@@ -1,8 +1,8 @@
 using System.IO;
-using sing-box.Core.Utilities;
+using singbox.Core.Utilities;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Utilities;
+namespace singbox.GUI.Tests.Utilities;
 
 /// <summary>
 /// Guards the packager stamp. A .deb, a .rpm and an AUR package install to the same directory

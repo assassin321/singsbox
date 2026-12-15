@@ -1,7 +1,7 @@
-using sing-box.Core.Utilities;
+using singbox.Core.Utilities;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Utilities;
+namespace singbox.GUI.Tests.Utilities;
 
 public sealed class SingBoxLogLevelHelperTests
 {

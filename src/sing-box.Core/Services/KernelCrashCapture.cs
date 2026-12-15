@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 internal sealed record KernelExitDiagnostics(
     string SummaryMessage,

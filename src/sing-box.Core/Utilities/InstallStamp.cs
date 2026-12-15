@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace sing-box.Core.Utilities;
+namespace singbox.Core.Utilities;
 
 /// <summary>
 /// Which distribution format the running install came from.

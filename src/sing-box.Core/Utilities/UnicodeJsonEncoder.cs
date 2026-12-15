@@ -1,6 +1,6 @@
 using System.Text.Encodings.Web;
 
-namespace sing-box.Core.Utilities;
+namespace singbox.Core.Utilities;
 
 /// <summary>
 /// 仅转义 JSON 规范强制要求的字符（U+0000–U+001F 控制字符、双引号、反斜杠）。

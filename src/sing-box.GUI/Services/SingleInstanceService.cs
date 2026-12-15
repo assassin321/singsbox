@@ -5,9 +5,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Threading;
-using sing-box.Core.Utilities;
+using singbox.Core.Utilities;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public static class SingleInstanceService
 {

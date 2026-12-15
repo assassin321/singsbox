@@ -7,7 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Threading;
 
-namespace sing-box.Controls;
+namespace singbox.Controls;
 
 public class SparklineChart : Control
 {

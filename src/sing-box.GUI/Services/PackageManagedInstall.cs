@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using sing-box.Core.Utilities;
+using singbox.Core.Utilities;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 /// <summary>
 /// Recognises installs owned by a system package manager (.deb / .rpm / AUR) and maps the

@@ -2,10 +2,10 @@ using System;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using sing-box.Core.Models;
-using sing-box.GUI.Services;
+using singbox.Core.Models;
+using singbox.GUI.Services;
 
-namespace sing-box.ViewModels;
+namespace singbox.ViewModels;
 
 public partial class SettingsViewModel
 {

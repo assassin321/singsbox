@@ -5,7 +5,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 
-namespace sing-box.GUI.Helpers;
+namespace singbox.GUI.Helpers;
 
 /// <summary>
 /// 为 ScrollViewer 提供丝滑滚轮阻尼/平滑滚动的附加行为。

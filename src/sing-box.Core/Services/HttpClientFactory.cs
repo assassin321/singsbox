@@ -1,9 +1,9 @@
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
-using sing-box.Core.Utilities;
+using singbox.Core.Utilities;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 /// <summary>
 /// Shared HttpClient instances to avoid socket exhaustion and reduce memory overhead.

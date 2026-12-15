@@ -7,11 +7,11 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
-using sing-box.Core.Services;
-using sing-box.GUI.Controls;
-using sing-box.ViewModels;
+using singbox.Core.Services;
+using singbox.GUI.Controls;
+using singbox.ViewModels;
 
-namespace sing-box.Views.Pages;
+namespace singbox.Views.Pages;
 
 public partial class ProfilesView : UserControl
 {

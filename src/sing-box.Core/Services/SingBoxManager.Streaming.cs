@@ -1,8 +1,8 @@
 using Grpc.Core;
-using sing-box.Core.Models;
-using sing-box.Core.Services.SingBoxApi;
+using singbox.Core.Models;
+using singbox.Core.Services.SingBoxApi;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 /// <summary>
 /// Long-lived streaming subscriptions over the sing-box gRPC daemon API.

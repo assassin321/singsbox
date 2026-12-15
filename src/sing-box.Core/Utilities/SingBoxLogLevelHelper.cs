@@ -1,4 +1,4 @@
-namespace sing-box.Core.Utilities;
+namespace singbox.Core.Utilities;
 
 public static class SingBoxLogLevelHelper
 {

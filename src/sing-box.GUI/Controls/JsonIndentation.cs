@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace sing-box.GUI.Controls;
+namespace singbox.GUI.Controls;
 
 internal static class JsonIndentation
 {

@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Net;
 using Downloader;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 public sealed class FileDownloadProgress
 {

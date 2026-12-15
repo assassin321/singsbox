@@ -1,11 +1,11 @@
 using System.Net;
 using System.Net.Sockets;
-using sing-box.Core.Services;
-using sing-box.Core.Services.SingBoxApi;
+using singbox.Core.Services;
+using singbox.Core.Services.SingBoxApi;
 using Daemon;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 /// <summary>
 /// Unit tests for the pure helpers of the gRPC API client. These encode the

@@ -2,13 +2,13 @@ using System.Reflection;
 using System.Globalization;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using sing-box.Core.Models;
-using sing-box.Core.Services;
-using sing-box.Core.Utilities;
-using sing-box.ViewModels;
+using singbox.Core.Models;
+using singbox.Core.Services;
+using singbox.Core.Utilities;
+using singbox.ViewModels;
 using Xunit;
 
-namespace sing-box.GUI.Tests.ViewModels;
+namespace singbox.GUI.Tests.ViewModels;
 
 [Collection("Avalonia UI")]
 public class ConnectionsViewModelTests

@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Reflection;
 using System.Text.Json;
-using sing-box.GUI.Controls;
+using singbox.GUI.Controls;
 
 internal static class IndentationPerformanceProbe
 {

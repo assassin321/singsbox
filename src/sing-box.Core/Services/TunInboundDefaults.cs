@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 public static class TunInboundDefaults
 {

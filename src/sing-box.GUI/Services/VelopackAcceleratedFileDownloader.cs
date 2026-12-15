@@ -4,10 +4,10 @@ using System.IO;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using sing-box.Core.Services;
+using singbox.Core.Services;
 using Velopack.Sources;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public sealed class VelopackAcceleratedFileDownloader : HttpClientFileDownloader
 {

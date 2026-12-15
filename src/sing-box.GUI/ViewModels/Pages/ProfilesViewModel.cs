@@ -10,14 +10,14 @@ using System.Text;
 using System.Text.Json;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using sing-box.Core.Services;
-using sing-box.Core.Models;
-using sing-box.Core.Utilities;
-using sing-box.GUI.Models;
-using sing-box.GUI.Services;
+using singbox.Core.Services;
+using singbox.Core.Models;
+using singbox.Core.Utilities;
+using singbox.GUI.Models;
+using singbox.GUI.Services;
 using Avalonia.Threading;
 
-namespace sing-box.ViewModels;
+namespace singbox.ViewModels;
 
 public partial class ProfilesViewModel : PageViewModelBase, IDisposable
 {

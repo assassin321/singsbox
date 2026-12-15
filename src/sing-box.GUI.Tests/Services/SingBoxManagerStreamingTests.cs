@@ -1,8 +1,8 @@
-using sing-box.Core.Services;
+using singbox.Core.Services;
 using Daemon;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 /// <summary>
 /// Tests for the production connection-events merge engine

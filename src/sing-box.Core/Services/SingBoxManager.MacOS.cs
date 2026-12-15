@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 public partial class SingBoxManager
 {

@@ -1,7 +1,7 @@
 using System;
-using sing-box.Core.Models;
+using singbox.Core.Models;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public sealed class ProxyModeCacheService
 {

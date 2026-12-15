@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Avalonia.Threading;
-using sing-box.Core.Models;
-using sing-box.GUI.Models;
+using singbox.Core.Models;
+using singbox.GUI.Models;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public sealed class LogStore
 {

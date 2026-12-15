@@ -6,10 +6,10 @@ using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using sing-box.Core.Models;
-using sing-box.GUI.Services;
-using sing-box.ViewModels;
-using sing-box.Views.Pages;
+using singbox.Core.Models;
+using singbox.GUI.Services;
+using singbox.ViewModels;
+using singbox.Views.Pages;
 
 // Counts actual realized controls and managed allocations, not GPU memory or AOT working set.
 internal static class ProfileListProbe

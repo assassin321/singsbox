@@ -5,10 +5,10 @@ using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics.X86;
 using System.Text.RegularExpressions;
-using sing-box.Core.Models;
-using sing-box.Core.Utilities;
+using singbox.Core.Models;
+using singbox.Core.Utilities;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 public interface IKernelManager
 {

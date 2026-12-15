@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace sing-box.GUI.Controls;
+namespace singbox.GUI.Controls;
 
 public enum JsonTokenKind
 {

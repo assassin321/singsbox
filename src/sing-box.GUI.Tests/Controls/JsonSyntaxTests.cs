@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using sing-box.GUI.Controls;
+using singbox.GUI.Controls;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Controls;
+namespace singbox.GUI.Tests.Controls;
 
 public class JsonSyntaxTests
 {

@@ -3,9 +3,9 @@ using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 using Avalonia.Threading;
-using sing-box.Core.Utilities;
+using singbox.Core.Utilities;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 /// <summary>
 /// Process-wide last-resort exception handlers.

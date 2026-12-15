@@ -1,8 +1,8 @@
 using Avalonia.Threading;
-using sing-box.Core.Models;
-using sing-box.Core.Services;
-using sing-box.GUI.Models;
-using sing-box.GUI.Services;
+using singbox.Core.Models;
+using singbox.Core.Services;
+using singbox.GUI.Models;
+using singbox.GUI.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
@@ -15,7 +15,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace sing-box.ViewModels;
+namespace singbox.ViewModels;
 
 public partial class GroupsViewModel : PageViewModelBase
 {

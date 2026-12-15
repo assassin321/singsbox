@@ -6,7 +6,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 
-namespace sing-box.GUI.Helpers;
+namespace singbox.GUI.Helpers;
 
 public class EmojiTextHelper
 {

@@ -12,15 +12,15 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using sing-box.Core.Models;
-using sing-box.Core.Services;
-using sing-box.Core.Utilities;
+using singbox.Core.Models;
+using singbox.Core.Services;
+using singbox.Core.Utilities;
 using NuGet.Versioning;
 using Velopack;
 using Velopack.Locators;
 using Velopack.Sources;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public interface IAppUpdateService
 {

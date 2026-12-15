@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
 
-namespace sing-box.Core.Utilities;
+namespace singbox.Core.Utilities;
 
 /// <summary>
 /// Provides helpers to set or clear the system proxy settings.

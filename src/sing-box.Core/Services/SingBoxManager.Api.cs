@@ -3,10 +3,10 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
-using sing-box.Core.Models;
-using sing-box.Core.Services.SingBoxApi;
+using singbox.Core.Models;
+using singbox.Core.Services.SingBoxApi;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 public partial class SingBoxManager
 {

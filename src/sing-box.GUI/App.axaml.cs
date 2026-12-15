@@ -4,19 +4,19 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
-using sing-box.Core.Models;
-using sing-box.Core.Services;
-using sing-box.Core.Utilities;
-using sing-box.GUI.Services;
-using sing-box.ViewModels;
-using sing-box.Views;
+using singbox.Core.Models;
+using singbox.Core.Services;
+using singbox.Core.Utilities;
+using singbox.GUI.Services;
+using singbox.ViewModels;
+using singbox.Views;
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 
-namespace sing-box;
+namespace singbox;
 
 public partial class App : Application
 {

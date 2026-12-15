@@ -1,11 +1,11 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Platform;
-using sing-box.Core.Models;
-using sing-box.Core.Utilities;
-using sing-box.GUI.Models;
-using sing-box.GUI.Services;
-using sing-box.ViewModels;
+using singbox.Core.Models;
+using singbox.Core.Utilities;
+using singbox.GUI.Models;
+using singbox.GUI.Services;
+using singbox.ViewModels;
 using System;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 
-namespace sing-box.Views;
+namespace singbox.Views;
 
 public partial class MainWindow : Window
 {

@@ -5,12 +5,12 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using sing-box.ViewModels;
+using singbox.ViewModels;
 using System;
 using System.Collections.Specialized;
 using System.ComponentModel;
 
-namespace sing-box.Views.Pages;
+namespace singbox.Views.Pages;
 
 public partial class LogsView : UserControl
 {

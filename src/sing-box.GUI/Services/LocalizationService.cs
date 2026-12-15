@@ -4,10 +4,10 @@ using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Styling;
-using sing-box.Core.Models;
-using sing-box.GUI.Resources.Localization;
+using singbox.Core.Models;
+using singbox.GUI.Resources.Localization;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public interface ILocalizationService : INotifyPropertyChanged
 {

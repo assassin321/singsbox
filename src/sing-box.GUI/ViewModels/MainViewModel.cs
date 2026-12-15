@@ -1,10 +1,10 @@
 using Avalonia.Controls.ApplicationLifetimes;
-using sing-box.Core.Models;
-using sing-box.Core.Services;
-using sing-box.Core.Utilities;
-using sing-box.GUI.Models;
-using sing-box.GUI.Services;
-using sing-box.Views;
+using singbox.Core.Models;
+using singbox.Core.Services;
+using singbox.Core.Utilities;
+using singbox.GUI.Models;
+using singbox.GUI.Services;
+using singbox.Views;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 using Avalonia.Threading;
 using Avalonia;
 
-namespace sing-box.ViewModels;
+namespace singbox.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {

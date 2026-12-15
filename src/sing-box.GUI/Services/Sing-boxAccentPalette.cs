@@ -3,7 +3,7 @@ using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent2;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 /// <summary>Keeps Sing-box's accent shades consistent across Fluent2 theme updates.</summary>
 internal sealed class Sing-boxAccentPalette : ColorPaletteResources

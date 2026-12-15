@@ -4,9 +4,9 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using sing-box.Core.Services;
+using singbox.Core.Services;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public static class HttpDownloadHelper
 {

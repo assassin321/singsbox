@@ -1,8 +1,8 @@
 using Avalonia.Media;
-using sing-box.GUI.Services;
+using singbox.GUI.Services;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 public class Sing-boxAccentPaletteTests
 {

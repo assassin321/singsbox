@@ -1,11 +1,11 @@
 using System.Runtime.CompilerServices;
-using sing-box.Core.Models;
+using singbox.Core.Models;
 using Daemon;
 using Google.Protobuf.WellKnownTypes;
 using Grpc.Core;
 using Grpc.Net.Client;
 
-namespace sing-box.Core.Services.SingBoxApi;
+namespace singbox.Core.Services.SingBoxApi;
 
 internal sealed class SingBoxGrpcApiClient : ISingBoxApiClient, IDisposable
 {

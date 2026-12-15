@@ -4,9 +4,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Styling;
-using sing-box.Core.Models;
+using singbox.Core.Models;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 /// <summary>Owned dialogs share the app material; subscriptions live only as long as ShowDialog.</summary>
 public static class OwnedDialogAppearance

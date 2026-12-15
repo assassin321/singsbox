@@ -1,4 +1,4 @@
-namespace sing-box.ViewModels;
+namespace singbox.ViewModels;
 
 /// <summary>
 /// What the delay cell is currently showing. Text AND colour must both come from

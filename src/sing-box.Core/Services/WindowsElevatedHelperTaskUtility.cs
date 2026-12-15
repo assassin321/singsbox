@@ -5,7 +5,7 @@ using System.Security.Principal;
 using System.Text;
 using System.Xml.Linq;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 public readonly record struct WindowsElevatedHelperTaskRegistrationResult(
     bool Success,

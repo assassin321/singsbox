@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace sing-box.Core.Models;
+namespace singbox.Core.Models;
 
 public static class AppLanguageHelper
 {

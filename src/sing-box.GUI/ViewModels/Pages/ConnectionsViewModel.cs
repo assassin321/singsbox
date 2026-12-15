@@ -7,12 +7,12 @@ using System.Threading.Tasks;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using sing-box.Core.Services;
-using sing-box.Core.Models;
-using sing-box.Core.Utilities;
-using sing-box.GUI.Models;
+using singbox.Core.Services;
+using singbox.Core.Models;
+using singbox.Core.Utilities;
+using singbox.GUI.Models;
 
-namespace sing-box.ViewModels;
+namespace singbox.ViewModels;
 
 public partial class ConnectionsViewModel : PageViewModelBase, IDisposable
 {

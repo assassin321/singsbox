@@ -1,4 +1,4 @@
-namespace sing-box.GUI.Models;
+namespace singbox.GUI.Models;
 
 public enum LogSource
 {

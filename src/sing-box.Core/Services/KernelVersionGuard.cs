@@ -1,6 +1,6 @@
-using sing-box.Core.Utilities;
+using singbox.Core.Utilities;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 /// <summary>
 /// Hard gate for the minimum supported sing-box kernel version.

@@ -2,10 +2,10 @@ using System;
 using System.IO;
 using System.Net.Http;
 using System.Threading.Tasks;
-using sing-box.Core.Models;
-using sing-box.Core.Services;
+using singbox.Core.Models;
+using singbox.Core.Services;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public sealed record RemoteConfigUpdateResult(bool Success, string? ConfigPath, string? ErrorMessage, bool UsedProxy);
 

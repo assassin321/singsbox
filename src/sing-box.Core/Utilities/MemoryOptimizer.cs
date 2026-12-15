@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace sing-box.Core.Utilities;
+namespace singbox.Core.Utilities;
 
 /// <summary>
 /// Proactive memory optimization utility: compacts the managed heaps and returns the

@@ -1,6 +1,6 @@
 using System;
 
-namespace sing-box.GUI.Controls;
+namespace singbox.GUI.Controls;
 
 /// <summary>Read-only character access without materializing a mutable document.</summary>
 public readonly struct JsonTextSource

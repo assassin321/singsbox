@@ -7,7 +7,7 @@ using System.Runtime.Versioning;
 using System.Text;
 using Microsoft.Win32;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public interface IStartupService
 {

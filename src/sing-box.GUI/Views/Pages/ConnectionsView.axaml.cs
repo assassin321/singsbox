@@ -2,9 +2,9 @@ using Avalonia;
 using Avalonia.Controls;
 using System;
 using System.ComponentModel;
-using sing-box.ViewModels;
+using singbox.ViewModels;
 
-namespace sing-box.Views.Pages;
+namespace singbox.Views.Pages;
 
 public partial class ConnectionsView : UserControl
 {

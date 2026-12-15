@@ -1,7 +1,7 @@
-using sing-box.Core.Services;
+using singbox.Core.Services;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 public sealed class SecretProtectorTests
 {

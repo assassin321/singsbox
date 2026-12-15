@@ -16,7 +16,7 @@ using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 
-namespace sing-box.GUI.Controls;
+namespace singbox.GUI.Controls;
 
 public sealed partial class JsonConfigEditor : Grid
 {

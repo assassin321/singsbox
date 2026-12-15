@@ -1,9 +1,9 @@
-using sing-box.Core.Services;
+using singbox.Core.Services;
 using System.Net;
 using System.Net.Sockets;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 public sealed class ApiPortPlannerTests
 {

@@ -1,7 +1,7 @@
 using Daemon;
-using sing-box.Core.Models;
+using singbox.Core.Models;
 
-namespace sing-box.Core.Services.SingBoxApi;
+namespace singbox.Core.Services.SingBoxApi;
 
 internal interface ISingBoxApiClient
 {

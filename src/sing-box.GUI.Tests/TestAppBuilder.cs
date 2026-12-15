@@ -1,7 +1,7 @@
 using Avalonia;
 using Avalonia.Headless;
 
-namespace sing-box.GUI.Tests;
+namespace singbox.GUI.Tests;
 
 public static class TestAppBuilder
 {

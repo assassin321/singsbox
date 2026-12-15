@@ -3,9 +3,9 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Platform;
 using Avalonia.Threading;
-using sing-box.Core.Models;
-using sing-box.ViewModels;
-using sing-box.Views;
+using singbox.Core.Models;
+using singbox.ViewModels;
+using singbox.Views;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -13,7 +13,7 @@ using System.ComponentModel;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public sealed class TrayMenuService : IDisposable
 {

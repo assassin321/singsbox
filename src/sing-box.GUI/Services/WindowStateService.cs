@@ -1,10 +1,10 @@
 using System;
 using System.IO;
 using System.Text.Json;
-using sing-box.Core.Utilities;
-using sing-box.GUI.Serialization;
+using singbox.Core.Utilities;
+using singbox.GUI.Serialization;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public interface IWindowStateService
 {

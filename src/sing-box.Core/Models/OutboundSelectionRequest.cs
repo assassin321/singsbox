@@ -1,4 +1,4 @@
-namespace sing-box.Core.Models;
+namespace singbox.Core.Models;
 
 internal sealed class OutboundSelectionRequest
 {

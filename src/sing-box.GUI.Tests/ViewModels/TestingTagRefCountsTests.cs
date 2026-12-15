@@ -1,7 +1,7 @@
-using sing-box.ViewModels;
+using singbox.ViewModels;
 using Xunit;
 
-namespace sing-box.GUI.Tests.ViewModels;
+namespace singbox.GUI.Tests.ViewModels;
 
 /// <summary>
 /// Regression guard for the shared-node case: with the group re-entry guard removed, two

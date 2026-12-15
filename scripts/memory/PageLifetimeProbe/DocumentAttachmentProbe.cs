@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Avalonia.Threading;
-using sing-box.GUI.Controls;
+using singbox.GUI.Controls;
 
 internal static class DocumentAttachmentProbe
 {

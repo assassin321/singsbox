@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Localization;
+namespace singbox.GUI.Tests.Localization;
 
 /// <summary>
 /// Guards the localization dictionaries. Without this, deleting a key from ONE dictionary

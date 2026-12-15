@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 /// <summary>
 /// Groups every test class that points <see cref="sing-box.Core.Services.HttpClientFactory"/>

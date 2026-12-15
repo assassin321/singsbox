@@ -1,4 +1,4 @@
-namespace sing-box.Core.Models;
+namespace singbox.Core.Models;
 
 /// <summary>
 /// Severity for sing-box's own manager logs: Debug = 0 and higher values mean

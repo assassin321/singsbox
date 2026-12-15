@@ -2,10 +2,10 @@ using System;
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Fonts;
-using sing-box.GUI.Services;
+using singbox.GUI.Services;
 using Velopack;
 
-namespace sing-box;
+namespace singbox;
 
 sealed class Program
 {

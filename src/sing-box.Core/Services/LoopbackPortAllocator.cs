@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Sockets;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 public static class LoopbackPortAllocator
 {

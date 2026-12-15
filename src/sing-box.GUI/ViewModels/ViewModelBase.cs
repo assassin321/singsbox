@@ -1,10 +1,10 @@
 using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using sing-box.GUI.Models;
-using sing-box.GUI.Services;
+using singbox.GUI.Models;
+using singbox.GUI.Services;
 
-namespace sing-box.ViewModels;
+namespace singbox.ViewModels;
 
 public abstract partial class ViewModelBase : ObservableObject
 {

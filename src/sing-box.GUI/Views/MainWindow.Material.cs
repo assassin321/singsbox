@@ -4,10 +4,10 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Media;
 using Avalonia.Styling;
-using sing-box.Core.Models;
-using sing-box.GUI.Services;
+using singbox.Core.Models;
+using singbox.GUI.Services;
 
-namespace sing-box.Views;
+namespace singbox.Views;
 
 public partial class MainWindow
 {

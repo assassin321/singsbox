@@ -4,7 +4,7 @@ using System.Net.Http.Headers;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 public static class GitHubMirrorHelper
 {

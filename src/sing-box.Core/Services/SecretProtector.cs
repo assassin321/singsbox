@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 /// <summary>
 /// Protects the persisted native API secret at rest. On Windows the secret can fully

@@ -6,9 +6,9 @@ using Avalonia.Platform;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent2;
 using Avalonia.Threading;
-using sing-box.Core.Models;
+using singbox.Core.Models;
 
-namespace sing-box.GUI.Services;
+namespace singbox.GUI.Services;
 
 public interface IThemeService
 {

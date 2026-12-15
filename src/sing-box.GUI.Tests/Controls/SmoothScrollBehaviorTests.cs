@@ -4,10 +4,10 @@ using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Themes.Fluent2;
 using Avalonia.Threading;
-using sing-box.GUI.Helpers;
+using singbox.GUI.Helpers;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Controls;
+namespace singbox.GUI.Tests.Controls;
 
 [Collection("Avalonia UI")]
 public class SmoothScrollBehaviorTests

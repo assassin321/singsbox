@@ -4,7 +4,7 @@ using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Platform;
 using Avalonia.Threading;
-using sing-box.GUI.Controls;
+using singbox.GUI.Controls;
 
 internal static class ClipboardProbe
 {

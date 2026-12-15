@@ -7,9 +7,9 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 using Avalonia.VisualTree;
-using sing-box.ViewModels;
+using singbox.ViewModels;
 
-namespace sing-box.GUI.Controls;
+namespace singbox.GUI.Controls;
 
 public sealed class ProxyItemControl : Control
 {

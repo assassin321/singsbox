@@ -1,8 +1,8 @@
-using sing-box.Core.Models;
-using sing-box.Core.Services;
+using singbox.Core.Models;
+using singbox.Core.Services;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 /// <summary>
 /// Covers the app-level switches the dashboard reads and writes. They used to be per-profile

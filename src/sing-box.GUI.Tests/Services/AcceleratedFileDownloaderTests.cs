@@ -1,10 +1,10 @@
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
-using sing-box.Core.Services;
+using singbox.Core.Services;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 [Collection(DownloaderGlobalStateCollection.Name)]
 public sealed class AcceleratedFileDownloaderTests

@@ -1,10 +1,10 @@
-using sing-box.Core.Services;
-using sing-box.Core.Services.SingBoxApi;
+using singbox.Core.Services;
+using singbox.Core.Services.SingBoxApi;
 using Grpc.Core;
 using Microsoft.AspNetCore.Builder;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 /// <summary>
 /// Wire-level integration tests: the real <see cref="SingBoxGrpcApiClient"/> against an

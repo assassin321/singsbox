@@ -1,7 +1,7 @@
-using sing-box.Core.Services;
+using singbox.Core.Services;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 /// <summary>
 /// Tests for the hard kernel version gate: every entry point (start, online

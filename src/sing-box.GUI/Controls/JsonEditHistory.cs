@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace sing-box.GUI.Controls;
+namespace singbox.GUI.Controls;
 
 /// <summary>编辑历史中需要随文本一起恢复的光标/视口状态。</summary>
 public readonly record struct CaretState(int Caret, int Anchor, double HOffset, double VOffset);

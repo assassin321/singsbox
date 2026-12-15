@@ -2,11 +2,11 @@ using System.Net;
 using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Text;
-using sing-box.Core.Services;
-using sing-box.GUI.Services;
+using singbox.Core.Services;
+using singbox.GUI.Services;
 using Xunit;
 
-namespace sing-box.GUI.Tests.Services;
+namespace singbox.GUI.Tests.Services;
 
 [Collection(DownloaderGlobalStateCollection.Name)]
 public sealed class AppUpdateServiceTests

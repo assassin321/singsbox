@@ -3,11 +3,11 @@ using System.Net;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
-using sing-box.Core.Models;
-using sing-box.Core.Serialization;
-using sing-box.Core.Utilities;
+using singbox.Core.Models;
+using singbox.Core.Serialization;
+using singbox.Core.Utilities;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 public interface IProfileManager
 {

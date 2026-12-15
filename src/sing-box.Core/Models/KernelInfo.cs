@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace sing-box.Core.Models;
+namespace singbox.Core.Models;
 
 public class KernelInfo
 {

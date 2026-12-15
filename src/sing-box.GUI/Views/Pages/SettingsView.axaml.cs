@@ -1,10 +1,10 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
-using sing-box.ViewModels;
+using singbox.ViewModels;
 using System;
 
-namespace sing-box.Views.Pages;
+namespace singbox.Views.Pages;
 
 public partial class SettingsView : UserControl
 {

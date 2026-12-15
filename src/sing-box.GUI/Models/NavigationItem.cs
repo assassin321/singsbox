@@ -1,7 +1,7 @@
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace sing-box.GUI.Models;
+namespace singbox.GUI.Models;
 
 public sealed partial class NavigationItem : ObservableObject
 {

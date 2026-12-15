@@ -1,7 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 
-namespace sing-box.GUI.Resources.Localization;
+namespace singbox.GUI.Resources.Localization;
 
 public partial class Strings_zh_Hans : ResourceDictionary
 {

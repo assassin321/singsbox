@@ -1,9 +1,9 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text.Json;
-using sing-box.Core.Models;
+using singbox.Core.Models;
 
-namespace sing-box.Core.Services;
+namespace singbox.Core.Services;
 
 public partial class SingBoxManager
 {

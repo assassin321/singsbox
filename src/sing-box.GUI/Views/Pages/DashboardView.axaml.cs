@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace sing-box.Views.Pages;
+namespace singbox.Views.Pages;
 
 public partial class DashboardView : UserControl
 {
