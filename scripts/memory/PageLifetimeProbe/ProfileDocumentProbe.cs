@@ -6,11 +6,11 @@ using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using singbox.Core.Models;
-using singbox.Core.Services;
-using singbox.GUI.Controls;
-using singbox.GUI.Services;
-using singbox.ViewModels;
+using singsbox.Core.Models;
+using singsbox.Core.Services;
+using singsbox.GUI.Controls;
+using singsbox.GUI.Services;
+using singsbox.ViewModels;
 
 internal static class ProfileDocumentProbe
 {
@@ -21,7 +21,7 @@ internal static class ProfileDocumentProbe
         LocalizationService.Instance.Initialize(AppLanguage.English);
         using var stop = new CancellationTokenSource();
         Exception? failure = null;
-        var directory = Path.Combine(Path.GetTempPath(), "singbox-document-" + Guid.NewGuid());
+        var directory = Path.Combine(Path.GetTempPath(), "singsbox-document-" + Guid.NewGuid());
         Dispatcher.UIThread.Post(async () =>
         {
             ProfilesViewModel? vm = null;

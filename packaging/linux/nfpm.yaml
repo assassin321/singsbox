@@ -1,4 +1,4 @@
-# nfpm config for SingBox's .deb and .rpm packages.
+# nfpm config for SingSBox's .deb and .rpm packages.
 #
 # This file is a TEMPLATE. nfpm itself does not expand ${...}, so
 # scripts/build/build-linux-packages.sh substitutes the placeholders and renders one copy per
@@ -7,43 +7,43 @@
 # depends/recommends/contents/scripts/...).
 #
 # Placeholders:
-#   ${SINGBOX_VERSION}     deb: 1.2.3 or 1.2.3~beta.1   | rpm: 1.2.3
-#   ${SINGBOX_RELEASE}     deb: empty                   | rpm: 1 or 0.1.beta.1
-#   ${SINGBOX_ARCH}        deb: amd64/arm64             | rpm: x86_64/aarch64
-#   ${SINGBOX_STAGE}       staging root (usr/lib/singbox, usr/share/...)
-#   ${SINGBOX_MAINTAINER} / ${SINGBOX_HOMEPAGE} / ${SINGBOX_LICENSE}
+#   ${SINGSBOX_VERSION}     deb: 1.2.3 or 1.2.3~beta.1   | rpm: 1.2.3
+#   ${SINGSBOX_RELEASE}     deb: empty                   | rpm: 1 or 0.1.beta.1
+#   ${SINGSBOX_ARCH}        deb: amd64/arm64             | rpm: x86_64/aarch64
+#   ${SINGSBOX_STAGE}       staging root (usr/lib/singsbox, usr/share/...)
+#   ${SINGSBOX_MAINTAINER} / ${SINGSBOX_HOMEPAGE} / ${SINGSBOX_LICENSE}
 
-name: singbox
-arch: ${SINGBOX_ARCH}
+name: singsbox
+arch: ${SINGSBOX_ARCH}
 platform: linux
 # Debian-style versions (1.2.3~beta.1) are not semver, so validation is off: the script
 # hands nfpm a value that is already valid for the format being built.
-version: ${SINGBOX_VERSION}
-release: "${SINGBOX_RELEASE}"
+version: ${SINGSBOX_VERSION}
+release: "${SINGSBOX_RELEASE}"
 version_schema: none
 section: net
 priority: optional
-maintainer: ${SINGBOX_MAINTAINER}
-vendor: SingBox
-homepage: ${SINGBOX_HOMEPAGE}
-license: ${SINGBOX_LICENSE}
+maintainer: ${SINGSBOX_MAINTAINER}
+vendor: SingSBox
+homepage: ${SINGSBOX_HOMEPAGE}
+license: ${SINGSBOX_LICENSE}
 description: |
-  SingBox - cross-platform proxy client powered by sing-box.
+  SingSBox - cross-platform proxy client powered by sing-box.
   Ships its own sing-box kernel and supports TUN and system proxy modes.
 
 contents:
   # The whole application, flat, next to the bundled sing-box kernel. The staging step in
-  # the build script already dropped singbox-helper and .singbox_portable_data.
-  - src: ${SINGBOX_STAGE}/usr/lib/singbox
-    dst: /usr/lib/singbox
-  - src: ${SINGBOX_STAGE}/usr/share/applications/singbox.desktop
-    dst: /usr/share/applications/singbox.desktop
-  - src: ${SINGBOX_STAGE}/usr/share/icons/hicolor/256x256/apps/singbox.png
-    dst: /usr/share/icons/hicolor/256x256/apps/singbox.png
-  # Only the launcher is on PATH. /usr/lib/singbox/singbox resolves to the real path at
+  # the build script already dropped singsbox-helper and .singsbox_portable_data.
+  - src: ${SINGSBOX_STAGE}/usr/lib/singsbox
+    dst: /usr/lib/singsbox
+  - src: ${SINGSBOX_STAGE}/usr/share/applications/singsbox.desktop
+    dst: /usr/share/applications/singsbox.desktop
+  - src: ${SINGSBOX_STAGE}/usr/share/icons/hicolor/256x256/apps/singsbox.png
+    dst: /usr/share/icons/hicolor/256x256/apps/singsbox.png
+  # Only the launcher is on PATH. /usr/lib/singsbox/singsbox resolves to the real path at
   # runtime, so the app's own "files next to the executable" lookups keep working.
-  - src: /usr/lib/singbox/singbox
-    dst: /usr/bin/singbox
+  - src: /usr/lib/singsbox/singsbox
+    dst: /usr/bin/singsbox
     type: symlink
 
 overrides:

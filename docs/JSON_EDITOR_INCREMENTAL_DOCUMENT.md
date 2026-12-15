@@ -87,7 +87,7 @@
 ## 复现
 
 ```powershell
-dotnet test src/singbox.GUI.Tests/singbox.GUI.Tests.csproj -c Release
+dotnet test src/singsbox.GUI.Tests/singsbox.GUI.Tests.csproj -c Release
 dotnet run --project scripts/memory/PageLifetimeProbe -c Release -- --editor
 dotnet run --project scripts/memory/PageLifetimeProbe -c Release -- --profile-document
 dotnet run --project scripts/memory/PageLifetimeProbe -c Release -- --editor-performance

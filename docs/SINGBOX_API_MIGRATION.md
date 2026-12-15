@@ -1,6 +1,6 @@
-# singbox 客户端全面迁移 sing-box 原生 gRPC API 技术方案与优化总结
+# singsbox 客户端全面迁移 sing-box 原生 gRPC API 技术方案与优化总结
 
-> 本文档总结了 `singbox` 项目从旧版 `clash_api`（REST / WebSocket）全面升级迁移至 sing-box 1.14+ 原生 gRPC API（`StartedService`）的架构设计、性能优化、实现落地与新版本功能规划。
+> 本文档总结了 `singsbox` 项目从旧版 `clash_api`（REST / WebSocket）全面升级迁移至 sing-box 1.14+ 原生 gRPC API（`StartedService`）的架构设计、性能优化、实现落地与新版本功能规划。
 >
 > **后续文档**：重构路线与已知限制见 [SINGBOX_API_REFACTOR_PLAN.md](SINGBOX_API_REFACTOR_PLAN.md)；新 API 功能清单与接入决策见 [SINGBOX_API_FEATURES.md](SINGBOX_API_FEATURES.md)。
 
@@ -23,13 +23,13 @@
 ```mermaid
 graph TD
     subgraph "旧架构 (clash_api)"
-        C1[SingBox UI] -->|HTTP REST 轮询| C2[JSON /proxies, /connections]
+        C1[SingSBox UI] -->|HTTP REST 轮询| C2[JSON /proxies, /connections]
         C1 -->|3 个独立 WebSocket| C3[WS /traffic, /memory, /logs]
         C1 -->|并发发起数十个 HTTP 请求| C4[HTTP /delay 逐个测速]
     end
 
     subgraph "新架构 (sing-box 原生 gRPC)"
-        G1[SingBox UI] -->|单一 HTTP/2 多路复用通道| G2[gRPC StartedService]
+        G1[SingSBox UI] -->|单一 HTTP/2 多路复用通道| G2[gRPC StartedService]
         G2 -.->|Status 流| G3[聚合流量/内存/Goroutines/连接数]
         G2 -.->|Connections 增量流| G4[NEW / UPDATE / CLOSED 差量事件]
         G2 -.->|Groups 实时流| G5[节点状态与测速结果即时同步]
@@ -50,7 +50,7 @@ graph TD
 
 ## 三、 新版本可直接解锁的全新功能
 
-迁移到 gRPC 原生 API 后，`singbox` 在后续版本中可直接扩展以下差异化功能：
+迁移到 gRPC 原生 API 后，`singsbox` 在后续版本中可直接扩展以下差异化功能：
 
 ```mermaid
 mindmap
@@ -88,7 +88,7 @@ mindmap
 
 ## 四、 代码实现与改造详情
 
-### 1. 工具链与依赖配置 (`singbox.Core.csproj`)
+### 1. 工具链与依赖配置 (`singsbox.Core.csproj`)
 * 引入微软与 Google 官方标准 gRPC 工具链：
   * `Grpc.Net.Client` (v2.71.0)
   * `Google.Protobuf` (v3.30.0)
@@ -106,7 +106,7 @@ mindmap
   "services": [
     {
       "type": "api",
-      "tag": "singbox-api",
+      "tag": "singsbox-api",
       "listen": "127.0.0.1",
       "listen_port": 9090
     }
@@ -137,16 +137,16 @@ mindmap
 > （ProxyModeCacheService / ModeOptions / 出站模式），仅 wire 协议名与配置键按 sing-box
 > 契约原样保留。
 
-> **API secret 的威胁模型说明**：singbox **从不向内核配置写入任何 secret**（用户的
-> api 服务块与 singbox 自建块均不写）。唯一可能出现 secret 的来源是**用户自己在
-> services.api.secret / clash_api.secret 里配置的值**——singbox 读取它用于连接鉴权，
+> **API secret 的威胁模型说明**：singsbox **从不向内核配置写入任何 secret**（用户的
+> api 服务块与 singsbox 自建块均不写）。唯一可能出现 secret 的来源是**用户自己在
+> services.api.secret / clash_api.secret 里配置的值**——singsbox 读取它用于连接鉴权，
 > 但不修改不传播。用户未配置时内核以无鉴权模式运行（sing-box 的 `secret == ""`
-> 即关闭鉴权检查，这是内核的正式设计），singbox 匿名连接。> 由用户自行在配置中提供 secret。
+> 即关闭鉴权检查，这是内核的正式设计），singsbox 匿名连接。> 由用户自行在配置中提供 secret。
 >
 > **知情记录（外部 review #6）**：无 secret 叠加 gRPC reflection（v1.14.0
 > daemon/server.go:25 默认注册）与 CORS 白名单中的明文 http origin，理论上存在
 > MITM/DNS 劫持页面经明文 origin 调用本机 API 的风险面。这是“不强加 secret”
-> 决策的已知代价，维持产品决策；若未来要收口，方向是仅对 singbox 自建 api 块
+> 决策的已知代价，维持产品决策；若未来要收口，方向是仅对 singsbox 自建 api 块
 > 注入随机 secret（用户块仍一字不动），与块级主权原则兼容。
 
 * **内核版本硬性要求 ≥ 1.14.0**：启动前有版本闸门与明确报错。

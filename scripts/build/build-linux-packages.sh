@@ -13,7 +13,7 @@ set -euo pipefail
 #
 # Environment:
 #   NFPM               Path to an existing nfpm binary (otherwise PATH, then a download)
-#   SINGBOX_MAINTAINER  Maintainer field, defaults to the repository owner
+#   SINGSBOX_MAINTAINER  Maintainer field, defaults to the repository owner
 
 RID="${1:-linux-x64}"
 VERSION="${2:-0.0.0}"
@@ -21,12 +21,12 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 PUBLISH_DIR="${3:-${REPO_ROOT}/artifacts/publish/${RID}-appimage}"
 OUT_DIR="${4:-${REPO_ROOT}/artifacts/pack/${RID}-release}"
-APP_NAME="singbox"
+APP_NAME="singsbox"
 PACKAGING_DIR="${REPO_ROOT}/packaging/linux"
 STAGE_DIR="${REPO_ROOT}/artifacts/stage/${RID}-package"
-DESKTOP_SOURCE="${PACKAGING_DIR}/singbox.desktop"
+DESKTOP_SOURCE="${PACKAGING_DIR}/singsbox.desktop"
 NFPM_CONFIG="${PACKAGING_DIR}/nfpm.yaml"
-ICON_SOURCE="${REPO_ROOT}/src/singbox.GUI/Assets/singbox_icon.png"
+ICON_SOURCE="${REPO_ROOT}/src/singsbox.GUI/Assets/singsbox_icon.png"
 NFPM_VERSION="2.47.0"
 NFPM_BIN="${NFPM:-}"
 
@@ -93,7 +93,7 @@ if [[ ! -d "$PUBLISH_DIR" ]]; then
   exit 1
 fi
 
-require_file "${PUBLISH_DIR}/singbox"
+require_file "${PUBLISH_DIR}/singsbox"
 require_file "$DESKTOP_SOURCE"
 require_file "$ICON_SOURCE"
 require_file "$NFPM_CONFIG"
@@ -101,41 +101,41 @@ require_file "$NFPM_CONFIG"
 echo "Staging ${PUBLISH_DIR} for ${RID} (${VERSION})..."
 rm -rf "$STAGE_DIR"
 install -d \
-  "${STAGE_DIR}/usr/lib/singbox" \
+  "${STAGE_DIR}/usr/lib/singsbox" \
   "${STAGE_DIR}/usr/share/applications" \
   "${STAGE_DIR}/usr/share/icons/hicolor/256x256/apps"
 
 # Copy the payload minus everything that only makes sense for the self-updating
 # portable/AppImage builds:
-#   singbox-helper          its presence alone turns on in-app direct updates
-#   .singbox_portable_data  makes the app keep config/kernel/logs next to the binary,
+#   singsbox-helper          its presence alone turns on in-app direct updates
+#   .singsbox_portable_data  makes the app keep config/kernel/logs next to the binary,
 #                          which is root-owned under /usr
 #   *.pdb / *.dbg          debug symbols
 (
   cd "$PUBLISH_DIR"
   tar -cf - \
-    --exclude='singbox-helper' \
-    --exclude='.singbox_portable_data' \
+    --exclude='singsbox-helper' \
+    --exclude='.singsbox_portable_data' \
     --exclude='*.pdb' \
     --exclude='*.dbg' \
     .
 ) | (
-  cd "${STAGE_DIR}/usr/lib/singbox"
+  cd "${STAGE_DIR}/usr/lib/singsbox"
   tar -xf -
 )
 
-chmod +x "${STAGE_DIR}/usr/lib/singbox/singbox"
-if [[ -f "${STAGE_DIR}/usr/lib/singbox/sing-box" ]]; then
-  chmod +x "${STAGE_DIR}/usr/lib/singbox/sing-box"
+chmod +x "${STAGE_DIR}/usr/lib/singsbox/singsbox"
+if [[ -f "${STAGE_DIR}/usr/lib/singsbox/sing-box" ]]; then
+  chmod +x "${STAGE_DIR}/usr/lib/singsbox/sing-box"
 fi
 
-install -Dm644 "$DESKTOP_SOURCE" "${STAGE_DIR}/usr/share/applications/singbox.desktop"
-install -Dm644 "$ICON_SOURCE" "${STAGE_DIR}/usr/share/icons/hicolor/256x256/apps/singbox.png"
+install -Dm644 "$DESKTOP_SOURCE" "${STAGE_DIR}/usr/share/applications/singsbox.desktop"
+install -Dm644 "$ICON_SOURCE" "${STAGE_DIR}/usr/share/icons/hicolor/256x256/apps/singsbox.png"
 
-# The packager's stamp (see singbox.Core.Utilities.InstallStamp): the deb, the rpm and the AUR
+# The packager's stamp (see singsbox.Core.Utilities.InstallStamp): the deb, the rpm and the AUR
 # package are otherwise indistinguishable at runtime - same directory, same payload. deb and rpm
 # share this staging directory, so the stamp is rewritten between the two nfpm runs.
-STAMP_PATH="${STAGE_DIR}/usr/lib/singbox/.singbox_package"
+STAMP_PATH="${STAGE_DIR}/usr/lib/singsbox/.singsbox_package"
 
 write_stamp() {
   printf '%s\n' "$1" > "$STAMP_PATH"
@@ -194,8 +194,8 @@ resolve_nfpm() {
 resolve_nfpm
 install -d "$OUT_DIR"
 
-maintainer="${SINGBOX_MAINTAINER:-assassin321 <assassin321@users.noreply.github.com>}"
-homepage="https://github.com/assassin321/singbox"
+maintainer="${SINGSBOX_MAINTAINER:-assassin321 <assassin321@users.noreply.github.com>}"
+homepage="https://github.com/assassin321/singsbox"
 license="GPL-3.0-only"
 
 # nfpm does not expand ${...} in its config, and version/arch differ per packager, so render
@@ -213,14 +213,14 @@ render_config() {
 
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "${tmp_dir}"' EXIT
-common=( "SINGBOX_STAGE=${STAGE_DIR}" "SINGBOX_MAINTAINER=${maintainer}" "SINGBOX_HOMEPAGE=${homepage}" "SINGBOX_LICENSE=${license}" )
+common=( "SINGSBOX_STAGE=${STAGE_DIR}" "SINGSBOX_MAINTAINER=${maintainer}" "SINGSBOX_HOMEPAGE=${homepage}" "SINGSBOX_LICENSE=${license}" )
 
 deb_config="${tmp_dir}/nfpm-deb.yaml"
 rpm_config="${tmp_dir}/nfpm-rpm.yaml"
 render_config "$deb_config" "${common[@]}" \
-  "SINGBOX_VERSION=${DEB_VERSION}" "SINGBOX_RELEASE=" "SINGBOX_ARCH=${DEB_ARCH}"
+  "SINGSBOX_VERSION=${DEB_VERSION}" "SINGSBOX_RELEASE=" "SINGSBOX_ARCH=${DEB_ARCH}"
 render_config "$rpm_config" "${common[@]}" \
-  "SINGBOX_VERSION=${BASE_VERSION}" "SINGBOX_RELEASE=${RPM_RELEASE}" "SINGBOX_ARCH=${RPM_ARCH}"
+  "SINGSBOX_VERSION=${BASE_VERSION}" "SINGSBOX_RELEASE=${RPM_RELEASE}" "SINGSBOX_ARCH=${RPM_ARCH}"
 
 # Release asset names follow the same APP_NAME-VERSION-RID pattern as the AppImage and the
 # portable archives (the .github/release-template.md links are built from __VERSION__).
@@ -241,14 +241,14 @@ assert_stamp rpm
 # The two files below must never reach a package: the first would let the app rewrite
 # root-owned files under /usr, the second would send its data directory there too.
 if command -v dpkg-deb >/dev/null 2>&1; then
-  if dpkg-deb --contents "$deb_target" | grep -qE 'singbox-helper|singbox_portable_data'; then
+  if dpkg-deb --contents "$deb_target" | grep -qE 'singsbox-helper|singsbox_portable_data'; then
     echo "Refusing to ship ${deb_target}: payload still contains self-update files." >&2
     exit 1
   fi
 
   # The rpm cannot be inspected here (no rpm tool in the build environment), so this is also the
   # only chance to prove the staged stamp reached the package.
-  deb_stamp="$(dpkg-deb --fsys-tarfile "$deb_target" | tar -xO ./usr/lib/singbox/.singbox_package 2>/dev/null || true)"
+  deb_stamp="$(dpkg-deb --fsys-tarfile "$deb_target" | tar -xO ./usr/lib/singsbox/.singsbox_package 2>/dev/null || true)"
   if [[ "$deb_stamp" != "deb" ]]; then
     echo "Refusing to ship ${deb_target}: expected stamp 'deb', found '${deb_stamp:-<missing>}'." >&2
     exit 1

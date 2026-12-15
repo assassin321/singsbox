@@ -11,8 +11,8 @@ CONFIG="${2:-Release}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
-PROJECT="${REPO_ROOT}/src/singbox.GUI/singbox.GUI.csproj"
-HELPER_PROJECT="${REPO_ROOT}/src/singbox.Helper"
+PROJECT="${REPO_ROOT}/src/singsbox.GUI/singsbox.GUI.csproj"
+HELPER_PROJECT="${REPO_ROOT}/src/singsbox.Helper"
 OUTPUT="${3:-${REPO_ROOT}/artifacts/publish/${RID}}"
 HELPER_OUTPUT="${REPO_ROOT}/artifacts/publish/${RID}-helper"
 BUILD_MACRO="${4:-}"
@@ -44,7 +44,7 @@ echo "Publishing ${PROJECT} as ${RID} (${CONFIG}) with NativeAOT..."
 pushd "${REPO_ROOT}" >/dev/null
 
 if ! command -v cargo >/dev/null 2>&1; then
-  echo "cargo not found. Install Rust toolchain before building singbox-helper." >&2
+  echo "cargo not found. Install Rust toolchain before building singsbox-helper." >&2
   popd >/dev/null
   exit 1
 fi
@@ -68,7 +68,7 @@ if [[ "$RID" == "linux-arm64" ]]; then
 fi
 
 if [[ -n "$BUILD_MACRO" ]]; then
-  props+=(/p:SingBoxBuildMacro="$BUILD_MACRO")
+  props+=(/p:SingSBoxBuildMacro="$BUILD_MACRO")
 fi
 
 if ! dotnet publish "${PROJECT}" "${props[@]}"; then
@@ -86,14 +86,14 @@ fi
 helper_target="$(cargo_target_for_rid)"
 prepare_cargo_target "$helper_target"
 mkdir -p "$HELPER_OUTPUT"
-echo "Building singbox-helper as ${RID} (${CONFIG})..."
+echo "Building singsbox-helper as ${RID} (${CONFIG})..."
 if ! cargo build --manifest-path "${HELPER_PROJECT}/Cargo.toml" --release --target "$helper_target"; then
-  echo "singbox-helper Rust build failed."
+  echo "singsbox-helper Rust build failed."
   popd >/dev/null
   exit 1
 fi
 
-helper_bin="${HELPER_PROJECT}/target/${helper_target}/release/singbox-helper"
+helper_bin="${HELPER_PROJECT}/target/${helper_target}/release/singsbox-helper"
 if [[ ! -f "$helper_bin" ]]; then
   echo "Built helper not found: ${helper_bin}" >&2
   popd >/dev/null
@@ -102,7 +102,7 @@ fi
 
 cp -f "$helper_bin" "$HELPER_OUTPUT/"
 cp -f "$helper_bin" "$OUTPUT/"
-chmod +x "${OUTPUT}/singbox-helper"
+chmod +x "${OUTPUT}/singsbox-helper"
 
 if [[ ! -f "$INCLUDE_KERNEL_SCRIPT" ]]; then
   echo "Kernel include script not found: ${INCLUDE_KERNEL_SCRIPT}" >&2

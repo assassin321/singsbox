@@ -1,7 +1,7 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-  Long-run idle stability check: does singbox's memory creep while simply sitting in the
+  Long-run idle stability check: does singsbox's memory creep while simply sitting in the
   tray/window? Samples at a fixed interval and reports the trend.
 
 .NOTES
@@ -22,7 +22,7 @@
   app needs a test hook.
 #>
 param(
-    [string]$ExePath = "$PSScriptRoot\..\..\src\singbox.GUI\bin\Release\net10.0\singbox.exe",
+    [string]$ExePath = "$PSScriptRoot\..\..\src\singsbox.GUI\bin\Release\net10.0\singsbox.exe",
     [string]$Mode = 'software',
     [int]$Minutes = 10,
     [int]$IntervalSeconds = 30,
@@ -31,13 +31,13 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-function Stop-SingBox {
-    Get-Process singbox -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+function Stop-SingSBox {
+    Get-Process singsbox -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Seconds 2
 }
 
-Stop-SingBox
-$env:SINGBOX_RENDERING_MODE = $Mode
+Stop-SingSBox
+$env:SINGSBOX_RENDERING_MODE = $Mode
 $proc = Start-Process -FilePath $ExePath -PassThru
 Write-Host "launched pid=$($proc.Id) mode=$Mode; sampling every ${IntervalSeconds}s for ${Minutes}min"
 
@@ -63,8 +63,8 @@ while ((Get-Date) -lt $deadline) {
     Write-Host ("  t={0,5}s  WS={1,7} MB  Priv={2,7} MB  thr={3}  hnd={4}" -f $row.ElapsedS, $row.WorkingSetMB, $row.PrivateMB, $row.Threads, $row.Handles)
 }
 
-Stop-SingBox
-Remove-Item Env:\SINGBOX_RENDERING_MODE -ErrorAction SilentlyContinue
+Stop-SingSBox
+Remove-Item Env:\SINGSBOX_RENDERING_MODE -ErrorAction SilentlyContinue
 
 if ($samples.Count -lt 2) { Write-Warning 'not enough samples'; exit 0 }
 

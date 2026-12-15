@@ -6,7 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Media;
 using Avalonia.Threading;
-using singbox.GUI.Controls;
+using singsbox.GUI.Controls;
 
 internal static class EditorPerformanceProbe
 {

@@ -6,7 +6,7 @@
 
 **Download based on your OS:**
 
-如果不确定下载哪个版本，Windows 用户优先选择 <a href="__BASE_URL__/__APP_NAME__-__VERSION__-win-x64-Setup.exe"><code>win-x64</code> 安装版</a>；Linux 用户中 Ubuntu / Debian 优先 <a href="__BASE_URL__/__APP_NAME__-__VERSION__-linux-x64.deb"><code>linux-x64</code> deb 版</a>，Arch 用户可用 AUR 的 <code>singbox-bin</code>，其他发行版用 AppImage。
+如果不确定下载哪个版本，Windows 用户优先选择 <a href="__BASE_URL__/__APP_NAME__-__VERSION__-win-x64-Setup.exe"><code>win-x64</code> 安装版</a>；Linux 用户中 Ubuntu / Debian 优先 <a href="__BASE_URL__/__APP_NAME__-__VERSION__-linux-x64.deb"><code>linux-x64</code> deb 版</a>，Arch 用户可用 AUR 的 <code>singsbox-bin</code>，其他发行版用 AppImage。
 
 <table>
   <thead align="left">

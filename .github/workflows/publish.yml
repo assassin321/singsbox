@@ -1,4 +1,4 @@
-name: Build & Publish singbox
+name: Build & Publish singsbox
 
 on:
   push:
@@ -32,7 +32,7 @@ env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   NUGET_XMLDOC_MODE: skip
-  APP_NAME: singbox
+  APP_NAME: singsbox
 
 jobs:
   metadata:
@@ -102,7 +102,7 @@ jobs:
           fi
           shopt -u nocasematch
 
-          app_name="${APP_NAME:-singbox}"
+          app_name="${APP_NAME:-singsbox}"
           release_name="${app_name} ${version}"
 
           {
@@ -123,20 +123,20 @@ jobs:
         include:
           - os: windows-latest
             rid: win-x64
-            mainExe: singbox.exe
-            icon: src/singbox.GUI/Assets/singbox_icon.ico
+            mainExe: singsbox.exe
+            icon: src/singsbox.GUI/Assets/singsbox_icon.ico
           - os: windows-latest
             rid: win-arm64
-            mainExe: singbox.exe
-            icon: src/singbox.GUI/Assets/singbox_icon.ico
+            mainExe: singsbox.exe
+            icon: src/singsbox.GUI/Assets/singsbox_icon.ico
           - os: ubuntu-22.04
             rid: linux-x64
-            mainExe: singbox
-            icon: src/singbox.GUI/Assets/singbox_icon.png
+            mainExe: singsbox
+            icon: src/singsbox.GUI/Assets/singsbox_icon.png
           - os: ubuntu-22.04
             rid: linux-arm64
-            mainExe: singbox
-            icon: src/singbox.GUI/Assets/singbox_icon.png
+            mainExe: singsbox
+            icon: src/singsbox.GUI/Assets/singsbox_icon.png
     env:
       VERSION: ${{ needs.metadata.outputs.version }}
       CHANNEL: ${{ needs.metadata.outputs.channel }}
@@ -214,7 +214,7 @@ jobs:
             Remove-Item -Recurse -Force $kernelStageDir
           }
           New-Item -ItemType Directory -Path $kernelStageDir -Force | Out-Null
-          dotnet publish src\singbox.GUI\singbox.GUI.csproj `
+          dotnet publish src\singsbox.GUI\singsbox.GUI.csproj `
             -c Release `
             -r ${{ matrix.rid }} `
             -o $publishDirPortable `
@@ -233,14 +233,14 @@ jobs:
             'win-arm64' { $cargoTarget = 'aarch64-pc-windows-msvc' }
             default { throw "Unsupported helper RID: ${{ matrix.rid }}" }
           }
-          cargo build --manifest-path src\singbox.Helper\Cargo.toml --release --target $cargoTarget
-          Copy-Item -LiteralPath "src\singbox.Helper\target\$cargoTarget\release\singbox-helper.exe" -Destination $publishDirHelper -Force
-          Copy-Item -LiteralPath (Join-Path $publishDirHelper 'singbox-helper.exe') -Destination $publishDirPortable -Force
-          dotnet publish src\singbox.GUI\singbox.GUI.csproj `
+          cargo build --manifest-path src\singsbox.Helper\Cargo.toml --release --target $cargoTarget
+          Copy-Item -LiteralPath "src\singsbox.Helper\target\$cargoTarget\release\singsbox-helper.exe" -Destination $publishDirHelper -Force
+          Copy-Item -LiteralPath (Join-Path $publishDirHelper 'singsbox-helper.exe') -Destination $publishDirPortable -Force
+          dotnet publish src\singsbox.GUI\singsbox.GUI.csproj `
             -c Release `
             -r ${{ matrix.rid }} `
             -o $publishDirInstaller `
-            /p:SingBoxBuildMacro=INSTALLER_BUILD `
+            /p:SingSBoxBuildMacro=INSTALLER_BUILD `
             /p:PublishAot=true `
             /p:SelfContained=true `
             /p:StripSymbols=true `
@@ -250,7 +250,7 @@ jobs:
             /p:IncludeNativeLibrariesForSelfExtract=true `
             /p:EnableCompressionInSingleFile=true
           Copy-Item -Path (Join-Path $kernelStageDir '*') -Destination $publishDirInstaller -Recurse -Force
-          Copy-Item -LiteralPath (Join-Path $publishDirHelper 'singbox-helper.exe') -Destination $publishDirInstaller -Force
+          Copy-Item -LiteralPath (Join-Path $publishDirHelper 'singsbox-helper.exe') -Destination $publishDirInstaller -Force
           "PUBLISH_DIR_PORTABLE=$publishDirPortable" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           "PUBLISH_DIR_INSTALLER=$publishDirInstaller" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
@@ -265,7 +265,7 @@ jobs:
           rm -rf "$portable_stage"
           mkdir -p "$portable_stage"
           cp -a "$PUBLISH_DIR_PORTABLE"/. "$portable_stage"/
-          touch "$portable_stage/.singbox_portable_data"
+          touch "$portable_stage/.singsbox_portable_data"
           portable_name="${APP_NAME}-${VERSION}-${{ matrix.rid }}-portable.tar.gz"
           tar -C "$portable_stage" -czf "$pack_dir/$portable_name" .
           echo "PACK_DIR=$pack_dir" >> "$GITHUB_ENV"
@@ -283,7 +283,7 @@ jobs:
           }
           New-Item -ItemType Directory -Path $portableStage -Force | Out-Null
           Copy-Item -Path (Join-Path $env:PUBLISH_DIR_PORTABLE '*') -Destination $portableStage -Recurse -Force
-          New-Item -ItemType File -Path (Join-Path $portableStage '.singbox_portable_data') -Force | Out-Null
+          New-Item -ItemType File -Path (Join-Path $portableStage '.singsbox_portable_data') -Force | Out-Null
           $portableName = "$env:APP_NAME-$env:VERSION-${{ matrix.rid }}-portable.zip"
           $portableItems = Get-ChildItem -Path $portableStage -Force | Select-Object -ExpandProperty FullName
           if (-not $portableItems) {
@@ -318,8 +318,8 @@ jobs:
           mkdir -p "$pack_dir"
           package_name="${APP_NAME}-${VERSION}-${{ matrix.rid }}-package.tar.gz"
           tar -C "$PUBLISH_DIR_APPIMAGE" \
-            --exclude='singbox-helper' \
-            --exclude='.singbox_portable_data' \
+            --exclude='singsbox-helper' \
+            --exclude='.singsbox_portable_data' \
             --exclude='*.pdb' \
             -czf "$pack_dir/$package_name" .
 
@@ -342,9 +342,9 @@ jobs:
             -PublishDir "$env:PUBLISH_DIR_INSTALLER" `
             -OutputDir "$env:PACK_DIR" `
             -OutputFileName "$env:APP_NAME-$env:VERSION-${{ matrix.rid }}-Setup.exe" `
-            -AppDataDirName "SingBox" `
+            -AppDataDirName "SingSBox" `
             -Publisher "Unifan" `
-            -ProductRegKey "Software\Unifan\SingBox" `
+            -ProductRegKey "Software\Unifan\SingSBox" `
             -IconPath "${{ matrix.icon }}"
 
       - name: Upload artifacts
@@ -379,7 +379,7 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
 
-          app_name="${APP_NAME:-singbox}"
+          app_name="${APP_NAME:-singsbox}"
           release_dir="$RUNNER_TEMP/release-assets"
           rm -rf "$release_dir"
           mkdir -p "$release_dir"
@@ -451,7 +451,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          app_name="${APP_NAME:-singbox}"
+          app_name="${APP_NAME:-singsbox}"
           base_url="https://github.com/$REPO/releases/download/$TAG"
           notes_file="$RUNNER_TEMP/release-notes.md"
           template_file=".github/release-template.md"

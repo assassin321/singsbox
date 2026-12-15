@@ -1,18 +1,18 @@
-# singbox sing-box 原生 API 重构计划（参考 sing-box-dashboard）
+# singsbox sing-box 原生 API 重构计划（参考 sing-box-dashboard）
 
 > 状态：Phase 0 / 1 / 2 / 3 全部落地；剩余为实机验证项。
 > 参考实现：本仓库 `sing-box-dashboard/`（官方 Web 控制台源码，与本客户端对接同一 `daemon.StartedService` gRPC API）。
 
 ## 0. 现状与目标
 
-singbox 已把传输层从 clash REST/WS 换成 sing-box 1.14+ 的原生 gRPC（`SingBoxGrpcApiClient`）。
+singsbox 已把传输层从 clash REST/WS 换成 sing-box 1.14+ 的原生 gRPC（`SingBoxGrpcApiClient`）。
 本轮 review 对照官方 dashboard 与 sing-box v1.14.0 源码，确认了架构方向正确，但发现多处
 "用了新 API、按旧思维用"的问题。本计划分四个 Phase 把它收敛为**流式优先**的客户端，
 对齐官方 dashboard 的使用模式。
 
 ### 官方 dashboard 的 API 使用模式（事实基准）
 
-| 关注点 | dashboard 做法（源码位置） | singbox 现状 |
+| 关注点 | dashboard 做法（源码位置） | singsbox 现状 |
 | --- | --- | --- |
 | 订阅间隔 | `SUBSCRIPTION_INTERVAL = 1_000_000_000n`（ns，1s）（`src/api/daemon.ts:111`） | ✅ Phase 0 已修复（原 `1000` 即 1µs） |
 | 数据源 | 每类数据一个**长驻流**（StreamStore：groups/connections/log/status），UI 从 store 读快照 | ❌ 轮询：Groups/Connections 页定时新建订阅→读首条→弃流 |
@@ -38,7 +38,7 @@ singbox 已把传输层从 clash REST/WS 换成 sing-box 1.14+ 的原生 gRPC（
 
 ## Phase 1 —— 流式化 Groups/Connections（消除轮询）（已完成 ✅）
 
-> 官方 dashboard 的 StreamStore 模式已在 singbox 落地：**长驻流 + 服务端推送 + 事件驱动 UI**。
+> 官方 dashboard 的 StreamStore 模式已在 singsbox 落地：**长驻流 + 服务端推送 + 事件驱动 UI**。
 
 1. ✅ **`SingBoxManager.Streaming.cs`**：内核 Running 期间维持 `SubscribeGroups`、`SubscribeConnections` 两条长流
    （与 log/status 监控并列，复用重连退避框架），按 dashboard `daemon.ts` 的规则差量合并
@@ -71,7 +71,7 @@ singbox 已把传输层从 clash REST/WS 换成 sing-box 1.14+ 的原生 gRPC（
 - ✅ **`GetVersion().apiVersion` 能力门控**：`SingBoxGrpcApiClient.GetServerVersionAsync()` +
   `ApiVersion` 属性 + `SingBoxManager.SupportsApiFeature(feature)`（官方 dashboard 的
   MIN_API_VERSION 表：usbip≥2、openVpnAndOpenConnect≥3、taildrop≥4）；
-  `SyncRunningStateAsync` attach 外部实例时同步刷新 `SingBoxApplicationInfo`。
+  `SyncRunningStateAsync` attach 外部实例时同步刷新 `SingSBoxApplicationInfo`。
 - ✅ **`SetGroupExpand` 服务端持久化组展开**：展开/收起时同步写内核 cache.db，
   重启内核与多端（官方 dashboard）状态一致。
 - ✅ **`GetDeprecatedWarnings` 配置体检**：内核运行后自动拉取，把"X 将在 Y 版本移除"
@@ -83,7 +83,7 @@ singbox 已把传输层从 clash REST/WS 换成 sing-box 1.14+ 的原生 gRPC（
 
 - **原生内置面板**：sing-box v1.14.0 的 api service 原生支持 `dashboard`
   配置块（`option/api.go:16`，`dashboard: {enabled: true}` 即由 api listener 同源
-  伺服官方面板）——同源意味着**无需任何 CORS 白名单**，singbox 的
+  伺服官方面板）——同源意味着**无需任何 CORS 白名单**，singsbox 的
   `SingBoxDashboardBootstrapService`（200+ 行、9092 端口代理面板）与本轮的
   access_control 逻辑均可退役。作为独立议题评估迁移。
 
@@ -91,13 +91,13 @@ singbox 已把传输层从 clash REST/WS 换成 sing-box 1.14+ 的原生 gRPC（
 
 > **已知欠账**：runtime 配置 overlay（约 200 行，长在 DashboardViewModel 的巨型
 > try 块内）零测试覆盖——access_control 取反 bug 正是因此溜过。方向：抽成
-> singbox.Core 的 `RuntimeConfigOverlay.Apply(JsonObject root, ...)` 纯函数，
+> singsbox.Core 的 `RuntimeConfigOverlay.Apply(JsonObject root, ...)` 纯函数，
 > 照 ApiPortPlannerTests 范式覆盖 clash_api/cache_file 有无、allow_origin
 > 数组/字符串/缺失、listen_port 有无等矩阵。作为独立重构议题执行。
 
 三层测试金字塔（`dotnet test` 共 195 项，全部通过）：
 1. **纯函数单测**：interval 纳秒换算 / 测速新鲜度判定 / 连接差量合并规则 / 版本门控
-   （`SingBoxGrpcApiClientTests`、`SingBoxManagerStreamingTests`、`SingBoxApplicationInfoTests`）。
+   （`SingBoxGrpcApiClientTests`、`SingBoxManagerStreamingTests`、`SingSBoxApplicationInfoTests`）。
 2. **Wire 级集成测试**（`SingBoxGrpcWireTests`，进程内 mock 内核）：用 Grpc.AspNetCore +
    Kestrel(h2c) 托管 `MockSingBoxServer`（复刻 sing-box 服务端契约：Bearer 认证、
    GetVersion 无状态、SubscribeGroups 初始快照+按推送节奏、SubscribeConnections
@@ -107,12 +107,12 @@ singbox 已把传输层从 clash REST/WS 换成 sing-box 1.14+ 的原生 gRPC（
 
 ## 验证清单（每个 Phase 的完成定义）
 
-- [x] `dotnet build singbox.slnx` 0 警告 0 错误
+- [x] `dotnet build singsbox.slnx` 0 警告 0 错误
 - [x] `dotnet test` 全过（171 → 195：+24 项 gRPC 契约/wire 级/合并规则测试）
 - [x] NativeAOT publish（win-x64，PublishAot=true）成功——gRPC/Protobuf AOT 兼容已实测
 - [x] Phase 1：连接页/组页不再有轮询定时器；快照由内核推送驱动（wire 测试锁定推送语义）
 - [x] Phase 3：apiVersion 门控 / SetGroupExpand / GetDeprecatedWarnings 接入并有测试
 - [x] 内核版本硬门槛：`KernelVersionGuard`（≥1.14.0）三层拦截（启动/在线下载/自定义安装）+ 弹框 + 单测
-- [ ] Phase 1 实机验证（需真实内核）：外部 dashboard 切节点后 singbox UI <1s 同步；
+- [ ] Phase 1 实机验证（需真实内核）：外部 dashboard 切节点后 singsbox UI <1s 同步；
       500+ 并发连接下差量合并内存平稳
 - [ ] 合入前跑一次 `scripts/build/test-publish-linux-aot.sh linux-x64 Release`（CI 发布管线形态）

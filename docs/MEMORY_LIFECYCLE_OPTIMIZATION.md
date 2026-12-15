@@ -92,13 +92,13 @@
 ## 5. 复现与证据
 
 ```powershell
-dotnet test src/singbox.GUI.Tests/singbox.GUI.Tests.csproj -c Release
+dotnet test src/singsbox.GUI.Tests/singsbox.GUI.Tests.csproj -c Release
 
 dotnet run --project scripts/memory/PageLifetimeProbe -c Release -- --verify
 dotnet run --project scripts/memory/PageLifetimeProbe -c Release -- --profiles --verify
 
 # 分别在修改前后发布到 before / after；两次参数完全一致。
-dotnet publish src/singbox.GUI/singbox.GUI.csproj -c Release -r win-x64 -o artifacts/memory-lifecycle/after /p:PublishAot=true /p:SelfContained=true /p:StripSymbols=true /p:DebugSymbols=false /p:DebugType=None /p:InvariantGlobalization=true /p:IncludeNativeLibrariesForSelfExtract=true /p:EnableCompressionInSingleFile=true
+dotnet publish src/singsbox.GUI/singsbox.GUI.csproj -c Release -r win-x64 -o artifacts/memory-lifecycle/after /p:PublishAot=true /p:SelfContained=true /p:StripSymbols=true /p:DebugSymbols=false /p:DebugType=None /p:InvariantGlobalization=true /p:IncludeNativeLibrariesForSelfExtract=true /p:EnableCompressionInSingleFile=true
 
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/memory/mem-page-lifecycle.ps1 -Runs 3 -Cycles 1 -ProfileCount 8 -ResultsDirectory artifacts/memory-lifecycle/final-8
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/memory/mem-page-lifecycle.ps1 -Runs 3 -Cycles 1 -ProfileCount 100 -ResultsDirectory artifacts/memory-lifecycle/final-100

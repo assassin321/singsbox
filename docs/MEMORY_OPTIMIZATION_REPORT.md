@@ -1,4 +1,4 @@
-# singbox 内存占用剖析与本地优化
+# singsbox 内存占用剖析与本地优化
 
 > 合并自原先的 `MEMORY_OPTIMIZATION_REPORT.md` 与 `MEMORY_OPTIMIZATION_REPORT2.md`。
 > 面向结果的短文见 [`MEMORY_OPTIMIZATION_RESULTS.md`](./MEMORY_OPTIMIZATION_RESULTS.md)。
@@ -8,7 +8,7 @@
 >
 > **铁律：配置 JSON 正文平时不准进内存。** 只允许两处读盘，用完立刻丢掉：
 > ① 配置管理点进去看 / 改正文；② 点启动、生成运行时配置去覆写 mixed/tun/log。
-> 列表、托盘、仪表盘选配置、打开 singbox，都只准用索引 / 元数据。
+> 列表、托盘、仪表盘选配置、打开 singsbox，都只准用索引 / 元数据。
 
 **更新**：2026-09-14  
 **相关提交**：`9f9ae41` 及后续修正  
@@ -25,13 +25,13 @@
 1. **版本基线**
    - 冷启动：0.5 约 50MB，0.6 约 80MB（多约 30MB）
    - 日常代理运行：0.5 约 100MB，0.6 约 130MB
-2. **「0 个配置约 50MB，8 个配置 70MB+」——是一打开 singbox，不是启动内核**
+2. **「0 个配置约 50MB，8 个配置 70MB+」——是一打开 singsbox，不是启动内核**
    - 测的是：进程起来、主窗口在，**sing-box 还没跑**。任务管理器「内存」列：空列表约 50MB，列表里 8 个配置约 70MB+。
    - **不要**把这 20MB 理解成「启动内核时把 8 份 JSON 读进内存做覆写」。内核没启动，配置正文就不该在内存里。
-   - 合理预期：打开 singbox 只加载配置**索引**（id / 名字 / 类型 / 更新时间）。点进某一条看正文、或点启动去做运行时覆写，才读那一份文件；编辑结束 / 覆写写出 runtime 文件之后，正文立刻释放。
+   - 合理预期：打开 singsbox 只加载配置**索引**（id / 名字 / 类型 / 更新时间）。点进某一条看正文、或点启动去做运行时覆写，才读那一份文件；编辑结束 / 覆写写出 runtime 文件之后，正文立刻释放。
    - 列表侧改成流式只抽元数据后，大约能再省 3~5MB；**剩下约 15MB 主要是首页 / 配置卡片视觉树，仍不是 8 份配置原文。**
 3. **TLS / HTTPS 与对照软件**
-   - TLS 握手和会话算不算进 singbox 进程？
+   - TLS 握手和会话算不算进 singsbox 进程？
    - sing-box 官方、v2rayN 测速用 HTTP 还是 HTTPS？检查更新能不能避免 HTTPS？
 4. **库能不能再瘦**
    - `Downloader` 能否内嵌源码并裁掉不用的面？
@@ -41,7 +41,7 @@
 
 ## 二、问题剖析
 
-### 1. 「0 配置 50MB vs 8 配置 70MB+」那 20MB（打开 singbox，内核未启动）
+### 1. 「0 配置 50MB vs 8 配置 70MB+」那 20MB（打开 singsbox，内核未启动）
 
 **测量点再强调一遍：** 刚打开 GUI，没有点启动。
 
@@ -98,7 +98,7 @@ pie title 配置管理页 8 个卡片相对 0 卡片多出的约 14~17MB
 
 #### ③ 首页为「当前选中项」准备的控件（约 2~3MB）——不是启动内核、不是 JSON 正文
 
-打开 singbox 时仪表盘会列出配置并标出当前选中项，绑定名字、选中态、端口开关等。
+打开 singsbox 时仪表盘会列出配置并标出当前选中项，绑定名字、选中态、端口开关等。
 **这里不该**把该配置的 sing-box JSON 读进来做 `template` / inbound 合并。
 运行时合并只应发生在用户点启动之后：读盘 → 改 mixed/tun/log → 写出 runtime 文件 → 丢掉对象树。
 原先把这块写成「激活配置的运行时合并」，容易理解成「一打开就把配置正文加载了」。那是错的。
@@ -113,7 +113,7 @@ Workstation GC 会按近期分配速率调代的回收阈值。启动时加载 8
 
 ---
 
-### 2. TLS / HTTPS：会进 singbox 进程吗？别人怎么测速？
+### 2. TLS / HTTPS：会进 singsbox 进程吗？别人怎么测速？
 
 **会。** Windows 上 `HttpClient` 走 SSPI / SChannel（`schannel.dll`、`crypt32.dll`）。HTTPS 时在**当前进程**里分配会话票据、证书链验证、加解密上下文。这是未托管堆，计入工作集 / 专用工作集。所以启动后只要打过一次 HTTPS，内存会涨一截，GC 收不走那块 native 上下文。
 
@@ -168,7 +168,7 @@ gRPC / proto 的体积后来又裁过一刀（见第三节），但 0.6 相对 0
 | 工作集 | 约 60 MB | 含共享 DLL 映射 |
 | 提交大小 / Private Bytes | 约 180–190 MB（跟踪会话里稳态 ~215MB） | 虚拟地址预约；NVIDIA 驱动映射会撑大 |
 
-所以：跟踪里「进程 215MB、托管堆 34MB」说的是 **提交大小 vs 托管堆**。用户看的「内存」列是专用工作集，空闲大约 20MB。早期 singbox「启动约 40MB」也是这一列的量级。
+所以：跟踪里「进程 215MB、托管堆 34MB」说的是 **提交大小 vs 托管堆**。用户看的「内存」列是专用工作集，空闲大约 20MB。早期 singsbox「启动约 40MB」也是这一列的量级。
 
 **约 180MB 提交大小 − 托管堆，主要不是 C# 对象。** 原报告 2 把差额写成「Skia 位图 / 字体缓存 / GPU 离屏缓冲」。模块枚举后，NVIDIA 机器上能对上的是厂商用户态驱动映射（如 `nvwgf2umx.dll`、`nvgpucomp64.dll` + ANGLE/D3DCompiler），以**共享映射**为主，大多**不进**专用工作集。GC 预留段、线程栈、文件缓冲也占一部分提交大小。
 
@@ -211,7 +211,7 @@ gRPC / proto 的体积后来又裁过一刀（见第三节），但 0.6 相对 0
 
 ### 3. Proto 裁剪
 
-- `started_service.proto` 从约 773 行收到约 255~256 行，去掉 singbox 用不到的 RPC / 消息。
+- `started_service.proto` 从约 773 行收到约 255~256 行，去掉 singsbox 用不到的 RPC / 消息。
 - 生成 C# 原稿写「28161 → 8304 行」；当前树实测约 **9778 行**（`StartedService.cs` + `StartedServiceGrpc.cs`）。方向对（少加载一堆用不到的类型），行数以当前 `obj` 为准。
 
 ### 4. `ProtectedData` NuGet → `crypt32` P/Invoke（`SecretProtector.cs`）
@@ -228,8 +228,8 @@ gRPC / proto 的体积后来又裁过一刀（见第三节），但 0.6 相对 0
 ### 5. 内嵌 Downloader 5.9.5 并裁面
 
 - 不自研分片（GitHub 302 丢 Range、CDN 分片冲突都容易踩坑）。
-- 源码在 `src/singbox.Core/Downloader/`，MIT 署名保留在该目录 `LICENSE`。
-- 删了 singbox 不用的 Fluent Builder 等。
+- 源码在 `src/singsbox.Core/Downloader/`，MIT 署名保留在该目录 `LICENSE`。
+- 删了 singsbox 不用的 Fluent Builder 等。
 - **未触发更新时对常驻贡献接近 0。** 后续补了：`MaximumMemoryBufferBytes` 封 16MB（0 会被库当成无上限）；`DownloadService` `await using` 用完释放；不再用自定义 `HttpClient` 工厂盖掉库的 `ConnectTimeout`。
 
 ### 6. 工作集修剪（`MemoryOptimizer.cs`）
@@ -276,7 +276,7 @@ gRPC / proto 的体积后来又裁过一刀（见第三节），但 0.6 相对 0
 **日志有独立数据层，卸页不会清历史。**
 
 ```
-内核 / singbox 日志  →  LogStore（MainViewModel 里进程级常驻，环 800 条）
+内核 / singsbox 日志  →  LogStore（MainViewModel 里进程级常驻，环 800 条）
                          ↓
                     LogsViewModel（过滤、滚动、屏幕上的表）
 ```
@@ -311,30 +311,30 @@ gRPC / proto 的体积后来又裁过一刀（见第三节），但 0.6 相对 0
 
 | 文件 | 改动 |
 |---|---|
-| `src/singbox.Core/singbox.Core.csproj` | 去掉 `Downloader` 包引用（`ProtectedData` 先去掉、后已回退为 10.0.5 包引用） |
-| `src/singbox.Core/Services/SecretProtector.cs` | 原生 DPAPI（**后已回退**为 `ProtectedData`）；`TryProtect` |
-| `src/singbox.Core/Downloader/` | 内嵌 5.9.5，裁无用 API，保留 MIT `LICENSE` |
-| `src/singbox.Core/Protos/started_service.proto` | 裁到 singbox 实际调用的 RPC |
-| `src/singbox.Core/Services/ProfileManager.cs` | 列表只读元数据 |
-| `src/singbox.Core/Services/SingBoxManager*.cs` | 端口探针、停止时 Reset、流生命周期 |
-| `src/singbox.Core/Services/SingBoxApi/SingBoxGrpcApiClient.cs` | 精简 proto、单 HTTP/2 连接 |
-| `src/singbox.Core/Services/AcceleratedFileDownloader.cs` | 16MB 缓冲上限、Dispose 下载器 |
-| `src/singbox.Core/Utilities/MemoryOptimizer.cs` | 合法 Aggressive + Trim，限流 |
-| `src/singbox.GUI/App.axaml.cs` / `Views/MainWindow.axaml.cs` | 启动后、最小化 / 托盘时修剪 |
-| `src/singbox.GUI/ViewModels/MainViewModel.cs` | 页面按需加载；卸页后再 Trim |
-| `src/singbox.GUI/ViewModels/Pages/DashboardViewModel.cs` | 测速 `generate_204` |
-| `src/singbox.GUI/ViewModels/Pages/ConnectionsViewModel.cs` | 非激活暂停 UI 订阅 |
-| `src/singbox.GUI/ViewModels/Pages/GroupsViewModel.cs` | 减少刷新分配 |
-| `src/singbox.GUI/singbox.GUI.csproj` | `ConserveMemory=3`，`GC.Server=false` |
-| `src/singbox.GUI/Program.cs` | Release 不 `LogToTrace` |
+| `src/singsbox.Core/singsbox.Core.csproj` | 去掉 `Downloader` 包引用（`ProtectedData` 先去掉、后已回退为 10.0.5 包引用） |
+| `src/singsbox.Core/Services/SecretProtector.cs` | 原生 DPAPI（**后已回退**为 `ProtectedData`）；`TryProtect` |
+| `src/singsbox.Core/Downloader/` | 内嵌 5.9.5，裁无用 API，保留 MIT `LICENSE` |
+| `src/singsbox.Core/Protos/started_service.proto` | 裁到 singsbox 实际调用的 RPC |
+| `src/singsbox.Core/Services/ProfileManager.cs` | 列表只读元数据 |
+| `src/singsbox.Core/Services/SingBoxManager*.cs` | 端口探针、停止时 Reset、流生命周期 |
+| `src/singsbox.Core/Services/SingBoxApi/SingBoxGrpcApiClient.cs` | 精简 proto、单 HTTP/2 连接 |
+| `src/singsbox.Core/Services/AcceleratedFileDownloader.cs` | 16MB 缓冲上限、Dispose 下载器 |
+| `src/singsbox.Core/Utilities/MemoryOptimizer.cs` | 合法 Aggressive + Trim，限流 |
+| `src/singsbox.GUI/App.axaml.cs` / `Views/MainWindow.axaml.cs` | 启动后、最小化 / 托盘时修剪 |
+| `src/singsbox.GUI/ViewModels/MainViewModel.cs` | 页面按需加载；卸页后再 Trim |
+| `src/singsbox.GUI/ViewModels/Pages/DashboardViewModel.cs` | 测速 `generate_204` |
+| `src/singsbox.GUI/ViewModels/Pages/ConnectionsViewModel.cs` | 非激活暂停 UI 订阅 |
+| `src/singsbox.GUI/ViewModels/Pages/GroupsViewModel.cs` | 减少刷新分配 |
+| `src/singsbox.GUI/singsbox.GUI.csproj` | `ConserveMemory=3`，`GC.Server=false` |
+| `src/singsbox.GUI/Program.cs` | Release 不 `LogToTrace` |
 | `.gitignore` | 忽略分析用 ETL / diagsession |
 
 ---
 
 ## 五、验证与未测
 
-- `dotnet test src/singbox.GUI.Tests/singbox.GUI.Tests.csproj -c Release`：以当前工作区为准（原稿 263；后续测试数随用例增加）。
-- 构建：`singbox.Core` / `singbox.GUI` 以当前 Release **0 警告 0 错误**为准。
+- `dotnet test src/singsbox.GUI.Tests/singsbox.GUI.Tests.csproj -c Release`：以当前工作区为准（原稿 263；后续测试数随用例增加）。
+- 构建：`singsbox.Core` / `singsbox.GUI` 以当前 Release **0 警告 0 错误**为准。
 
 还没按「内存」列实证的：
 

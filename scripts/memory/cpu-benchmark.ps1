@@ -3,18 +3,18 @@
 .SYNOPSIS
   Measures idle CPU cost of each rendering mode, so the memory win can be traded off
   honestly against CPU. Software rasterization moves drawing from the GPU to the CPU;
-  this quantifies how much that actually costs for singbox's static UI.
+  this quantifies how much that actually costs for singsbox's static UI.
 #>
 param(
-    [string]$ExePath = "$PSScriptRoot\..\..\src\singbox.GUI\bin\Release\net10.0\singbox.exe",
+    [string]$ExePath = "$PSScriptRoot\..\..\src\singsbox.GUI\bin\Release\net10.0\singsbox.exe",
     [int]$WarmupSeconds = 20,
     [int]$SampleSeconds = 30
 )
 
 $ErrorActionPreference = 'Stop'
 
-function Stop-SingBox {
-    Get-Process singbox -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+function Stop-SingSBox {
+    Get-Process singsbox -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Seconds 2
 }
 
@@ -22,8 +22,8 @@ $cpuCount = [Environment]::ProcessorCount
 $results = @()
 
 foreach ($mode in @('gpu', 'software')) {
-    Stop-SingBox
-    $env:SINGBOX_RENDERING_MODE = $mode
+    Stop-SingSBox
+    $env:SINGSBOX_RENDERING_MODE = $mode
     $proc = Start-Process -FilePath $ExePath -PassThru
     Start-Sleep -Seconds $WarmupSeconds
 
@@ -52,10 +52,10 @@ foreach ($mode in @('gpu', 'software')) {
         PrivateMB      = [math]::Round($p.PrivateMemorySize64 / 1MB, 1)
     }
 
-    Stop-SingBox
+    Stop-SingSBox
 }
 
-Remove-Item Env:\SINGBOX_RENDERING_MODE -ErrorAction SilentlyContinue
+Remove-Item Env:\SINGSBOX_RENDERING_MODE -ErrorAction SilentlyContinue
 
 Write-Host ''
 Write-Host "=== idle CPU cost by rendering mode (${SampleSeconds}s sample, $cpuCount logical cores) ==="

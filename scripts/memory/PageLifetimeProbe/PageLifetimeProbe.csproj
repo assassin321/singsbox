@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../../src/singbox.GUI/singbox.GUI.csproj" />
+    <ProjectReference Include="../../../src/singsbox.GUI/singsbox.GUI.csproj" />
     <PackageReference Include="Avalonia.Headless" Version="[12.2.1]" />
   </ItemGroup>
 </Project>

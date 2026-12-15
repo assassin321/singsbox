@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/singbox.Core/singbox.Core.csproj" />
-    <Project Path="src/singbox.GUI/singbox.GUI.csproj" />
-    <Project Path="src/singbox.GUI.Tests/singbox.GUI.Tests.csproj" />
-    <Project Path="src/singbox.GUI.Benchmarks/singbox.GUI.Benchmarks.csproj" />
-  </Folder>
-</Solution>

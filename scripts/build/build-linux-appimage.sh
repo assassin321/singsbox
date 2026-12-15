@@ -10,15 +10,15 @@ CONFIG="${2:-Release}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 PUBLISH_SCRIPT="${SCRIPT_DIR}/test-publish-linux-aot.sh"
-PROJECT="${REPO_ROOT}/src/singbox.GUI/singbox.GUI.csproj"
+PROJECT="${REPO_ROOT}/src/singsbox.GUI/singsbox.GUI.csproj"
 PUBLISH_OUTPUT="${REPO_ROOT}/artifacts/publish/${RID}"
 APPIMAGE_ROOT="${REPO_ROOT}/artifacts/appimage/${RID}"
-APPDIR="${APPIMAGE_ROOT}/SingBox.AppDir"
+APPDIR="${APPIMAGE_ROOT}/SingSBox.AppDir"
 APPIMAGE_OUTPUT_DIR="${REPO_ROOT}/artifacts/dist"
-APP_NAME="SingBox"
-APP_BINARY_NAME="singbox"
-DESKTOP_FILE_NAME="singbox.desktop"
-ICON_SOURCE="${REPO_ROOT}/src/singbox.GUI/Assets/singbox_icon.png"
+APP_NAME="SingSBox"
+APP_BINARY_NAME="singsbox"
+DESKTOP_FILE_NAME="singsbox.desktop"
+ICON_SOURCE="${REPO_ROOT}/src/singsbox.GUI/Assets/singsbox_icon.png"
 APPIMAGETOOL_RELEASES_URL="https://github.com/AppImage/appimagetool/releases"
 APPIMAGETOOL_DOWNLOAD_BASE_URL="https://github.com/AppImage/appimagetool/releases/download/continuous"
 
@@ -26,7 +26,7 @@ usage() {
   cat <<EOF
 Usage: $(basename "$0") [rid] [configuration]
 
-Build a Linux AppImage for SingBox.
+Build a Linux AppImage for SingSBox.
 
 Arguments:
   rid            Runtime identifier, one of: linux-x64, linux-arm64
@@ -149,7 +149,7 @@ resolve_appimagetool() {
 generate_desktop_file() {
   local desktop_file="$1"
   # Single source of truth: the .deb/.rpm build uses the same file.
-  local source_file="${REPO_ROOT}/packaging/linux/singbox.desktop"
+  local source_file="${REPO_ROOT}/packaging/linux/singsbox.desktop"
   if [[ ! -f "$source_file" ]]; then
     echo "Desktop entry template not found: $source_file" >&2
     exit 1
@@ -163,7 +163,7 @@ generate_apprun() {
 #!/usr/bin/env bash
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec "${HERE}/usr/bin/singbox" "$@"
+exec "${HERE}/usr/bin/singsbox" "$@"
 EOF
   chmod +x "$app_run"
 }
@@ -201,8 +201,8 @@ main() {
     exit 1
   fi
 
-  if [[ ! -f "${PUBLISH_OUTPUT}/singbox-helper" ]]; then
-    echo "Published helper not found: ${PUBLISH_OUTPUT}/singbox-helper" >&2
+  if [[ ! -f "${PUBLISH_OUTPUT}/singsbox-helper" ]]; then
+    echo "Published helper not found: ${PUBLISH_OUTPUT}/singsbox-helper" >&2
     exit 1
   fi
 
@@ -211,9 +211,9 @@ main() {
   mkdir -p "${APPDIR}/usr/bin"
 
   cp -a "${PUBLISH_OUTPUT}/." "${APPDIR}/usr/bin/"
-  # Packager stamp next to the executable (see singbox.Core.Utilities.InstallStamp).
-  printf 'appimage\n' > "${APPDIR}/usr/bin/.singbox_package"
-  cp "$ICON_SOURCE" "${APPDIR}/singbox.png"
+  # Packager stamp next to the executable (see singsbox.Core.Utilities.InstallStamp).
+  printf 'appimage\n' > "${APPDIR}/usr/bin/.singsbox_package"
+  cp "$ICON_SOURCE" "${APPDIR}/singsbox.png"
   cp "$ICON_SOURCE" "${APPDIR}/.DirIcon"
 
   generate_desktop_file "${APPDIR}/${DESKTOP_FILE_NAME}"

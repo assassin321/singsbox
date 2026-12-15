@@ -4,9 +4,9 @@ using System.Text.Json;
 using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using singbox.Core.Models;
-using singbox.GUI.Services;
-using singbox.ViewModels;
+using singsbox.Core.Models;
+using singsbox.GUI.Services;
+using singsbox.ViewModels;
 
 // This is an object-lifetime regression probe, NOT a working-set benchmark.
 // Forced collection is confined to this test, so a surviving WeakReference proves retention.

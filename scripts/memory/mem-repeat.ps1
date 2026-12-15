@@ -8,7 +8,7 @@
   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/memory/mem-repeat.ps1 -Mode software -Runs 5
 #>
 param(
-    [string]$ExePath = "$PSScriptRoot\..\..\src\singbox.GUI\bin\Release\net10.0\singbox.exe",
+    [string]$ExePath = "$PSScriptRoot\..\..\src\singsbox.GUI\bin\Release\net10.0\singsbox.exe",
     [string]$Mode = 'software',
     [int]$Runs = 5,
     [int]$SettleSeconds = 25,
@@ -17,16 +17,16 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-function Stop-SingBox {
-    Get-Process singbox -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+function Stop-SingSBox {
+    Get-Process singsbox -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Seconds 2
 }
 
 $samples = @()
 
 for ($i = 1; $i -le $Runs; $i++) {
-    Stop-SingBox
-    $env:SINGBOX_RENDERING_MODE = $Mode
+    Stop-SingSBox
+    $env:SINGSBOX_RENDERING_MODE = $Mode
     $proc = Start-Process -FilePath $ExePath -PassThru
     Start-Sleep -Seconds $SettleSeconds
 
@@ -43,8 +43,8 @@ for ($i = 1; $i -le $Runs; $i++) {
     Write-Host ("  run {0}: WS={1} MB  Priv={2} MB  threads={3}" -f $i, $samples[-1].WorkingSetMB, $samples[-1].PrivateMB, $samples[-1].Threads)
 }
 
-Stop-SingBox
-Remove-Item Env:\SINGBOX_RENDERING_MODE -ErrorAction SilentlyContinue
+Stop-SingSBox
+Remove-Item Env:\SINGSBOX_RENDERING_MODE -ErrorAction SilentlyContinue
 
 $ws = $samples | Measure-Object -Property WorkingSetMB -Average -Minimum -Maximum
 $pv = $samples | Measure-Object -Property PrivateMB -Average -Minimum -Maximum

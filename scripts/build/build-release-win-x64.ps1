@@ -3,10 +3,10 @@ $ErrorActionPreference = "Stop"
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $repoRoot = (Resolve-Path "$scriptDir\..\..").Path
 
-$appName = "singbox"
+$appName = "singsbox"
 $rid = "win-x64"
 
-$csprojPath = "$repoRoot\src\singbox.GUI\singbox.GUI.csproj"
+$csprojPath = "$repoRoot\src\singsbox.GUI\singsbox.GUI.csproj"
 [xml]$csproj = Get-Content $csprojPath
 $Version = $csproj.Project.PropertyGroup.Version | Select-Object -First 1
 
@@ -19,11 +19,11 @@ if ($Version -match "-beta" -or $Version -match "-rc" -or $Version -match "-prev
 $publishDirPortable = "$repoRoot\artifacts\publish\$rid-portable"
 $publishDirInstaller = "$repoRoot\artifacts\publish\$rid-installer"
 $publishDirHelper = "$repoRoot\artifacts\publish\$rid-helper"
-$helperProject = "$repoRoot\src\singbox.Helper"
+$helperProject = "$repoRoot\src\singsbox.Helper"
 $packDir = "$repoRoot\artifacts\pack\$Channel"
 $includeKernelScript = "$repoRoot\scripts\build\include-singbox-kernel.ps1"
 $nsisBuilderScript = "$repoRoot\scripts\build\build-nsis-installer.ps1"
-$kernelStageDir = Join-Path $env:TEMP ("singbox-singbox-runtime-" + [Guid]::NewGuid().ToString("N"))
+$kernelStageDir = Join-Path $env:TEMP ("singsbox-singbox-runtime-" + [Guid]::NewGuid().ToString("N"))
 
 Write-Host "==== Environment ===="
 Write-Host "App Name: $appName"
@@ -38,7 +38,7 @@ Set-Location $repoRoot
 $env:DOTNET_ROLL_FORWARD = "Major"
 
 if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
-    throw "cargo not found. Install Rust toolchain before building singbox-helper."
+    throw "cargo not found. Install Rust toolchain before building singsbox-helper."
 }
 
 function Get-CargoTargetForRid([string]$Rid) {
@@ -64,7 +64,7 @@ New-Item -ItemType Directory -Path $kernelStageDir -Force | Out-Null
 
 Write-Host "==== 1. Publishing $appName portable ($rid) with NativeAOT ===="
 
-dotnet publish src\singbox.GUI\singbox.GUI.csproj `
+dotnet publish src\singsbox.GUI\singsbox.GUI.csproj `
     -c Release `
     -r $rid `
     -o $publishDirPortable `
@@ -86,7 +86,7 @@ Write-Host "Preparing built-in sing-box runtime (single download)..."
 & $includeKernelScript -Rid $rid -Destination $kernelStageDir
 Copy-Item -Path "$kernelStageDir\*" -Destination $publishDirPortable -Recurse -Force
 
-Write-Host "Publishing singbox-helper ($rid) for Windows packages..."
+Write-Host "Publishing singsbox-helper ($rid) for Windows packages..."
 $cargoTarget = Get-CargoTargetForRid $rid
 if (Get-Command rustup -ErrorAction SilentlyContinue) {
     rustup target add $cargoTarget
@@ -95,14 +95,14 @@ Push-Location $helperProject
 cargo build --release --target $cargoTarget
 if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne $null) {
     Pop-Location
-    Write-Error "singbox-helper publish failed."
+    Write-Error "singsbox-helper publish failed."
     exit 1
 }
 Pop-Location
 
-Copy-Item -LiteralPath "$helperProject\target\$cargoTarget\release\singbox-helper.exe" -Destination $publishDirHelper -Force
+Copy-Item -LiteralPath "$helperProject\target\$cargoTarget\release\singsbox-helper.exe" -Destination $publishDirHelper -Force
 
-Copy-Item -LiteralPath "$publishDirHelper\singbox-helper.exe" -Destination $publishDirPortable -Force
+Copy-Item -LiteralPath "$publishDirHelper\singsbox-helper.exe" -Destination $publishDirPortable -Force
 
 Write-Host "`n==== 2. Creating Portable Archive ===="
 # Remove .pdb files if any
@@ -112,11 +112,11 @@ if (Test-Path "$publishDirPortable\*.pdb") {
 
 $portableName = "$appName-$Version-$rid-portable.zip"
 $portablePath = "$packDir\$portableName"
-$portableStageDir = Join-Path $env:TEMP ("singbox-portable-stage-" + [guid]::NewGuid().ToString("N"))
+$portableStageDir = Join-Path $env:TEMP ("singsbox-portable-stage-" + [guid]::NewGuid().ToString("N"))
 Write-Host "Compressing to $portablePath..."
 New-Item -ItemType Directory -Path $portableStageDir -Force | Out-Null
 Copy-Item -Path "$publishDirPortable\*" -Destination $portableStageDir -Recurse -Force
-New-Item -ItemType File -Path (Join-Path $portableStageDir ".singbox_portable_data") -Force | Out-Null
+New-Item -ItemType File -Path (Join-Path $portableStageDir ".singsbox_portable_data") -Force | Out-Null
 $portableItems = Get-ChildItem -Path $portableStageDir -Force | Select-Object -ExpandProperty FullName
 if (-not $portableItems) {
     throw "Portable staging directory is empty: $portableStageDir"
@@ -126,11 +126,11 @@ if (Test-Path $portableStageDir) { Remove-Item -Recurse -Force $portableStageDir
 Write-Host "Portable archive created successfully."
 
 Write-Host "`n==== 3. Publishing $appName installer ($rid) with NativeAOT ===="
-dotnet publish src\singbox.GUI\singbox.GUI.csproj `
+dotnet publish src\singsbox.GUI\singsbox.GUI.csproj `
     -c Release `
     -r $rid `
     -o $publishDirInstaller `
-    /p:SingBoxBuildMacro=INSTALLER_BUILD `
+    /p:SingSBoxBuildMacro=INSTALLER_BUILD `
     /p:PublishAot=true `
     /p:SelfContained=true `
     /p:StripSymbols=true `
@@ -146,7 +146,7 @@ if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne $null) {
 }
 
 Copy-Item -Path "$kernelStageDir\*" -Destination $publishDirInstaller -Recurse -Force
-Copy-Item -LiteralPath "$publishDirHelper\singbox-helper.exe" -Destination $publishDirInstaller -Force
+Copy-Item -LiteralPath "$publishDirHelper\singsbox-helper.exe" -Destination $publishDirInstaller -Force
 
 if (Test-Path "$publishDirInstaller\*.pdb") {
     Get-ChildItem -Path $publishDirInstaller -Filter '*.pdb' -Recurse | Remove-Item -Force
@@ -156,16 +156,16 @@ Write-Host "`n==== 4. Creating NSIS Installer ===="
 $renamedSetupName = "$appName-$Version-$rid-Setup.exe"
 & $nsisBuilderScript `
     -AppName $appName `
-    -AppId "unifan.singbox" `
+    -AppId "unifan.singsbox" `
     -Version $Version `
     -MainExe "$appName.exe" `
     -PublishDir $publishDirInstaller `
     -OutputDir $packDir `
     -OutputFileName $renamedSetupName `
-    -AppDataDirName "SingBox" `
+    -AppDataDirName "SingSBox" `
     -Publisher "Unifan" `
-    -ProductRegKey "Software\Unifan\SingBox" `
-    -IconPath "$repoRoot\src\singbox.GUI\Assets\singbox_icon.ico"
+    -ProductRegKey "Software\Unifan\SingSBox" `
+    -IconPath "$repoRoot\src\singsbox.GUI\Assets\singsbox_icon.ico"
 
 Set-Content -Path "$packDir\channel.txt" -Value $Channel
 

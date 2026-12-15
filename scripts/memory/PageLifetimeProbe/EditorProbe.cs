@@ -3,7 +3,7 @@ using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
-using singbox.GUI.Controls;
+using singsbox.GUI.Controls;
 
 internal static class EditorProbe
 {

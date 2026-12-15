@@ -24,7 +24,7 @@ Omit `--verify` to record a faulty baseline without a failing exit code. A faile
 
 ## NativeAOT process measurements
 
-Publish two disposable builds under `artifacts/memory-lifecycle/before` and `after` using the same flags from `scripts/build/build-portable-win-x64.ps1`. Then, on Windows with no existing singbox instance:
+Publish two disposable builds under `artifacts/memory-lifecycle/before` and `after` using the same flags from `scripts/build/build-portable-win-x64.ps1`. Then, on Windows with no existing singsbox instance:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/memory/mem-page-lifecycle.ps1 -ProfileCount 100 -Runs 3 -Cycles 3

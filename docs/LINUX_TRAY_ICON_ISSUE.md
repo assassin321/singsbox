@@ -1,11 +1,11 @@
 # Linux 托盘图标消失（StatusNotifierItem 注册丢失）：根因、修复与验证
 
-> 依据：用户实机复现数据（Caelestia/Quickshell + Hyprland，singbox 0.6.0）+ StatusNotifierItem 规范
+> 依据：用户实机复现数据（Caelestia/Quickshell + Hyprland，singsbox 0.6.0）+ StatusNotifierItem 规范
 > （<https://specifications.freedesktop.org/status-notifier-item/latest/status-notifier-watcher.html>）
 > + Avalonia `release/11.3` 的 `src/Avalonia.FreeDesktop/DBusTrayIconImpl.cs` 源码。
 >
 > **结论先行**：
-> 1. 现象是 **托盘注册丢失**，不是 sing-box 或网络故障——singbox 进程、内核、代理全程正常。
+> 1. 现象是 **托盘注册丢失**，不是 sing-box 或网络故障——singsbox 进程、内核、代理全程正常。
 > 2. 根因：**"注册"是 watcher（托盘宿主）侧的状态**，宿主重启后登记簿为空且不会回扫总线；
 >    而 Avalonia 11.3 的重注册路径在这次场景里没有触发/没生效。
 > 3. 已修复（应用侧兜底）：`fix(linux): 托盘宿主重启后自动重新注册托盘图标`（`fc7dad5`），
@@ -21,10 +21,10 @@
 
 | 观测 | 值 |
 | --- | --- |
-| singbox GUI | 仍在运行（00:16:38 启动） |
+| singsbox GUI | 仍在运行（00:16:38 启动） |
 | sing-box 内核 | 仍在运行，联网正常 |
-| singbox 的 item 名 | `org.kde.StatusNotifierItem-1228-0` **仍在总线上** |
-| 宿主 `RegisteredStatusNotifierItems` | **已经没有 singbox** |
+| singsbox 的 item 名 | `org.kde.StatusNotifierItem-1228-0` **仍在总线上** |
+| 宿主 `RegisteredStatusNotifierItems` | **已经没有 singsbox** |
 | 托盘宿主 Quickshell/Caelestia | 02:46:52 重启过 |
 
 一句话：**图标消失 ≠ 程序挂了**。程序、内核、代理全在，只是"登记"被抹掉了。
@@ -49,7 +49,7 @@ busctl --user call \
 | --- | --- | --- |
 | **StatusNotifierWatcher** | Quickshell/Caelestia | 持有登记簿 `RegisteredStatusNotifierItems`；item 必须登记进来才会被看见 |
 | **StatusNotifierHost**（面板） | 同上（同一进程） | 读登记簿，把条目画成图标显示 |
-| **StatusNotifierItem**（应用） | singbox | 导出 `/StatusNotifierItem` 对象 + **主动登记**自己 |
+| **StatusNotifierItem**（应用） | singsbox | 导出 `/StatusNotifierItem` 对象 + **主动登记**自己 |
 
 规范原文（`status-notifier-watcher.html`）：
 
@@ -148,7 +148,7 @@ await _statusNotifierWatcher.RegisterStatusNotifierItemAsync(_sysTrayServiceName
 
 ## 4. 两类故障路径（先分类，再谈修复）
 
-| 情形 | 是否发出 watcher 通知 | 原生 11.3 | #21980 | singbox 兜底（L0） |
+| 情形 | 是否发出 watcher 通知 | 原生 11.3 | #21980 | singsbox 兜底（L0） |
 | --- | --- | --- | --- | --- |
 | A. watcher（宿主）名号**消失后又回来**（整个 Quickshell 重启） | 会 | 走销毁+换新名（宿主可能记岔） | **保留名字重新登记** ✅ | ✅ |
 | B. 宿主/面板重启，但 **watcher 名号一直没变**（#13130 原始情形） | 不会 | ❌ 什么都不做 | ❌ 仍然什么都不做 | ✅（不依赖通知） |
@@ -161,7 +161,7 @@ await _statusNotifierWatcher.RegisterStatusNotifierItemAsync(_sysTrayServiceName
 
 ### L0 —— 应用侧兜底（**已实现**，`fc7dad5`）
 
-`src/singbox.GUI/Services/TrayMenuService.cs`：
+`src/singsbox.GUI/Services/TrayMenuService.cs`：
 
 - **只在 Linux 生效**（`OperatingSystem.IsLinux()`），Windows/macOS 一行都不跑；
 - 定时器每 **5 分钟**（`LinuxTrayRegisterInterval`）在 UI 线程执行 `ReRegisterTrayIcon("watchdog")`；
@@ -198,7 +198,7 @@ icon.IsVisible = true;    // Avalonia 内部：CreateTrayIcon() → RequestNameA
    `RegisterStatusNotifierItem(<我们当前的 item 名>)` —— **不换名字、不销毁对象**，毫秒级恢复；
 3. 找不到 item 名时（例如名字丢失）退化为 L0 的可见性翻转。
 
-优点：精确、即时、无名字 churn、无闪烁，还能覆盖"singbox 先起、宿主后起"。
+优点：精确、即时、无名字 churn、无闪烁，还能覆盖"singsbox 先起、宿主后起"。
 代价：约 60 行自研 DBus 代码（新维护面），且**必须在 Linux 上实测**（本机是 Windows，只能做编译级验证）。
 验证顺序建议：先只打日志确认能收到信号 → 再打开重注册。
 
@@ -206,18 +206,18 @@ icon.IsVisible = true;    // Avalonia 内部：CreateTrayIcon() → RequestNameA
 
 等 Avalonia 带上 #21980（目标 12.1+）后升级：名字只生成一次、watcher 变化保留名字重新登记、退出不再崩。
 届时的收敛计划：**把 L0 的间隔放大到 30 分钟或直接删除**（若 L1 已上线则删 L0）。
-注意升级成本：singbox 现在 `Avalonia 11.3.18` → 12.x 属**跨大版本**，需要全 UI 回归；
+注意升级成本：singsbox 现在 `Avalonia 11.3.18` → 12.x 属**跨大版本**，需要全 UI 回归；
 而且它仍不覆盖情形 B。
 
 ### L3 —— 应急（用户自助）
 
 ```bash
-# 1) 找到 singbox 自己的 item 名（按进程 pid 匹配）
-pid=$(pgrep -x singbox | head -1)          # 拿不到就试 pgrep -f singbox
+# 1) 找到 singsbox 自己的 item 名（按进程 pid 匹配）
+pid=$(pgrep -x singsbox | head -1)          # 拿不到就试 pgrep -f singsbox
 item=$(busctl --user list | grep -o "org\.kde\.StatusNotifierItem-${pid}-[0-9]*" | head -1)
 echo "$item"
 
-# 2) 重新登记（不重启 singbox，不断代理）
+# 2) 重新登记（不重启 singsbox，不断代理）
 busctl --user call org.kde.StatusNotifierWatcher /StatusNotifierWatcher \
   org.kde.StatusNotifierWatcher RegisterStatusNotifierItem s "$item"
 
@@ -236,14 +236,14 @@ busctl --user get-property org.kde.StatusNotifierWatcher /StatusNotifierWatcher 
 | --- | --- |
 | 原生 Avalonia 11.3 | 变成 `-{pid}-1`（若重注册成功）；失败则旧名仍在但不在登记簿 |
 | 打了 #21980 的 Avalonia | **全程保持 `-{pid}-0` 不变** |
-| singbox 的 L0 兜底 | **每 5 分钟递增**（`-0`、`-1`、`-2`…），日志有 `Re-registered tray icon (watchdog)` |
+| singsbox 的 L0 兜底 | **每 5 分钟递增**（`-0`、`-1`、`-2`…），日志有 `Re-registered tray icon (watchdog)` |
 
 **测试矩阵**（建议每个都做一次）：
 
 1. 正常重启宿主（Quickshell/Caelestia）；
 2. `kill -9` 宿主进程；
 3. 宿主**连续重启两次**；
-4. 启动顺序两种：先宿主后 singbox / 先 singbox 后宿主；
+4. 启动顺序两种：先宿主后 singsbox / 先 singsbox 后宿主；
 5. 锁屏 → 解锁；休眠 → 恢复。
 
 **每步怎么判定**：
@@ -256,7 +256,7 @@ busctl --user get-property org.kde.StatusNotifierWatcher /StatusNotifierWatcher 
 # 2) 看名字在不在总线上（与我们自己的 pid 对比）
 busctl --user list | grep 'org.kde.StatusNotifierItem-'
 
-# 3) 看 singbox 日志页是否有 [INFO] Re-registered tray icon (watchdog)
+# 3) 看 singsbox 日志页是否有 [INFO] Re-registered tray icon (watchdog)
 ```
 
 ---
@@ -267,7 +267,7 @@ busctl --user list | grep 'org.kde.StatusNotifierItem-'
    L1 上线后可做到毫秒级。
 2. **"名字在、但宿主就是不显示"**（宿主侧缓存/去重异常）：客户端无法察觉，仍无解。
 3. **L0 的 5 分钟空档**：本身是设计取舍；L1 可消除。
-4. **本仓库未在 Linux 上跑过 L0**：只有编译 + `singbox.GUI.Tests` 278 用例 + Windows 冒烟；
+4. **本仓库未在 Linux 上跑过 L0**：只有编译 + `singsbox.GUI.Tests` 278 用例 + Windows 冒烟；
    Linux 行为需按 §6 实测确认。
 
 ---
@@ -276,16 +276,16 @@ busctl --user list | grep 'org.kde.StatusNotifierItem-'
 
 | 类别 | 位置 |
 | --- | --- |
-| 兜底实现 | `src/singbox.GUI/Services/TrayMenuService.cs`（`LinuxTrayRegisterInterval`、`_linuxTrayWatchdog`、`ReRegisterTrayIcon`、`DestroyTrayIcon`） |
-| 日志出口 | `src/singbox.GUI/ViewModels/MainViewModel.cs` → `Log(string)` |
+| 兜底实现 | `src/singsbox.GUI/Services/TrayMenuService.cs`（`LinuxTrayRegisterInterval`、`_linuxTrayWatchdog`、`ReRegisterTrayIcon`、`DestroyTrayIcon`） |
+| 日志出口 | `src/singsbox.GUI/ViewModels/MainViewModel.cs` → `Log(string)` |
 | 提交 | `fc7dad5 fix(linux): 托盘宿主重启后自动重新注册托盘图标` |
 | 相关提交 | `8dd8cbc feat(groups): …`（同批的 groups 改动，含菊花动画只在测速时存在） |
 | 规范 | <https://specifications.freedesktop.org/status-notifier-item/latest/status-notifier-watcher.html> |
 | 上游 issue | <https://github.com/AvaloniaUI/Avalonia/issues/13130>（图标消失，open） |
 | 上游 PR | <https://github.com/AvaloniaUI/Avalonia/pull/21980>（重复图标 + 退出崩溃，open，12.1.x） |
 
-**其他现场信息**：用户机器上有两个 singbox 自启动入口（`~/.config/autostart/singbox.desktop` 与
-`~/.config/caelestia/hypr-user.lua`）。singbox 有单实例保护（`Program.cs` → `SingleInstanceService.TryClaim`，
+**其他现场信息**：用户机器上有两个 singsbox 自启动入口（`~/.config/autostart/singsbox.desktop` 与
+`~/.config/caelestia/hypr-user.lua`）。singsbox 有单实例保护（`Program.cs` → `SingleInstanceService.TryClaim`，
 第二个实例只通知已有实例后退出），**不是本次原因**，但建议只保留一个入口以免开机竞态。
 
 ---

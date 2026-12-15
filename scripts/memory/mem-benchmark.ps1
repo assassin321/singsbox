@@ -1,7 +1,7 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-  A/B memory benchmark for singbox: launches the app under each rendering mode,
+  A/B memory benchmark for singsbox: launches the app under each rendering mode,
   waits for it to settle, and reports working set / private bytes / threads /
   GPU-module footprint.
 
@@ -10,7 +10,7 @@
   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/memory/mem-benchmark.ps1 -SettleSeconds 45
 #>
 param(
-    [string]$ExePath = "$PSScriptRoot\..\..\src\singbox.GUI\bin\Release\net10.0\singbox.exe",
+    [string]$ExePath = "$PSScriptRoot\..\..\src\singsbox.GUI\bin\Release\net10.0\singsbox.exe",
     [int]$SettleSeconds = 30,
     [string[]]$Modes = @('gpu', 'software')
 )
@@ -18,12 +18,12 @@ param(
 $ErrorActionPreference = 'Stop'
 
 if (-not (Test-Path $ExePath)) {
-    Write-Error "singbox.exe not found at $ExePath - build Release first."
+    Write-Error "singsbox.exe not found at $ExePath - build Release first."
     exit 1
 }
 
-function Stop-SingBox {
-    Get-Process singbox -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+function Stop-SingSBox {
+    Get-Process singsbox -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Seconds 2
 }
 
@@ -32,9 +32,9 @@ $gpuModulePattern = 'nvwgf2umx|nvgpucomp|nvldumdx|NvMemMap|nvppex|nvspcap|av_lib
 $results = @()
 
 foreach ($mode in $Modes) {
-    Stop-SingBox
+    Stop-SingSBox
 
-    $env:SINGBOX_RENDERING_MODE = $mode
+    $env:SINGSBOX_RENDERING_MODE = $mode
     $proc = Start-Process -FilePath $ExePath -PassThru
     Write-Host "[$mode] launched pid=$($proc.Id), settling ${SettleSeconds}s..."
     Start-Sleep -Seconds $SettleSeconds
@@ -66,13 +66,13 @@ foreach ($mode in $Modes) {
         GpuModules    = $gpuModules.Count
     }
 
-    Stop-SingBox
+    Stop-SingSBox
 }
 
-Remove-Item Env:\SINGBOX_RENDERING_MODE -ErrorAction SilentlyContinue
+Remove-Item Env:\SINGSBOX_RENDERING_MODE -ErrorAction SilentlyContinue
 
 Write-Host ''
-Write-Host '=== singbox memory benchmark ==='
+Write-Host '=== singsbox memory benchmark ==='
 $results | Format-Table -AutoSize | Out-String -Width 140 | Write-Host
 
 if ($results.Count -ge 2) {

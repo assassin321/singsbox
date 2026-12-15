@@ -1,14 +1,14 @@
 # sing-box 1.14+ 原生 gRPC API 功能清单与接入建议
 
-> 依据：`src/singbox.Core/Protos/started_service.proto`（与本地 `sing-box-dashboard/proto` 一致；
-> 与 v1.14.0 release tag 比对，singbox 用到的消息字段编号完全兼容）+ v1.14.0 服务端源码
+> 依据：`src/singsbox.Core/Protos/started_service.proto`（与本地 `sing-box-dashboard/proto` 一致；
+> 与 v1.14.0 release tag 比对，singsbox 用到的消息字段编号完全兼容）+ v1.14.0 服务端源码
 > （`daemon/started_service.go`）+ 官方 dashboard 消费方式。
 > **结论先行**：P0 已接入并修复；P1 按需小成本接入；P2 建议下个版本接入；
 > P3 观望；P4 明确不接入。
 
 ## P0 —— 已接入（本轮修复后状态）
 
-| RPC | singbox 用法 | 备注 |
+| RPC | singsbox 用法 | 备注 |
 | --- | --- | --- |
 | `GetVersion` | `IsReachableAsync` 探活（Unauthenticated 也算可达，对齐旧 401 语义） | `apiVersion` 字段还没用，见 P2 |
 | `GetClashModeStatus` / `SetClashMode` | Dashboard 模式切换 | **依赖最小 clash_api 块**（Phase 0.3），否则 NotFound |
@@ -55,7 +55,7 @@
 | --- | --- |
 | `StartNetworkQualityTest` | 真实带宽测试（下载/上传容量、RPM、空闲延迟，流式进度+`isFinal`）。**杀手级功能**但：走 `configURL` 测速服务器、串行/并发可配、运行时长由 `maxRuntimeSeconds` 决定——UI 需要"测试中"遮罩+进度+取消，且会占用带宽。建议等 Phase 1 后做独立"网络体检"入口（Proxies 页每节点或 Tools 面板），不要混进现有测速按钮。 |
 | `StartSTUNTest` | NAT 类型诊断（Full-cone/Symmetric、公网映射、延迟）。联机游戏/P2P 场景才用得上；GUI 可放 Tools。 |
-| `SubscribeServiceStatus` | 服务级状态（IDLE/STARTING/STARTED/STOPPING/FATAL + errorMessage）。singbox 自己管理进程生命周期，用不上；若未来做"attach 到外部 sing-box 实例"则必接。 |
+| `SubscribeServiceStatus` | 服务级状态（IDLE/STARTING/STARTED/STOPPING/FATAL + errorMessage）。singsbox 自己管理进程生命周期，用不上；若未来做"attach 到外部 sing-box 实例"则必接。 |
 | `SubscribeOutbounds` | 全量 outbound 列表（含非组节点）。Proxies/Groups 页当前只消费组；若做"全部节点"视图再接。 |
 
 ## P4 —— 明确不接入（当前产品定位外）
@@ -65,7 +65,7 @@
 | `SubscribeTailscaleStatus` / `SetTailscaleExitNode` / `StartTailscalePing` / `TailscaleLogout` / TailscaleSSH 全套 | 要求用户配置 Tailscale endpoint（`services.type: tailscale`）并登录 tailnet；与"代理客户端"定位正交，UI 面极大（设备列表/exit node/文件收发/SSH 终端）。真有需求时按官方 dashboard 的 TailscaleView 整页移植。 |
 | Taildrop 文件收发全家（`SubscribeTaildropInbox`/`SendTaildropFiles`/`DownloadTaildropFile`…） | 同上；且需要 apiVersion ≥ 4（v1.14.0 的 `apiVersion` 是 3，**当前内核根本没有这些 RPC**——本地 proto 是 dev-next 快照，多出 taildrop/openconnect/openvpn，不可调用）。 |
 | USB/IP（`ProvideUSBDevices`/`SubscribeUSBIPServerStatus`） | 远程 USB 共享，需要 `usbipd` 后端；纯极客场景。 |
-| OpenConnect / OpenVPN 状态与挑战应答流 | 企业 VPN endpoint 管理，singbox 的 profile 模型不支持这两种 endpoint 类型。 |
+| OpenConnect / OpenVPN 状态与挑战应答流 | 企业 VPN endpoint 管理，singsbox 的 profile 模型不支持这两种 endpoint 类型。 |
 | `StartTailscaleSSHSession` 等双向流 | 需要内嵌终端 UI（xterm 级）；参考 dashboard TerminalView，工作量独立成篇。 |
 
 ## 版本兼容备忘
@@ -75,9 +75,9 @@
   当前无漂移风险；若未来 sing-box 引入可配置的动态默认模式，应改为从
   `GetClashModeStatus.ModeList` 快照读取。
 
-- singbox proto 是 **dev-next 快照**，比 v1.14.0 多 taildrop/openconnect/openvpn RPC、少
+- singsbox proto 是 **dev-next 快照**，比 v1.14.0 多 taildrop/openconnect/openvpn RPC、少
   `GetTailscaleCertificate`/`SubscribeNotifications`；`TailscaleEndpointStatus` 字段编号有偏移。
-  **singbox 实际使用的消息与 v1.14.0 完全兼容**；接入任何 P3/P4 功能前，先把 proto 换成
+  **singsbox 实际使用的消息与 v1.14.0 完全兼容**；接入任何 P3/P4 功能前，先把 proto 换成
   v1.14.0 release tag 版本并用 `GetVersion().apiVersion` 做运行时门控
   （官方：taildrop≥4，OpenVPN/OpenConnect≥3）。
 - 内核版本策略：**不支持 <1.14.0，无兼容路径**。`KernelVersionGuard`（≥1.14.0）三层硬拦截：

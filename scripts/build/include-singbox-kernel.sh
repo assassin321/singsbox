@@ -111,7 +111,7 @@ build_asset_candidates() {
 }
 
 mkdir -p "$DESTINATION"
-tmp_root="$(mktemp -d "${TMPDIR:-/tmp}/singbox-singbox.XXXXXX")"
+tmp_root="$(mktemp -d "${TMPDIR:-/tmp}/singsbox-singbox.XXXXXX")"
 cleanup() {
   rm -rf "$tmp_root"
 }

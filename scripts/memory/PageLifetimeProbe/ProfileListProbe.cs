@@ -6,10 +6,10 @@ using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using singbox.Core.Models;
-using singbox.GUI.Services;
-using singbox.ViewModels;
-using singbox.Views.Pages;
+using singsbox.Core.Models;
+using singsbox.GUI.Services;
+using singsbox.ViewModels;
+using singsbox.Views.Pages;
 
 // Counts actual realized controls and managed allocations, not GPU memory or AOT working set.
 internal static class ProfileListProbe
@@ -17,11 +17,11 @@ internal static class ProfileListProbe
     internal static int Run(bool verify)
     {
         var directory = AppContext.BaseDirectory;
-        File.WriteAllText(Path.Combine(directory, ".singbox_portable_data"), "");
+        File.WriteAllText(Path.Combine(directory, ".singsbox_portable_data"), "");
         Directory.CreateDirectory(Path.Combine(directory, "data"));
         File.WriteAllText(Path.Combine(directory, "data/preferences.json"),
             "{\"autoStartOnLaunch\":false,\"autoCheckAppUpdates\":false,\"language\":0,\"theme\":1,\"windowMaterial\":0}");
-        AppBuilder.Configure<singbox.App>()
+        AppBuilder.Configure<singsbox.App>()
             .UseHeadless(new AvaloniaHeadlessPlatformOptions())
             .SetupWithoutStarting();
         Measure(8); // Warm framework styles and compiled bindings before comparing list sizes.

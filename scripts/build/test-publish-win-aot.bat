@@ -12,8 +12,8 @@ if "%CONFIG%"=="" set CONFIG=Release
 
 set SCRIPT_DIR=%~dp0
 set REPO_ROOT=%SCRIPT_DIR%..\..
-set PROJECT=%REPO_ROOT%\src\singbox.GUI\singbox.GUI.csproj
-set HELPER_PROJECT=%REPO_ROOT%\src\singbox.Helper
+set PROJECT=%REPO_ROOT%\src\singsbox.GUI\singsbox.GUI.csproj
+set HELPER_PROJECT=%REPO_ROOT%\src\singsbox.Helper
 set OUTPUT=%REPO_ROOT%\artifacts\publish\%RID%
 set HELPER_OUTPUT=%REPO_ROOT%\artifacts\publish\%RID%-helper
 set CARGO_TARGET=
@@ -22,7 +22,7 @@ if /I "%RID%"=="win-arm64" set CARGO_TARGET=aarch64-pc-windows-msvc
 
 where cargo >nul 2>nul
 if errorlevel 1 (
-  echo cargo not found. Install Rust toolchain before building singbox-helper.
+  echo cargo not found. Install Rust toolchain before building singsbox-helper.
   exit /b 1
 )
 
@@ -55,11 +55,11 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo Building singbox-helper with Rust (%CONFIG%)...
+echo Building singsbox-helper with Rust (%CONFIG%)...
 pushd "%HELPER_PROJECT%"
 cargo build --release --target %CARGO_TARGET%
 if errorlevel 1 (
-  echo singbox-helper Rust build failed.
+  echo singsbox-helper Rust build failed.
   popd
   popd
   exit /b 1
@@ -67,11 +67,11 @@ if errorlevel 1 (
 popd
 
 if not exist "%HELPER_OUTPUT%" mkdir "%HELPER_OUTPUT%"
-copy /Y "%HELPER_PROJECT%\target\%CARGO_TARGET%\release\singbox-helper.exe" "%HELPER_OUTPUT%\" >nul
+copy /Y "%HELPER_PROJECT%\target\%CARGO_TARGET%\release\singsbox-helper.exe" "%HELPER_OUTPUT%\" >nul
 
-copy /Y "%HELPER_OUTPUT%\singbox-helper.exe" "%OUTPUT%\" >nul
+copy /Y "%HELPER_OUTPUT%\singsbox-helper.exe" "%OUTPUT%\" >nul
 if errorlevel 1 (
-  echo Failed to copy singbox-helper.exe.
+  echo Failed to copy singsbox-helper.exe.
   popd
   exit /b 1
 )

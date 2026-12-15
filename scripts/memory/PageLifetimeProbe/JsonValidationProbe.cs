@@ -1,6 +1,6 @@
 using System.Reflection;
-using singbox.Core.Services;
-using singbox.ViewModels;
+using singsbox.Core.Services;
+using singsbox.ViewModels;
 
 internal static class JsonValidationProbe
 {

@@ -8,9 +8,9 @@ $ErrorActionPreference = "Stop"
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $repoRoot = (Resolve-Path "$scriptDir\..\..").Path
-$appName = "singbox"
-$guiProject = "$repoRoot\src\singbox.GUI\singbox.GUI.csproj"
-$helperProject = "$repoRoot\src\singbox.Helper"
+$appName = "singsbox"
+$guiProject = "$repoRoot\src\singsbox.GUI\singsbox.GUI.csproj"
+$helperProject = "$repoRoot\src\singsbox.Helper"
 $publishDir = "$repoRoot\artifacts\publish\$Rid-portable"
 $helperDir = "$repoRoot\artifacts\publish\$Rid-helper"
 $packDir = "$repoRoot\artifacts\pack\$Rid-portable"
@@ -23,7 +23,7 @@ Set-Location $repoRoot
 $env:DOTNET_ROLL_FORWARD = "Major"
 
 if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
-    throw "cargo not found. Install Rust toolchain before building singbox-helper."
+    throw "cargo not found. Install Rust toolchain before building singsbox-helper."
 }
 
 function Get-CargoTargetForRid([string]$Rid) {
@@ -60,7 +60,7 @@ if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne $null) {
     throw "Portable app publish failed."
 }
 
-Write-Host "Publishing singbox-helper ($Rid, $Configuration)..."
+Write-Host "Publishing singsbox-helper ($Rid, $Configuration)..."
 $cargoTarget = Get-CargoTargetForRid $Rid
 if (Get-Command rustup -ErrorAction SilentlyContinue) {
     rustup target add $cargoTarget
@@ -69,13 +69,13 @@ Push-Location $helperProject
 cargo build --release --target $cargoTarget
 if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne $null) {
     Pop-Location
-    throw "singbox-helper publish failed."
+    throw "singsbox-helper publish failed."
 }
 Pop-Location
 
-Copy-Item -LiteralPath (Join-Path $helperProject "target\$cargoTarget\release\singbox-helper.exe") -Destination $helperDir -Force
+Copy-Item -LiteralPath (Join-Path $helperProject "target\$cargoTarget\release\singsbox-helper.exe") -Destination $helperDir -Force
 
-Copy-Item -LiteralPath (Join-Path $helperDir "singbox-helper.exe") -Destination $publishDir -Force
+Copy-Item -LiteralPath (Join-Path $helperDir "singsbox-helper.exe") -Destination $publishDir -Force
 
 if ($SkipKernel) {
     Write-Host "Skipping built-in sing-box runtime."
@@ -88,11 +88,11 @@ else {
 Get-ChildItem -Path $publishDir -Filter '*.pdb' -Recurse -ErrorAction SilentlyContinue | Remove-Item -Force
 Get-ChildItem -Path $helperDir -Filter '*.pdb' -Recurse -ErrorAction SilentlyContinue | Remove-Item -Force
 
-$stageDir = Join-Path $env:TEMP ("singbox-portable-stage-" + [Guid]::NewGuid().ToString("N"))
+$stageDir = Join-Path $env:TEMP ("singsbox-portable-stage-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
 try {
     Copy-Item -Path "$publishDir\*" -Destination $stageDir -Recurse -Force
-    New-Item -ItemType File -Path (Join-Path $stageDir ".singbox_portable_data") -Force | Out-Null
+    New-Item -ItemType File -Path (Join-Path $stageDir ".singsbox_portable_data") -Force | Out-Null
 
     $portableName = "$appName-$version-$Rid-portable.zip"
     $portablePath = Join-Path $packDir $portableName
