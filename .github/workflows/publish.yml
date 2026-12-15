@@ -1,0 +1,628 @@
+name: Build & Publish sing-box
+
+on:
+  push:
+    tags:
+      - 'v*'
+      - 'beta*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'SemVer (e.g. 1.2.3 or 1.2.3-beta.1)'
+        required: true
+        type: string
+      channel:
+        description: 'Release train to publish'
+        required: true
+        type: choice
+        default: release
+        options:
+          - release
+          - beta
+      tag:
+        description: 'Optional tag to create (defaults to v<version>-<channel> for manual runs)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  NUGET_XMLDOC_MODE: skip
+  APP_NAME: sing-box
+
+jobs:
+  metadata:
+    name: Resolve metadata
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      channel: ${{ steps.meta.outputs.channel }}
+      is_prerelease: ${{ steps.meta.outputs.is_prerelease }}
+      tag: ${{ steps.meta.outputs.tag }}
+      release_name: ${{ steps.meta.outputs.release_name }}
+    steps:
+      - name: Compute release metadata
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          event="${{ github.event_name }}"
+          channel="release"
+          tag=""
+          version=""
+          ref_name="${{ github.ref_name }}"
+
+          if [[ "$event" == "workflow_dispatch" ]]; then
+            version="${{ inputs.version }}"
+            channel="${{ inputs.channel }}"
+            tag="${{ inputs.tag }}"
+            if [[ -z "$tag" ]]; then
+              shopt -s nocasematch
+              if [[ "$version" == *-beta* ]] || [[ "$version" == *-rc* ]] || [[ "$version" == *-preview* ]]; then
+                tag="v${version}"
+              elif [[ "$channel" == "beta" ]]; then
+                tag="v${version}-beta"
+              else
+                tag="v${version}"
+              fi
+              shopt -u nocasematch
+            fi
+          else
+            tag="$ref_name"
+            if [[ "$ref_name" == v* ]]; then
+              version="${ref_name#v}"
+            else
+              version="$ref_name"
+            fi
+
+            shopt -s nocasematch
+            if [[ "$ref_name" == beta* ]] || [[ "$ref_name" == *-beta* ]] || [[ "$ref_name" == *-rc* ]] || [[ "$ref_name" == *-preview* ]]; then
+              channel="beta"
+            fi
+            shopt -u nocasematch
+          fi
+
+          if [[ -z "$version" ]]; then
+            echo "Version could not be resolved. Provide inputs.version when running manually." >&2
+            exit 1
+          fi
+
+          if [[ "$channel" != "beta" ]]; then
+            channel="release"
+          fi
+
+          is_prerelease="false"
+          shopt -s nocasematch
+          if [[ "$channel" == "beta" ]] || [[ "$version" == *-beta* ]] || [[ "$version" == *-rc* ]] || [[ "$version" == *-preview* ]]; then
+            is_prerelease="true"
+          fi
+          shopt -u nocasematch
+
+          app_name="${APP_NAME:-sing-box}"
+          release_name="${app_name} ${version}"
+
+          {
+            echo "version=${version}"
+            echo "channel=${channel}"
+            echo "is_prerelease=${is_prerelease}"
+            echo "tag=${tag}"
+            echo "release_name=${release_name}"
+          } >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build ${{ matrix.rid }}
+    needs: metadata
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+            mainExe: sing-box.exe
+            icon: src/sing-box.GUI/Assets/sing-box_icon.ico
+          - os: windows-latest
+            rid: win-arm64
+            mainExe: sing-box.exe
+            icon: src/sing-box.GUI/Assets/sing-box_icon.ico
+          - os: ubuntu-22.04
+            rid: linux-x64
+            mainExe: sing-box
+            icon: src/sing-box.GUI/Assets/sing-box_icon.png
+          - os: ubuntu-22.04
+            rid: linux-arm64
+            mainExe: sing-box
+            icon: src/sing-box.GUI/Assets/sing-box_icon.png
+    env:
+      VERSION: ${{ needs.metadata.outputs.version }}
+      CHANNEL: ${{ needs.metadata.outputs.channel }}
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Rust target
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${{ matrix.rid }}" in
+            win-x64) rust_target="x86_64-pc-windows-msvc" ;;
+            win-arm64) rust_target="aarch64-pc-windows-msvc" ;;
+            linux-x64) rust_target="x86_64-unknown-linux-gnu" ;;
+            linux-arm64) rust_target="aarch64-unknown-linux-gnu" ;;
+            *) echo "Unsupported RID: ${{ matrix.rid }}" >&2; exit 1 ;;
+          esac
+          rustup target add "$rust_target"
+
+      - name: Install native dependencies (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld binutils-aarch64-linux-gnu gcc-aarch64-linux-gnu libc6-dev-arm64-cross zlib1g-dev libkrb5-dev pkg-config
+
+      - name: Install Velopack CLI (Linux/macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          dotnet tool update --global vpk --version 0.0.1298
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+
+      - name: Install NSIS (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install nsis -y --no-progress
+
+      - name: Publish (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          publish_dir_portable="$GITHUB_WORKSPACE/artifacts/publish/${{ matrix.rid }}-portable"
+          publish_dir_appimage="$GITHUB_WORKSPACE/artifacts/publish/${{ matrix.rid }}-appimage"
+          mkdir -p "$publish_dir_portable" "$publish_dir_appimage"
+          bash scripts/build/test-publish-linux-aot.sh "${{ matrix.rid }}" Release "$publish_dir_portable"
+          bash scripts/build/test-publish-linux-aot.sh "${{ matrix.rid }}" Release "$publish_dir_appimage" INSTALLER_BUILD
+
+          echo "PUBLISH_DIR_PORTABLE=$publish_dir_portable" >> "$GITHUB_ENV"
+          echo "PUBLISH_DIR_APPIMAGE=$publish_dir_appimage" >> "$GITHUB_ENV"
+
+      - name: Publish (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $publishDirPortable = "$env:GITHUB_WORKSPACE\artifacts\publish\${{ matrix.rid }}-portable"
+          $publishDirInstaller = "$env:GITHUB_WORKSPACE\artifacts\publish\${{ matrix.rid }}-installer"
+          $publishDirHelper = "$env:GITHUB_WORKSPACE\artifacts\publish\${{ matrix.rid }}-helper"
+          $kernelStageDir = Join-Path $env:RUNNER_TEMP "singbox-runtime-${{ matrix.rid }}"
+          New-Item -ItemType Directory -Path $publishDirPortable -Force | Out-Null
+          New-Item -ItemType Directory -Path $publishDirInstaller -Force | Out-Null
+          New-Item -ItemType Directory -Path $publishDirHelper -Force | Out-Null
+          if (Test-Path $kernelStageDir) {
+            Remove-Item -Recurse -Force $kernelStageDir
+          }
+          New-Item -ItemType Directory -Path $kernelStageDir -Force | Out-Null
+          dotnet publish src\sing-box.GUI\sing-box.GUI.csproj `
+            -c Release `
+            -r ${{ matrix.rid }} `
+            -o $publishDirPortable `
+            /p:PublishAot=true `
+            /p:SelfContained=true `
+            /p:StripSymbols=true `
+            /p:DebugSymbols=false `
+            /p:DebugType=None `
+            /p:InvariantGlobalization=true `
+            /p:IncludeNativeLibrariesForSelfExtract=true `
+            /p:EnableCompressionInSingleFile=true
+          & "$env:GITHUB_WORKSPACE\scripts\build\include-singbox-kernel.ps1" -Rid '${{ matrix.rid }}' -Destination $kernelStageDir
+          Copy-Item -Path (Join-Path $kernelStageDir '*') -Destination $publishDirPortable -Recurse -Force
+          switch ('${{ matrix.rid }}') {
+            'win-x64' { $cargoTarget = 'x86_64-pc-windows-msvc' }
+            'win-arm64' { $cargoTarget = 'aarch64-pc-windows-msvc' }
+            default { throw "Unsupported helper RID: ${{ matrix.rid }}" }
+          }
+          cargo build --manifest-path src\sing-box.Helper\Cargo.toml --release --target $cargoTarget
+          Copy-Item -LiteralPath "src\sing-box.Helper\target\$cargoTarget\release\sing-box-helper.exe" -Destination $publishDirHelper -Force
+          Copy-Item -LiteralPath (Join-Path $publishDirHelper 'sing-box-helper.exe') -Destination $publishDirPortable -Force
+          dotnet publish src\sing-box.GUI\sing-box.GUI.csproj `
+            -c Release `
+            -r ${{ matrix.rid }} `
+            -o $publishDirInstaller `
+            /p:Sing-boxBuildMacro=INSTALLER_BUILD `
+            /p:PublishAot=true `
+            /p:SelfContained=true `
+            /p:StripSymbols=true `
+            /p:DebugSymbols=false `
+            /p:DebugType=None `
+            /p:InvariantGlobalization=true `
+            /p:IncludeNativeLibrariesForSelfExtract=true `
+            /p:EnableCompressionInSingleFile=true
+          Copy-Item -Path (Join-Path $kernelStageDir '*') -Destination $publishDirInstaller -Recurse -Force
+          Copy-Item -LiteralPath (Join-Path $publishDirHelper 'sing-box-helper.exe') -Destination $publishDirInstaller -Force
+          "PUBLISH_DIR_PORTABLE=$publishDirPortable" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "PUBLISH_DIR_INSTALLER=$publishDirInstaller" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Create portable archive (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          pack_dir="$GITHUB_WORKSPACE/artifacts/pack/${{ matrix.rid }}-$CHANNEL"
+          mkdir -p "$pack_dir"
+          find "$PUBLISH_DIR_PORTABLE" -name '*.pdb' -delete
+          portable_stage="$RUNNER_TEMP/portable-stage-${{ matrix.rid }}"
+          rm -rf "$portable_stage"
+          mkdir -p "$portable_stage"
+          cp -a "$PUBLISH_DIR_PORTABLE"/. "$portable_stage"/
+          touch "$portable_stage/.sing-box_portable_data"
+          portable_name="${APP_NAME}-${VERSION}-${{ matrix.rid }}-portable.tar.gz"
+          tar -C "$portable_stage" -czf "$pack_dir/$portable_name" .
+          echo "PACK_DIR=$pack_dir" >> "$GITHUB_ENV"
+
+      - name: Create portable archive (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $packDir = "$env:GITHUB_WORKSPACE\artifacts\pack\${{ matrix.rid }}-$env:CHANNEL"
+          New-Item -ItemType Directory -Path $packDir -Force | Out-Null
+          Get-ChildItem -Path $env:PUBLISH_DIR_PORTABLE -Filter '*.pdb' -Recurse | Remove-Item -Force
+          $portableStage = Join-Path $env:RUNNER_TEMP "portable-stage-${{ matrix.rid }}"
+          if (Test-Path $portableStage) {
+            Remove-Item -Recurse -Force $portableStage
+          }
+          New-Item -ItemType Directory -Path $portableStage -Force | Out-Null
+          Copy-Item -Path (Join-Path $env:PUBLISH_DIR_PORTABLE '*') -Destination $portableStage -Recurse -Force
+          New-Item -ItemType File -Path (Join-Path $portableStage '.sing-box_portable_data') -Force | Out-Null
+          $portableName = "$env:APP_NAME-$env:VERSION-${{ matrix.rid }}-portable.zip"
+          $portableItems = Get-ChildItem -Path $portableStage -Force | Select-Object -ExpandProperty FullName
+          if (-not $portableItems) {
+            Write-Error "Portable staging directory is empty: $portableStage"
+          }
+          Compress-Archive -LiteralPath $portableItems -DestinationPath "$packDir\$portableName" -Force
+          "PACK_DIR=$packDir" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Package with Velopack (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          icon_path=$(realpath '${{ matrix.icon }}')
+          package_channel='${{ matrix.rid }}-'$CHANNEL
+          vpk pack \
+            --packId "$APP_NAME" \
+            --packVersion "$VERSION" \
+            --channel "$package_channel" \
+            --runtime ${{ matrix.rid }} \
+            --packDir "$PUBLISH_DIR_APPIMAGE" \
+            --mainExe '${{ matrix.mainExe }}' \
+            --packTitle "$APP_NAME" \
+            --icon "$icon_path" \
+            --outputDir "$PACK_DIR"
+          compgen -G "$PACK_DIR/*.AppImage" > /dev/null || { echo "Missing AppImage for ${{ matrix.rid }}" >&2; exit 1; }
+
+      - name: Create package-manager archive (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          pack_dir="$GITHUB_WORKSPACE/artifacts/pack/${{ matrix.rid }}-$CHANNEL"
+          mkdir -p "$pack_dir"
+          package_name="${APP_NAME}-${VERSION}-${{ matrix.rid }}-package.tar.gz"
+          tar -C "$PUBLISH_DIR_APPIMAGE" \
+            --exclude='sing-box-helper' \
+            --exclude='.sing-box_portable_data' \
+            --exclude='*.pdb' \
+            -czf "$pack_dir/$package_name" .
+
+      - name: Package .deb and .rpm (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          bash scripts/build/build-linux-packages.sh "${{ matrix.rid }}" "$VERSION" "$PUBLISH_DIR_APPIMAGE" "$PACK_DIR"
+
+      - name: Package with NSIS (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path $env:PUBLISH_DIR_INSTALLER -Filter '*.pdb' -Recurse | Remove-Item -Force
+          & "$env:GITHUB_WORKSPACE\scripts\build\build-nsis-installer.ps1" `
+            -AppName "$env:APP_NAME" `
+            -AppId "unifan.$env:APP_NAME" `
+            -Version "$env:VERSION" `
+            -MainExe '${{ matrix.mainExe }}' `
+            -PublishDir "$env:PUBLISH_DIR_INSTALLER" `
+            -OutputDir "$env:PACK_DIR" `
+            -OutputFileName "$env:APP_NAME-$env:VERSION-${{ matrix.rid }}-Setup.exe" `
+            -AppDataDirName "Sing-box" `
+            -Publisher "Unifan" `
+            -ProductRegKey "Software\Unifan\Sing-box" `
+            -IconPath "${{ matrix.icon }}"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: vpk-${{ matrix.rid }}-${{ env.CHANNEL }}
+          path: ${{ env.PACK_DIR }}
+
+  publish:
+    name: Publish GitHub release
+    runs-on: ubuntu-latest
+    needs:
+      - metadata
+      - build
+    if: ${{ needs.build.result == 'success' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            .github/release-template.md
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+
+      - name: Prepare release assets
+        shell: bash
+        env:
+          VERSION: ${{ needs.metadata.outputs.version }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          app_name="${APP_NAME:-sing-box}"
+          release_dir="$RUNNER_TEMP/release-assets"
+          rm -rf "$release_dir"
+          mkdir -p "$release_dir"
+
+          for artifact in dist/vpk-*; do
+            [[ -d "$artifact" ]] || continue
+            artifact_name=$(basename "$artifact")
+            rid=$(echo "$artifact_name" | sed 's/^vpk-//;s/-[^-]*$//')
+
+            while IFS= read -r -d '' setup; do
+              cp -f "$setup" "$release_dir/${app_name}-${VERSION}-${rid}-Setup.exe"
+            done < <(find "$artifact" -maxdepth 1 -type f -iname '*setup.exe' -print0)
+
+            while IFS= read -r -d '' appimage; do
+              cp -f "$appimage" "$release_dir/${app_name}-${VERSION}-${rid}.AppImage"
+            done < <(find "$artifact" -maxdepth 1 -type f -iname '*.AppImage' -print0)
+
+            while IFS= read -r -d '' portable; do
+              cp -f "$portable" "$release_dir/$(basename "$portable")"
+            done < <(find "$artifact" -maxdepth 1 -type f \( -name '*-portable.zip' -o -name '*-portable.tar.gz' \) -print0)
+
+            while IFS= read -r -d '' deb; do
+              cp -f "$deb" "$release_dir/$(basename "$deb")"
+            done < <(find "$artifact" -maxdepth 1 -type f -name '*.deb' -print0)
+
+            while IFS= read -r -d '' rpm; do
+              cp -f "$rpm" "$release_dir/$(basename "$rpm")"
+            done < <(find "$artifact" -maxdepth 1 -type f -name '*.rpm' -print0)
+
+            while IFS= read -r -d '' pkg_tar; do
+              cp -f "$pkg_tar" "$release_dir/$(basename "$pkg_tar")"
+            done < <(find "$artifact" -maxdepth 1 -type f -name '*-package.tar.gz' -print0)
+
+            while IFS= read -r -d '' nupkg; do
+              cp -f "$nupkg" "$release_dir/$(basename "$nupkg")"
+            done < <(find "$artifact" -maxdepth 1 -type f -name '*.nupkg' -print0)
+
+            while IFS= read -r -d '' releases_json; do
+              cp -f "$releases_json" "$release_dir/$(basename "$releases_json")"
+            done < <(find "$artifact" -maxdepth 1 -type f -name 'releases*.json' -print0)
+          done
+
+          if ! find "$release_dir" -maxdepth 1 -type f | grep -q .; then
+            echo "No release assets were prepared." >&2
+            exit 1
+          fi
+
+          echo "RELEASE_ASSETS_DIR=$release_dir" >> "$GITHUB_ENV"
+
+      - name: Build commit changelog
+        id: changelog
+        uses: mikepenz/release-changelog-builder-action@v6.2.3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          mode: COMMIT
+          toTag: ${{ needs.metadata.outputs.tag }}
+          failOnError: false
+
+      - name: Prepare release notes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.metadata.outputs.tag }}
+          REPO: ${{ github.repository }}
+          VERSION: ${{ needs.metadata.outputs.version }}
+          CHANNEL: ${{ needs.metadata.outputs.channel }}
+          CHANGELOG: ${{ steps.changelog.outputs.changelog }}
+        run: |
+          set -euo pipefail
+
+          app_name="${APP_NAME:-sing-box}"
+          base_url="https://github.com/$REPO/releases/download/$TAG"
+          notes_file="$RUNNER_TEMP/release-notes.md"
+          template_file=".github/release-template.md"
+          singbox_tag="$(gh api repos/SagerNet/sing-box/releases/latest --jq .tag_name 2>/dev/null || true)"
+          if [[ -n "$singbox_tag" ]]; then
+            singbox_version="${singbox_tag#v}"
+          else
+            singbox_version="unknown"
+          fi
+
+          sed \
+            -e "s|__APP_NAME__|$app_name|g" \
+            -e "s|__VERSION__|$VERSION|g" \
+            -e "s|__TAG__|$TAG|g" \
+            -e "s|__REPO__|$REPO|g" \
+            -e "s|__BASE_URL__|$base_url|g" \
+            -e "s|__CHANNEL__|$CHANNEL|g" \
+            -e "s|__SINGBOX_VERSION__|$singbox_version|g" \
+            "$template_file" > "$notes_file"
+
+          if [[ -n "${CHANGELOG//[[:space:]]/}" ]]; then
+            {
+              echo ""
+              echo "**Commit Logs**"
+              echo ""
+              printf '%s\n' "$CHANGELOG"
+            } >> "$notes_file"
+          fi
+
+      - name: Generate SHA-256 checksums and latest.json
+        shell: bash
+        env:
+          TAG: ${{ needs.metadata.outputs.tag }}
+          VERSION: ${{ needs.metadata.outputs.version }}
+          RELEASE_NAME: ${{ needs.metadata.outputs.release_name }}
+          REPO: ${{ github.repository }}
+          CHANGELOG: ${{ steps.changelog.outputs.changelog }}
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import hashlib
+          import json
+          import os
+          import pathlib
+
+          release_dir = pathlib.Path(os.environ["RELEASE_ASSETS_DIR"])
+          tag = os.environ["TAG"]
+          version = os.environ["VERSION"]
+          release_name = os.environ["RELEASE_NAME"]
+          repo = os.environ["REPO"]
+          changelog = os.environ.get("CHANGELOG", "").strip()
+          pub_date = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          base_url = f"https://github.com/{repo}/releases/download/{tag}"
+
+          package_suffixes = (
+              "-Setup.exe",
+              ".AppImage",
+              "-portable.zip",
+              "-portable.tar.gz",
+              "-package.tar.gz",
+              ".deb",
+              ".rpm",
+          )
+
+          assets = []
+          platforms = {}
+          platform_suffixes = {
+              "-win-x64-Setup.exe": "windows-x86_64",
+              "-win-arm64-Setup.exe": "windows-aarch64",
+              "-linux-x64.AppImage": "linux-x86_64",
+              "-linux-arm64.AppImage": "linux-aarch64",
+              "-linux-x64.deb": "linux-x86_64-deb",
+              "-linux-arm64.deb": "linux-aarch64-deb",
+              "-linux-x64.rpm": "linux-x86_64-rpm",
+              "-linux-arm64.rpm": "linux-aarch64-rpm",
+          }
+
+          for file_path in sorted(release_dir.iterdir(), key=lambda p: p.name):
+              if not file_path.is_file() or not file_path.name.endswith(package_suffixes):
+                  continue
+              digest = hashlib.sha256(file_path.read_bytes()).hexdigest().lower()
+              (release_dir / f"{file_path.name}.sha256").write_text(f"{digest}  {file_path.name}\n", encoding="utf-8")
+              size = file_path.stat().st_size
+              url = f"{base_url}/{file_path.name}"
+              assets.append({
+                  "name": file_path.name,
+                  "url": url,
+                  "size": size,
+                  "sha256": digest,
+              })
+              for suffix, platform_key in platform_suffixes.items():
+                  if file_path.name.endswith(suffix):
+                      platforms[platform_key] = {
+                          "url": url,
+                          "size": size,
+                          "sha256": digest,
+                      }
+
+          manifest = {
+              "version": version,
+              "tag": tag,
+              "name": release_name,
+              "notes": changelog if changelog else release_name,
+              "pub_date": pub_date,
+              "platforms": platforms,
+              "assets": assets,
+          }
+          out = release_dir / "latest.json"
+          out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          print(out.read_text(encoding="utf-8"))
+          PY
+
+      - name: Create or update GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.metadata.outputs.tag }}
+          REPO: ${{ github.repository }}
+          RELEASE_NAME: ${{ needs.metadata.outputs.release_name }}
+          IS_PRERELEASE: ${{ needs.metadata.outputs.is_prerelease }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          notes_file="$RUNNER_TEMP/release-notes.md"
+          args=("$TAG" "--repo" "$REPO" "--title" "$RELEASE_NAME" "--notes-file" "$notes_file")
+          if [[ "$IS_PRERELEASE" == "true" ]]; then
+            args+=("--prerelease")
+          fi
+
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release edit "${args[@]}"
+          else
+            gh release create "${args[@]}" --target "$TARGET_SHA"
+          fi
+
+      - name: Clear existing release assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.metadata.outputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          gh api "repos/$REPO/releases/tags/$TAG" --jq '.assets[].id' 2>/dev/null | while read -r asset_id; do
+            [[ -n "$asset_id" ]] || continue
+            gh api "repos/$REPO/releases/assets/$asset_id" --method DELETE 2>/dev/null || true
+          done
+
+      - name: Upload release assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.metadata.outputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          uploads=()
+          for pattern in '*-Setup.exe' '*.AppImage' '*-portable.zip' '*-portable.tar.gz' '*-package.tar.gz' '*.deb' '*.rpm' '*.nupkg' 'releases*.json' '*.sha256' 'latest.json'; do
+            for f in "$RELEASE_ASSETS_DIR"/$pattern; do
+              [[ -f "$f" ]] || continue
+              uploads+=("$f")
+            done
+          done
+
+          if [[ ${#uploads[@]} -eq 0 ]]; then
+            echo "No files to upload." >&2
+            exit 1
+          fi
+
+          gh release upload "$TAG" "${uploads[@]}" --repo "$REPO" --clobber

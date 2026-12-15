@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:sing-box.GUI.Controls"
+             xmlns:vm="using:sing-box.ViewModels"
+             x:Class="sing-box.Views.Pages.LogsView"
+             x:DataType="vm:LogsViewModel">
+  <UserControl.Styles>
+    <Style Selector="ListBoxItem">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,Auto,*" Margin="20">
+    <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="6" Margin="0,0,0,10">
+      <TextBox Classes="pageSearch" Text="{Binding SearchText}"
+               PlaceholderText="{DynamicResource Logs.Search.Watermark}"
+               AutomationProperties.Name="{DynamicResource Logs.Search.Watermark}">
+        <TextBox.InnerLeftContent>
+          <PathIcon Classes="searchGlyph" Data="{StaticResource SearchIconGeometry}"/>
+        </TextBox.InnerLeftContent>
+      </TextBox>
+      <Button Grid.Column="1" Classes="pageAction" Command="{Binding CopySelectedLogCommand}"
+              ToolTip.Tip="{DynamicResource Logs.Button.CopySelected}" AutomationProperties.Name="{DynamicResource Logs.Button.CopySelected}">
+        <PathIcon Width="16" Height="16" Data="{StaticResource CopyIconGeometry}"/>
+      </Button>
+      <Button Grid.Column="2" Classes="pageAction" Command="{Binding CopyAllLogsCommand}"
+              ToolTip.Tip="{DynamicResource Logs.Button.CopyAll}" AutomationProperties.Name="{DynamicResource Logs.Button.CopyAll}">
+        <PathIcon Width="16" Height="16" Data="{StaticResource CopyAllIconGeometry}"/>
+      </Button>
+      <Button Grid.Column="3" Classes="pageAction" Command="{Binding ClearLogsCommand}"
+              ToolTip.Tip="{DynamicResource Logs.Button.Clear}" AutomationProperties.Name="{DynamicResource Logs.Button.Clear}">
+        <PathIcon Width="16" Height="16" Data="{StaticResource DeleteIconGeometry}"/>
+      </Button>
+    </Grid>
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,0,0,12" ColumnSpacing="8">
+      <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="6">
+        <ComboBox Width="80" Height="40" VerticalAlignment="Center" VerticalContentAlignment="Center" ItemsSource="{Binding LogLevels}" SelectedItem="{Binding SelectedLevel}"/>
+        <ComboBox Width="90" Height="40" VerticalAlignment="Center" VerticalContentAlignment="Center" ItemsSource="{Binding LogSourceFilters}" SelectedItem="{Binding SelectedSourceFilter}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate DataType="vm:LogSourceFilterOptionViewModel"><TextBlock Text="{Binding DisplayName}"/></DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <StackPanel Orientation="Horizontal" Spacing="6" Height="40" VerticalAlignment="Center">
+          <ToggleSwitch VerticalAlignment="Center" VerticalContentAlignment="Center" IsChecked="{Binding IsAutoScrollToLatest}" ToolTip.Tip="{DynamicResource Logs.CheckBox.AutoScrollToLatest}"
+                        AutomationProperties.Name="{DynamicResource Logs.CheckBox.AutoScrollToLatest}"/>
+          <TextBlock Text="{DynamicResource Logs.CheckBox.AutoScrollToLatest}" FontSize="14" VerticalAlignment="Center"
+                     Foreground="{DynamicResource Sing-boxControlForegroundBaseMediumBrush}"/>
+        </StackPanel>
+      </WrapPanel>
+      <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource Sing-boxControlForegroundBaseMediumBrush}">
+        <Run Text="{DynamicResource Logs.Label.CountPrefix}"/><Run Text=" "/><Run Text="{Binding Logs.Count}"/>
+      </TextBlock>
+    </Grid>
+    <Border Grid.Row="2" Classes="card" ClipToBounds="True" Padding="8">
+      <ListBox x:Name="LogsListBox" ItemsSource="{Binding Logs}" SelectionMode="Multiple"
+               SelectedItem="{Binding SelectedLog}" Background="Transparent" BorderThickness="0">
+        <ListBox.KeyBindings><KeyBinding Gesture="Ctrl+C" Command="{Binding CopySelectedLogCommand}"/></ListBox.KeyBindings>
+        <ListBox.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+        <ListBox.ItemTemplate><DataTemplate DataType="vm:LogEntryViewModel"><controls:LogRowControl HorizontalAlignment="Stretch"/></DataTemplate></ListBox.ItemTemplate>
+      </ListBox>
+    </Border>
+  </Grid>
+</UserControl>
